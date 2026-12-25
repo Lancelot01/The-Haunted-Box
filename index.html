@@ -91,7 +91,13 @@ body.dead #cv{filter:grayscale(1) contrast(1.25) brightness(.8)}#soul{position:f
 #menu .recTag{display:flex;align-items:center;gap:10px;color:#ceb899;font-size:14px;letter-spacing:.24em;padding-bottom:20px}
 #menu .recTag i,.liveDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#eb4a35;box-shadow:0 0 10px #d3402788}
 #menu .tag{color:#d6ccbb;line-height:1.95;margin-bottom:22px;letter-spacing:.05em}
-#menu .sides{max-width:746px;gap:14px}
+#menu{padding-block:calc(3vh + 2.8em)}
+#menu .sides{width:100%;max-width:1040px;gap:14px}
+#menu .side.soloEntry{border-color:#8c5142;border-left-color:#e08063;background:var(--fibre),linear-gradient(118deg,#47241fea,#211412f5)}
+#menu .side.soloEntry b{color:#ffc2a8}
+#menu .side.soloEntry span{color:#e6c9ba}
+#menu .side.soloEntry .pathGlyph{color:#ffad8a17}
+#menu .side.soloEntry:hover,#menu .side.soloEntry:focus-visible{background:var(--fibre),linear-gradient(118deg,#65322a,#341b18);border-color:#f09e80}
 #menu .side{position:relative;border-radius:2px;padding:19px 24px 22px;background:linear-gradient(105deg,#35241de6,#190f0dc7);border:1px solid #88654a;border-left:3px solid #d89b63;transition:background .22s}
 #menu .side.g{background:linear-gradient(105deg,#25212de8,#150f1edb);border-color:#5f5266;border-left-color:#ab94bb}
 #menu .side:after{content:"↗";position:absolute;right:20px;top:16px;font-size:20px;color:#ecd6bd88}
@@ -1088,6 +1094,32 @@ body.learning #cv{filter:none!important}
 
 #closeWarning{position:fixed;z-index:1500;top:15%;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;box-sizing:border-box;padding:.7em 1.25em;color:#ffe0bd;background:linear-gradient(95deg,#1a100efa,#381914fa,#1a100efa);border:1px solid #af7046;border-left:4px solid #e39f66;box-shadow:0 4px 24px #000b,inset 0 0 0 3px #140c0a80;font:600 clamp(14px,1.3vw,19px)/1.6 system-ui;letter-spacing:.035em;pointer-events:none;text-align:center}
 
+.soloClock{display:inline-grid;grid-template-columns:auto auto auto;align-items:center;gap:.08em 1em;font-size:16px;color:#ebd8b6;background:linear-gradient(90deg,transparent,#0a0807d4 20%,#0a0807d4 80%,transparent);padding:.1em 1.6em;text-shadow:0 1px 3px #000;font-variant-numeric:tabular-nums}
+.soloClock small{font:1.14em var(--inkface);letter-spacing:.15em;color:#f7d79a}
+.soloClock strong{font:600 1.42em Consolas,monospace}
+.soloClock div{grid-column:1/-1;font-size:.91em;letter-spacing:.09em}
+.soloClock.enraged :is(small,div){color:#ff9984}
+.soloClock .grace{color:#96ead0!important}
+#hud.soloRage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,#33060357 94%,#11020389);pointer-events:none}
+#phone nav.soloNav{grid-template-columns:repeat(4,1fr)}
+#phone .soloDiary{padding:1.15em}
+#phone .soloDiary h3{color:#d7f7f0;letter-spacing:.1em;font-size:1.18em}
+.soloDiary p{color:#b3cacb;line-height:1.65;margin:1em 0}
+.soloDiary section{display:grid;grid-template-columns:1fr 1fr;gap:.78em}
+.soloDiary figure{padding:.7em;text-align:center;border-radius:9px;background:#0814199c;border:1px solid #87afad40;color:#c2eade}
+.soloDiary figure :is(i,img){display:grid;place-items:center;width:100%;height:6rem;object-fit:contain;font:2em var(--inkface);color:#61918c}
+.soloDiary figcaption{margin-top:.35em}
+.soloRow{display:flex;justify-content:space-between;border-top:1px solid #68838366;padding:.6em 0}
+.soloRow span{color:#9ed9c6}
+#diaryMap{width:100%;background:#0e1212;border-radius:4px}
+.soloLedger .soloStats{display:grid;grid-template-columns:repeat(4,1fr);gap:1em;margin:1.4em 0}
+.soloStats>div{border-left:2px solid #b68553;padding-left:1em;display:grid;gap:.4em;color:#dcb889}
+.soloStats strong{color:#ffebcb;font:1.72em Consolas,monospace}
+.ledger.soloLedger>p{line-height:1.7;color:#d8c6aa;padding-block:1.1em}
+#dlg .soloLedger{width:100%;overflow-wrap:anywhere}
+@media(max-width:760px){.soloLedger .soloStats{grid-template-columns:1fr 1fr}.soloLedger footer{flex-wrap:wrap}}
+
+
 /* 兩卷遊戲的入口與屠夫模式 */
 #huntUI{--ink:#f7e6c7;--gold:#dab178;--sub:#bdaf98;--red:#ce6749;--border:1px solid #95755677;position:fixed;inset:0;z-index:31;display:grid;place-items:center;font-size:clamp(14px,1.9vh,21px);color:var(--ink)}
 #huntUI button,.modeBack{font:inherit;background:#281f19b0;color:var(--ink);padding:.6em 1.25em;border:var(--border,1px solid #926649);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
@@ -1172,6 +1204,58 @@ body.learning #cv{filter:none!important}
 .hbTag:after{content:'';border:.38em solid transparent;border-top:.53em solid var(--rim)}
 .hbTag.me{--rim:#ffcc66}
 .hbTag.me b{position:absolute;top:0;left:calc(50% + 1em);padding:.06em .28em;background:#ffcf76;color:#3f1d0e;border-radius:3px;text-shadow:none;font-weight:bold;box-shadow:0 0 0 1px #3e2415}
+
+/* 主畫面分兩種模式，單人挑戰在箱女選單內。 */
+.hb-home .boxChapter .boxArt{object-position:94% center}
+.hb-home .pigChapter .pigArt{height:132%;top:2%}
+@media(max-width:940px) and (orientation:landscape){
+ #huntUI.hb-home .chapter h1{font-size:min(5vw,6vh)}
+ .hb-home .chapter p,.hb-home .chapter span{font-size:min(1.8vw,2.7vh)}
+}
+@media(max-width:720px) and (orientation:portrait){
+ #huntUI.hb-home{grid-template-rows:auto 1fr;padding:3vh 5vw;gap:2vh}
+ .hb-home>header small{font-size:11px}
+ .hb-home>header span{font-size:clamp(12px,3.4vw,15px);letter-spacing:.06em}.hb-home>header small{text-align:right;letter-spacing:0}
+ .hb-home .hbDuet{grid-template-columns:1fr;grid-template-rows:repeat(2,1fr);gap:1.4vh}
+ .hb-home .hbDuet .chapter{left:5%;bottom:12%}
+ .hb-home .hbDuet img{width:100%;right:0;left:auto;object-position:center 17%}
+ .hb-home .hbDuet .boxArt{object-position:92% center}
+ .hb-home .hbDuet .pigArt{right:-15%;height:112%}
+ .hb-home .hbDuet button::after{background:linear-gradient(0deg,#080808f2,transparent 75%),linear-gradient(90deg,#0d0b0b88,transparent)}
+ #huntUI.hb-home .chapter h1{font-size:min(6.7vw,4vh)}
+ .hb-home .chapter p{font-size:13px}.hb-home .chapter span{display:none}
+}
+.soloLobby{width:min(91vw,150vh,1530px);margin:4vh auto;font-size:clamp(14px,min(1.3vw,2.04vh),21px);color:#efdfc7}
+.soloLobby header,.soloLobby footer,.soloButtons,.soloLobby h3{display:flex;justify-content:space-between;align-items:center;gap:.8em}
+.soloLobby header{padding-bottom:1em;border-bottom:1px solid #a5794a77;margin-bottom:1.5em}
+.soloLobby header small,.soloLobby footer,.soloLobby h3 small{color:#dbb37e;letter-spacing:.12em;font-size:.88em}
+.soloLobby h1{letter-spacing:.18em;font-size:2.25em;line-height:1.35}
+.soloLine,.soloPair{display:grid;grid-template-columns:1.05fr 1fr;gap:3.1%}
+.soloPair{grid-template-columns:1fr 1fr;gap:4%}
+.soloPair button{padding:0;position:relative;isolation:isolate;overflow:hidden;border-radius:1px;text-align:left;min-height:24em;box-shadow:0 9px 22px #0009}
+.soloPair img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%;opacity:.55;filter:grayscale(.78);transition:.2s}
+.soloPair button::after{position:absolute;content:"";inset:0;z-index:-1;background:linear-gradient(0deg,#0c0908 1%,#120f0db5 19%,transparent 48%)}
+.soloPair button[aria-pressed=true]{outline:1px solid #cca469;outline-offset:3px;border-color:#e3bd82}
+.soloPair button[aria-pressed=true] img,.soloPair button:hover img{opacity:1;filter:none}
+.soloPair button[aria-pressed=true]::before{content:"獨";position:absolute;top:5%;left:8%;color:#f58a6b;border:3px double;font:1.65em/1.23 var(--inkface);padding:.06em .12em;transform:rotate(-9deg);background:#180a07aa}
+.soloPair span{position:absolute;bottom:5%;left:9%;color:#e2c394;letter-spacing:.13em}
+.soloPair b{display:block;font:500 1.62em/1.7 var(--inkface);color:#ffebc8}
+.soloBrief{display:flex;flex-direction:column;gap:.82em;line-height:1.66}
+.soloBrief h2{font:500 1.65em/1.5 var(--inkface);color:#ffdfae}
+.soloBrief ol{list-style:none;padding:0;display:grid;gap:.55em;color:#cfbfac}
+.soloBrief li{display:grid;grid-template-columns:5.6em auto}
+.soloBrief li b{color:#dfa468}.soloBrief li:nth-child(2) b{color:#f18a6f}
+#soloTalent{margin-top:auto;background:var(--fibre),linear-gradient(95deg,#85502d38,transparent);border-left:2px solid #c29059;padding:.72em 1em}
+#soloTalent p{margin:.38em 0;font-size:.96em}
+#soloTalent h3{font-size:1.13em}.soloKit{color:#beab8d;padding:.52em 0}
+#soloTalent .meterPick{margin:.3em 0 0}
+#soloTalent button{font-size:.9em}
+.soloButtons button{padding:.64em 1em;letter-spacing:.12em;min-width:33%}
+.soloButtons [data-a=soloStart]{flex:1;background:#deaf74;color:#231309;font-weight:bold}
+.soloButtons [data-a=soloStart]:is(:hover,:focus-visible){background:#ffdaaa}
+.soloLobby footer{margin-top:1.6em;color:#b79d80;font-size:.84em;flex-wrap:wrap}
+@media(max-width:830px){.soloLobby{width:90vw}.soloLine{grid-template-columns:1fr;gap:1.5em}.soloPair button{min-height:clamp(170px,44vw,320px)}.soloPair b{font-size:1.23em}.soloPair img{object-position:50% 14%}.soloPair button[aria-pressed=true]::before{font-size:1em}}
+
 </style></head><body>
 <canvas id="cv"></canvas><div id="grain"></div><div id="vig"></div><div id="fear"></div>
 <div id="hud" hidden>
@@ -5448,7 +5532,7 @@ void main() {
 </script><script>'use strict';
 // 可調數值集中在這裡。who：使用者＝已同意的規格；AI＝開發時補的值。
 var YX = (typeof YX !== 'undefined') ? YX : {};
-YX.VERSION = 'v0.13.13';
+YX.VERSION = 'v0.14.1';
 YX.JAM_THOUGHTS=['好痛苦…','快呼吸不到了…','到底怎麼了？','怎麼會這樣？','到底發生什麼事了…'];
 YX.GHOST_GOAL = 3;
 YX.GHOST_MAJOR = 5;
@@ -5692,8 +5776,8 @@ YX.PRIVATE_TASKS={
   ]
 };
 YX.taskPool=p=>YX.PRIVATE_TASKS[p.key].concat(YX.COMMON_TASKS);
-YX.privateTask=function(seed,p){
-  const list=YX.taskPool(p);
+YX.privateTask=function(seed,p,solo=false){
+  const list=YX.taskPool(p).filter(q=>!solo||['nerve','gifts','alone','survey','pulses'].includes(q[0]));
   const draw=YX.rng(seed^Math.imul(YX.PEOPLE.indexOf(p)+1,0x5286c19d));
   const [id,title,reason,goal,need,unit]=list[Math.floor(draw()*list.length)];
   return {id,title,reason,goal,need,unit,count:0,doneAt:null,seen:new Set(),groups:new Map()};
@@ -5956,6 +6040,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
 (function (YX) {
   var M = YX.Map, DT = 1 / 60; YX.DT = DT;
   function Sim(o) {
+    this.solo=o.solo?{slots:new Set(),rooms:new Set(),opened:new Set(),until:0,rage:false,last:false,rings:0,shift:false}:null;
     this.o = o; this.cfg = Object.assign(YX.defaults(), o.cfg || {}); this.seed = o.seed >>> 0; this.t = 0; this.phase = 'setup'; this.left = this.cfg.setup; this.incense = this.cfg.incense;
     M.layout(o.layout ? this.seed : null); this.omen(o.diff); var r = YX.rng(this.seed), S = this; this.rAI = []; for (var i = 0; i < 7; i++) this.rAI.push(YX.rng(this.seed * 31 + 1000 + i * 7919));
     this.rShift = YX.rng(this.seed * 211 + 431);
@@ -5973,7 +6058,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     this.doors = M.doors.map(function () { return { open: 0, hold: 0, lock: 0 }; }); this.gate = false;this.hunt=-1;this.rCall=YX.rng(this.seed*79+541);
     this.safeOpen=false; this.keyHolder=-1; this.keyDrop=null;
     this.doorOpen = function (id) { return M.doors[id].gate ? S.gate : S.doors[id].open > 0&&!S.doors[id].sealed&&!(S.doors[id].lock>0); };
-    var folk = YX.PEOPLE.slice(); if (o.human === 'exp') { var chosen = YX.profile(o.role); folk[folk.indexOf(chosen)] = folk[0]; folk[0] = chosen; } this.ex = folk.map(function (p, i) { var s = M.SPAWN[i]; return { id: i, name: p.name, role: p.role, p: p, human: o.human === 'exp' && i === 0, alive: true, escaped: false, f: 0, x: s[0], z: s[1], yaw: Math.PI, pitch: 0, mode: 'walk',
+    var folk = this.solo?[YX.profile(o.role==='emf'?'emf':'host')]:YX.PEOPLE.slice(); if (!this.solo && o.human === 'exp') { var chosen = YX.profile(o.role); folk[folk.indexOf(chosen)] = folk[0]; folk[0] = chosen; } this.ex = folk.map(function (p, i) { var s = M.SPAWN[i]; return { id: i, name: p.name, role: p.role, p: p, human: o.human === 'exp' && i === 0, alive: true, escaped: false, f: 0, x: s[0], z: s[1], yaw: Math.PI, pitch: 0, mode: 'walk',
       mx: 0, mz: 0, speed: 0, known: [null, null, null, null], how: [null, null, null, null], act: null, tx: null, say: null, sendCd: 0, jam: 0, stagger: 0, moved: 0, wrong: [], diedAt: 0 }; });
     // 真人選角會佔第 0 格。相同神智的順序按本局角色抽籤，與席位無關。
     const tie=YX.rng(this.seed*223+3209),rank=YX.PEOPLE.map(()=>tie());
@@ -5981,13 +6066,67 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     this.board = [null, null, null, null]; this.msgs = []; this.lastPos = {};
     this.g = { human: o.human === 'ghost', cid: -1, res: -1, chance: 0, moveCd: 0, catchLeft: 0, spirit: this.cfg.spirit0, awake: 0, wakes: 0, wasted: 0, moves: 0, wcd: 0, charge: 2, refill: [], locked: false, kcd: 0, jcd: 0, jamLeft: 0, tcd: 0, lv: 1, lvEat: 0, lvSp: 0, levelAt: 0, shiftUntil:0, pcd: 0, doom: -1, doomed: false, free: 0, dcd: 0, gain: {} }; this.phantom = null; this.knocks = []; this.beeps = []; this.tel = M.phones.map(function () { return { left: 0, tk: 0 }; });
     this.traps = []; this.usedAnchor = {}; this.whispers = []; this.begs = []; this.tries = 0; this.safeFailures=[]; this.lockUser = -1; this.firstOut = -1; this.endAt = -1; this.result = null; this.ev = []; this.log = []; this.noise = {}; this.stat = { wake1: null, legal1: null, move1: null, note4: null, all4: null, msgs: 0, tells: 0, dropped: 0, trapHit: 0, whispers: 0 };
-    this.tasks=this.ex.map(e=>{e.taskBonus=0;return YX.privateTask(this.seed,e.p);});
+    if(this.solo){this.g.lv=2;this.cfg.wake=90;this.cfg.wrongTime=0;this.incense=Infinity;}
+    this.tasks=this.ex.map(e=>{e.taskBonus=0;return YX.privateTask(this.seed,e.p,!!this.solo);});
     this.rClumsy=YX.rng(this.seed^0x6ed23bf1);
     this.initKit(); this.initRoomKey(); this.initPapers();
     if(!o.training&&!o.exam)this.stockSnacks();
     if (YX.AI) YX.AI.init(this);
   }
   var P = Sim.prototype;
+  // 獨闖古宅。狀態只屬於本局，所有操控方共用模擬層的技能檢查。
+  P.soloProgress=function(slot){
+    const a=this.solo,g=this.g;
+    if(!a||a.slots.has(slot))return;
+    a.slots.add(slot);
+    if(a.last)return;
+    const count=a.slots.size;
+    g.lv=Math.min(5,2+count);
+    if(count===3){
+      a.rage=true;
+      this.stat.rage=this.elapsed();
+      g.wcd=g.kcd=g.tcd=g.jcd=g.pcd=g.dcd=g.shiftUntil=0;
+      this.note('她數到三了。箱女暴走');
+    }else this.note('讀到第 '+count+' 張紙條，箱女 '+g.lv+' 級');
+    this.emit('countdown',{count,lv:g.lv});
+  };
+  P.soloPause=function(){
+    return this.solo?Math.max(0,this.solo.until-this.t-1e-8):0;
+  };
+  P.controlEnded=function(){
+    if(this.solo)this.solo.until=this.t+5;
+  };
+  P.controlReady=function(){
+    return !this.solo||(!this.soloPause()&&this.hunt<0&&!this.roomTrap&&!this.g.jamLeft);
+  };
+  P.skillFee=function(key){return this.cfg[key]*(this.solo?.rage ? .5 : 1);};
+  P.canSpeak=function(){
+    const w=this.whispers.at(-1);
+    return !this.solo||(!this.solo.last&&(!w||this.t>=w.t+w.ct.end));
+  };
+  P.endJam=function(){
+    const g=this.g;
+    g.jamLeft=0;g.spirit=g.savedSpirit||0;g.savedSpirit=0;
+    g.jcd=this.solo?.rage?0:this.cfg.jamCd;
+    this.controlEnded();this.emit('jamend',{});
+  };
+  P.soloFinal=function(){
+    const a=this.solo,g=this.g;
+    if(!a||a.last)return;
+    a.last=true;a.rings=this.hunt<0?1:0;
+    g.res=-1;g.locked=false;g.lockTarget=null;g.tcd=0;g.doom=-1;
+    if(this.roomTrap){this.roomTrap.left=0;this.stepLock();}
+    if(g.jamLeft){
+      for(const e of this.ex){
+        if(this.headache(e)>0&&e.freeze<=this.headache(e)+DT)e.freeze=0;
+        e.jam=e.headacheUntil=0;e.jamMind=e.omenCheck=e.fake=null;
+      }
+      this.endJam();
+    }
+    this.phantom=null;
+    this.note(a.rings?'尾聲。她還能打一通電話。':'尾聲。正在響的就是最後一通。');
+  };
+
   // 任務只讀本人已完成的操作，不查其他人的背包、未開櫃物品或鬼的藏點。
   // 不發群組訊息，不寫公開事件；只有本人能在對局中查看。
   P.creditTask=function(e,id,key,group){
@@ -6127,7 +6266,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     this.omens.forEach(function (o) { for (var k in o.mul || {}) S.cfg[k] *= o.mul[k]; if (o.phone) S.phoneMul = o.phone; if (o.nolamp) S.noLamp = true; }); };
   P.isOpen = function (c) { return this.cont[c].openT > 0; };
   P.emit = function (type, d) { d = d || {}; d.type = type; d.t = this.t; d.n = this.ev.length; this.ev.push(d); return d; };
-  P.note = function (text) { this.log.push({ t: this.cfg.incense - this.incense, text: text }); };
+  P.note = function (text) { this.log.push({ t: this.solo?(this.t0==null?0:this.elapsed()):this.cfg.incense - this.incense, text: text }); };
   P.alive = function () { return this.ex.filter(function (e) { return e.alive && !e.escaped; }); };
   P.humanIn = function () { return this.ex.some(function (e) { return e.human && e.alive && !e.escaped; }); };
   P.start = function () { if (this.phase !== 'setup') return; if (this.g.cid < 0) { var c = this.legalHides(), r = this.rAI[6]; if(!c.length)return; this.g.cid = c[Math.floor(r() * c.length)]; this.note('箱女藏進 ' + M.containers[this.g.cid].full); } this.clearOut(); this.phase = 'play'; this.t0 = this.t; this.emit('start'); };
@@ -6148,7 +6287,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   };
   P.addWake = function (amt) {
     if (this.phase !== 'play' || this.firstOut >= 0 || amt <= 0) return;
-    var g=this.g;g.awake+=amt;
+    var g=this.g;g.awake+=amt*(this.solo?1.5:1);
     while (g.awake >= this.cfg.wake) { g.awake -= this.cfg.wake; g.wakes++; if (this.stat.wake1 == null) this.stat.wake1 = this.elapsed(); g.moveCd=0; this.grantMove('chance'); this.emit('wake', { secret: 1 }); this.note('箱女驚醒');
       if (g.res >= 0 && g.cid >= 0) { if (this.cont[g.cid].by >= 0) g.locked = true; else if (this.canHide(g.res)) this.relocate(g.res,"wake"); else { g.res = -1; this.emit('resfail', { secret: 1 }); } } }
   };
@@ -6157,11 +6296,12 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   P.level = function () { return this.g.lv; };
   const LEVEL_WAIT = 180;
   P.levelWait = function () {
+    if(this.solo)return Infinity;
     return this.phase==='setup' ? LEVEL_WAIT : Math.max(0, LEVEL_WAIT - (this.elapsed()-this.g.levelAt));
   };
   P.levelUp = function (timed=false) {
     const g=this.g;
-    if(g.lv>=5 || this.phase!=='play')return;
+    if(this.solo||g.lv>=5 || this.phase!=='play')return;
     if(timed){
       if(this.levelWait()>1e-7)return;
       this.stat.timeLevels=(this.stat.timeLevels||0)+1;
@@ -6173,8 +6313,8 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     this.emit('level',{lv:g.lv,timed,secret:1});
     this.note((timed?'三分鐘未升級，':'')+'箱女升到 '+g.lv+' 級');
   };
-  P.cool = function () { return 1 - this.cfg.lvCd * (this.level() - 1); };
-  P.elapsed = function () { return this.t - this.t0; };
+  P.cool = function () { return this.solo?.rage?0:1 - this.cfg.lvCd * (this.level() - 1); };
+  P.elapsed = function () { return this.t0==null?0:this.t - this.t0; };
   // 首次藏身沒有舊櫃。紙條和最多兩件道具只抽一次，全部放在同一個空櫃。
   P.clearOut=function(cid=this.g.cid){
     const s=this.cont[cid];
@@ -6289,7 +6429,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     return this.ex.some(e=>e.alive&&!e.escaped&&e.f===k.f&&M.roomAt(e.f,e.x,e.z)===room);
   };
   P.hideReason = function(c){if(this.phase==='setup'&&!M.redRooms.has(M.containers[c]?.room))return '開局只能藏在紅光房間';return this.occupied(c)?'房內有探險者，不能移入':'目前不可選';};
-  P.canHide = function (c) { return this.baseHide(c)&&!this.occupied(c); };
+  P.canHide = function (c) { return !this.solo?.last&&this.baseHide(c)&&!this.occupied(c); };
   P.mayHide = P.canHide;
   P.baseHide = function (c) { if (this.boxAt(c)) return false; var k = M.containers[c], s = this.cont[c]; return !!(k && k.hide && s.openT <= 0 && s.by < 0 && c !== this.g.cid && (this.phase !== 'setup' || M.redRooms.has(k.room))); };
   P.legalHides = function () { var S = this; return M.containers.filter(function (c) { return S.canHide(c.id); }).map(function (c) { return c.id; }); };
@@ -6301,7 +6441,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     this.g[source]++;return true;
   };
   P.moveSource=function(){return ['chance','catchLeft','free'].find(k=>this.g[k]>0)||'';};
-  P.canMove = function () { var g = this.g; return this.phase === 'play' && !g.moveCd && !!this.moveSource() && g.cid >= 0 && this.cont[g.cid].by < 0 && this.legalHides().length > 0; };
+  P.canMove = function () { if(this.solo?.last)return false;var g = this.g; return this.phase === 'play' && !g.moveCd && !!this.moveSource() && g.cid >= 0 && this.cont[g.cid].by < 0 && this.legalHides().length > 0; };
   P.gPick = function (c) { // 布局時選藏身處
     var g = this.g; if (!this.canHide(c)) return { ok: false, why: this.hideReason(c) }; if (this.phase === 'setup') { g.cid = c; return { ok: true }; }
     return { ok: false, why: '目前不可選' }; };
@@ -6338,7 +6478,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   P.shiftPool = function(){
     const pool={empty:[]};
     for(const k of Object.keys(YX.SHIFT_KINDS))pool[k]=[];
-    if(this.phase!=='play'||this.g.cid<0||this.g.jamLeft>0||this.shiftLeft())return pool;
+    if(this.solo?.last||(this.solo?.rage&&!this.solo.shift)||this.phase!=='play'||this.g.cid<0||this.g.jamLeft>0||this.shiftLeft())return pool;
     const busy=new Set();
     for(const e of this.alive()){
       const room=M.roomAt(e.f,e.x,e.z);
@@ -6379,7 +6519,8 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
       b.item=a[slot];a[slot]=null;
       if(!a.item&&a.item2){a.item=a.item2;a.item2=null;}
     }
-    this.g.shiftUntil=this.t+YX.SHIFT_SECONDS;
+    if(this.solo?.rage)this.solo.shift=false;
+    else this.g.shiftUntil=this.t+YX.SHIFT_SECONDS;
     this.stat.shifts=(this.stat.shifts||0)+1;
     this.emit('shift',{kind,name,from:id,to,secret:1});
     return {ok:true};
@@ -6387,7 +6528,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   P.gReserve = function (c) { var g = this.g; if (c < 0) { g.res = -1; return { ok: true }; } if (this.phase !== 'play' || g.cid < 0 || !this.canHide(c)) return { ok: false, why: this.hideReason(c) }; g.res = c; g.locked = false; return { ok: true }; };
   P.relocate=function(c,source){
     const g=this.g,credit=source==='wake'&&g.chance?'chance':this.moveSource();
-    if(this.phase!=='play'||g.cid<0)return {ok:false,why:'現在不能移形'};
+    if(this.solo?.last||this.phase!=='play'||g.cid<0)return {ok:false,why:'現在不能移形'};
     if(g.moveCd>0)return {ok:false,why:'移形冷卻中，驚醒可立即重置'};
     if(!credit||!g[credit])return {ok:false,why:'沒有移形機會'};
     if(this.cont[g.cid].by>=0)return {ok:false,why:'有人正在搜你的藏身處，不能移形'};
@@ -6401,20 +6542,20 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   };
   // ---- 低喃 ----
   YX.charTimes = function (text) { var t = 0, a = []; var g = YX.graphemes(text); for (var i = 0; i < g.length; i++) { a.push(t); var c = g[i]; t += c === '，' || c === '、' ? .3 : /[。！？!?]/.test(c) ? .45 : c === '…' ? .4 : .2; } a.end = t + .3; return a; };
-  P.whisperCost = function (s) { return this.cfg.wBase + YX.graphemes(YX.cleanText(s)).length; };
-  P.whisper = function (text) { text = YX.cleanText(text); var g = this.g, c = this.whisperCost(text); if (!text) return { ok: false, why: '還沒有輸入台詞' }; if (YX.graphemes(text).length > 30) return { ok: false, why: '最多 30 個字' }; if (this.phase !== 'play' || g.cid < 0) return { ok: false, why: '沒有藏身處時不能低喃' }; if (g.wcd > 0) return { ok: false, why: '低喃冷卻中' }; if(g.jamLeft>0)return {ok:false,why:'全屋干擾中'}; if (g.spirit < c) return { ok: false, why: '靈力不足' };
+  P.whisperCost = function (s) { return (this.cfg.wBase + YX.graphemes(YX.cleanText(s)).length)*(this.solo?.rage ? .5 : 1); };
+  P.whisper = function (text) { text = YX.cleanText(text); var g = this.g, c = this.whisperCost(text); if (!text) return { ok: false, why: '還沒有輸入台詞' }; if (YX.graphemes(text).length > 30) return { ok: false, why: '最多 30 個字' }; if (this.phase !== 'play' || g.cid < 0) return { ok: false, why: '沒有藏身處時不能低喃' }; if (!this.canSpeak()||g.wcd > 0) return { ok: false, why: '低喃冷卻中' }; if(g.jamLeft>0)return {ok:false,why:'全屋干擾中'}; if (g.spirit < c) return { ok: false, why: '靈力不足' };
     g.spirit -= c; g.wcd = this.cfg.wCd * this.cool(); var k = M.containers[g.cid], ct = YX.charTimes(text), S = this; this.stat.whispers++;
     var w = { id: this.whispers.length, text: text, chars: YX.graphemes(text), x: k.x, z: k.z, f: k.f, t: this.t, ct: ct, field: M.field(k.f, k.fx, k.fz, this.doorOpen, 16), heard: {} }; this.whispers.push(w); this.addAct(2, k.f, k.x, k.z, 'whisper'); this.emit('whisper', { w: w, x: w.x, z: w.z, f: w.f }); this.note('箱女低喃「' + text + '」（' + k.full + '）'); return { ok: true }; };
   P.band = function (w, e) { var d = M.fieldAt(w.field, e.f, e.x, e.z); return d < 3 ? 3 : d < 6 ? 2 : d < 10 ? 1 : d < 15 ? 0 : -1; };
 
   // ---- 靈異技能 ----
   // 箱中異響：讓一個沒搜過的容器發出敲擊聲。不顯示、也不改變內容
-  P.canKnock = function (c) { var g = this.g; return this.phase === 'play' && g.cid >= 0 && g.kcd <= 0 && !g.jamLeft && g.spirit >= this.cfg.knock && !!this.cont[c] && M.containers[c].hide && !this.isOpen(c); };
-  P.knock = function (c) { if (!this.canKnock(c)) return { ok: false, why: '目前不能用箱中異響' }; var g = this.g, k = M.containers[c]; g.spirit -= this.cfg.knock; g.kcd = this.cfg.knockCd * this.cool(); this.stat.knocks = (this.stat.knocks || 0) + 1;
+  P.canKnock = function (c) { var g = this.g; if(this.solo&&(this.solo.last||this.t-this.knocks.at(-1)?.t<2))return false; return this.phase === 'play' && g.cid >= 0 && g.kcd <= 0 && !g.jamLeft && g.spirit >= this.skillFee('knock') && !!this.cont[c] && M.containers[c].hide && !this.isOpen(c); };
+  P.knock = function (c) { if (!this.canKnock(c)) return { ok: false, why: '目前不能用箱中異響' }; var g = this.g, k = M.containers[c]; g.spirit -= this.skillFee('knock'); g.kcd = this.cfg.knockCd * this.cool(); this.stat.knocks = (this.stat.knocks || 0) + 1;
     this.knocks.push({ c: c, x: k.x, z: k.z, f: k.f, t: this.t, field: M.field(k.f, k.fx, k.fz, this.doorOpen, 16), heard: {} }); this.addAct(3, k.f, k.x, k.z, 'knock'); this.emit('knock', { cid: c, x: k.x, z: k.z, f: k.f }); this.note('箱中異響：' + k.full); return { ok: true }; };
   // 鬼來電：讓一支室內電話響起來。沒人接，鈴聲會變成聲響；接了，會聽到她
-  P.canRing = function (i) { var g = this.g, T = this.tel[i]; return this.phase === 'play' && g.lv >= 4 && g.cid >= 0 && this.hunt<0 && g.tcd <= 0 && !g.jamLeft && g.spirit >= this.cfg.ring && !!T && T.left <= 0 && !(this.roomKey.opened==null&&M.phones[i].room===this.roomKey.room); };
-  P.ring = function (i) { if(this.roomKey.opened==null&&M.phones[i]?.room===this.roomKey.room)return {ok:false,why:'房門還沒解鎖，這支電話暫時不能響'}; if (!this.canRing(i)) return { ok: false, why: this.g.lv < 4 ? '4 級才能打電話' : '目前不能打電話' }; var g = this.g, Q = M.phones[i]; g.spirit -= this.cfg.ring; this.hunt=i;
+  P.canRing = function (i) { if(!this.controlReady()||this.solo?.last&&!this.solo.rings)return false; var g = this.g, T = this.tel[i]; return this.phase === 'play' && (g.lv >= 4||!!this.solo?.last) && g.cid >= 0 && this.hunt<0 && g.tcd <= 0 && !g.jamLeft && g.spirit >= this.skillFee('ring') && !!T && T.left <= 0 && !(this.roomKey.opened==null&&M.phones[i].room===this.roomKey.room); };
+  P.ring = function (i) { if(this.roomKey.opened==null&&M.phones[i]?.room===this.roomKey.room)return {ok:false,why:'房門還沒解鎖，這支電話暫時不能響'}; if (!this.canRing(i)) return { ok: false, why: this.g.lv < 4 ? '4 級才能打電話' : '目前不能打電話' }; var g = this.g, Q = M.phones[i]; g.spirit -= this.skillFee('ring'); this.hunt=i;if(this.solo?.last)this.solo.rings=0;
     this.tel[i]={left:60,tk:0,reopen:this.gate,started:this.elapsed()};this.gate=false;
     // 關門時仍在門檻上的人留在室內，已逃出者不受影響。
     const door=M.GATE;
@@ -6422,9 +6563,9 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
      this.stat.rings = (this.stat.rings || 0) + 1; this.addAct(3, Q.f, Q.x, Q.z, 'ring'); this.note('鬼來電：' + Q.full); this.emit('callstart', { i: i, x: Q.x, z: Q.z, f: Q.f }); return { ok: true }; };
   P.canAnswer = function (e, i) { var Q = M.phones[i]; return this.canAct(e) && this.tel[i].left > 0 && e.f === Q.f && Math.hypot(e.x - Q.x, e.z - Q.z) < 1.6 && M.los(e.f,e.x,e.z,Q.f,Q.x,Q.z,this.doorOpen); };
   P.endCall=function(i,expired){
-    if(i!==this.hunt)return;
+    if(i<0||i!==this.hunt)return;
     const T=this.tel[i];
-    T.left=0;this.hunt=-1;this.gate=T.reopen;this.g.tcd=this.cfg.ringCd;
+    T.left=0;this.hunt=-1;this.gate=T.reopen;this.g.tcd=this.solo?.rage?0:this.cfg.ringCd;this.controlEnded();
     for(const o of this.ex)if(o.tx?.m.kind==='callHelp')o.tx=null;
     if(expired){
       this.stat.callTimeouts=(this.stat.callTimeouts||0)+1;
@@ -6475,18 +6616,18 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
       this.addNoise(this.cfg.nRing*2,'ring',q.x,q.z,q.f);
     });
   };
-  P.canPhantom = function (i) { var g = this.g, e = this.ex[i]; return this.phase === 'play' && g.lv >= 3 && g.cid >= 0 && g.pcd <= 0 && !g.jamLeft && g.spirit >= this.cfg.ph && !this.phantom && !!e && e.alive && !e.escaped && M.playerFloor(e)===M.containers[g.cid].f; };
+  P.canPhantom = function (i) { if(this.solo?.last)return false;var g = this.g, e = this.ex[i]; return this.phase === 'play' && g.lv >= 3 && g.cid >= 0 && g.pcd <= 0 && !g.jamLeft && g.spirit >= this.skillFee('ph') && !this.phantom && !!e && e.alive && !e.escaped && M.playerFloor(e)===M.containers[g.cid].f; };
   P.phantomSpot=function(i){var e=this.ex[i],f=M.playerFloor(e),q=null; for (var d = 4.5; d > 1.4 && !q; d -= .5) for (var a = 0; a < 7 && !q; a++) { var y = e.yaw + (a % 2 ? 1 : -1) * Math.ceil(a / 2) * .45, x = e.x + Math.sin(y) * d, z = e.z + Math.cos(y) * d, w = M.roomAt(f, x, z); if (w && !M.inRamp(x, z) && M.los(f, e.x, e.z, f, x, z, this.doorOpen)) q = { x: x, z: z, f }; }
     return q;
   };
   P.castPhantom = function (i) { if (!this.canPhantom(i)) return { ok: false, why: this.g.lv < 3 ? '3 級才能用鬼幻影' : '目前不能用鬼幻影' }; var g = this.g, e = this.ex[i], q = this.phantomSpot(i);
-    if (!q) return { ok: false, why: '他身邊太窄，幻影出不來' }; g.spirit -= this.cfg.ph; g.pcd = this.cfg.phCd * this.cool(); this.phantom = { id: (this.stat.phantoms || 0) + 1, x: q.x, z: q.z, f: q.f, e: i, t: 0, yaw: 0, hit: {} }; this.stat.phantoms = this.phantom.id; this.addAct(3, q.f, q.x, q.z, 'phantom'); this.emit('phantom', { e: i, x: q.x, z: q.z, f: q.f }); this.note('鬼幻影出現在 ' + e.name + ' 附近'); return { ok: true }; };
+    if (!q) return { ok: false, why: '他身邊太窄，幻影出不來' }; g.spirit -= this.skillFee('ph'); g.pcd = this.cfg.phCd * this.cool(); this.phantom = { id: (this.stat.phantoms || 0) + 1, x: q.x, z: q.z, f: q.f, e: i, t: 0, yaw: 0, hit: {} }; this.stat.phantoms = this.phantom.id; this.addAct(3, q.f, q.x, q.z, 'phantom'); this.emit('phantom', { e: i, x: q.x, z: q.z, f: q.f }); this.note('鬼幻影出現在 ' + e.name + ' 附近'); return { ok: true }; };
   P.stepPhantom = function () { var S = this, g = this.g, h = this.phantom, c = this.cfg; if (g.pcd > 0) g.pcd -= DT; if (!h) return; h.t += DT; var o = this.ex[h.e]; if (o.alive && !o.escaped && M.playerFloor(o) === h.f && h.t > .5) { var dx = o.x - h.x, dz = o.z - h.z, d = Math.hypot(dx, dz) || 1; h.yaw = Math.atan2(dx, dz); h.x += dx / d * Math.min(d, c.phV * DT); h.z += dz / d * Math.min(d, c.phV * DT); } else h.yaw = Math.atan2(o.x - h.x, o.z - h.z);
     this.alive().forEach(function (e) { if (M.playerFloor(e) !== h.f) return; var d = Math.hypot(h.x - e.x, h.z - e.z), was = h.hit[e.id] || 0, lose = 0; if (d < .7 && h.t > .5) lose = c.sTouch; else if (d < 11 && ((h.x - e.x) * Math.sin(e.yaw) + (h.z - e.z) * Math.cos(e.yaw)) / (d || 1) > .55 && M.los(h.f, e.x, e.z, h.f, h.x, h.z, S.doorOpen)) lose = c.sSee; if (lose <= was) return; h.hit[e.id] = lose; S.emit('haunt', { e: e.id, touch: lose === c.sTouch, x: h.x, z: h.z, f: h.f }); S.hurt(e, lose - was, 'phantom'); if (lose === c.sTouch) h.t = 99; });
     if (h.t >= c.phTime) { this.phantom = null; this.emit('phantomend', { x: h.x, z: h.z, f: h.f }); } };
   // 索命：一局一次。盯上神智最低的人，他下次開箱時，她會直接出現在那個箱子裡
   P.lowest = function () { return this.alive().sort(function (a, b) { return a.san - b.san || a.targetTie - b.targetTie; })[0]; };
-  P.canDoom = function () { var g = this.g; return this.phase === 'play' && g.lv >= 5 && !g.doomed && g.cid >= 0 && !g.jamLeft && g.spirit >= this.cfg.doom && this.alive().length > 0; };
+  P.canDoom = function () { if(this.solo)return false;var g = this.g; return this.phase === 'play' && g.lv >= 5 && !g.doomed && g.cid >= 0 && !g.jamLeft && g.spirit >= this.cfg.doom && this.alive().length > 0; };
   P.castDoom = function () { if (!this.canDoom()) return { ok: false, why: this.g.lv < 5 ? '5 級才能索命' : this.g.doomed ? '索命一局只有一次' : '目前不能索命' }; var g = this.g, e = this.lowest(); g.spirit -= this.cfg.doom; g.doomed = true; g.doom = e.id; this.stat.dooms = 1; this.emit('doom', { e: e.id, secret: 1 }); this.note('索命：盯上 ' + e.name); return { ok: true }; };
   // 鎖門與索命同在五級解鎖，各自判定可用性。
   // 每個封閉房間只有一張籤，與人數、位置順序或真人席無關。走廊、玄關與樓梯有開放通道。
@@ -6497,14 +6638,14 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   }).filter(t=>t.doors.length);
   P.lockChoices=function(){
     const alive=this.alive(),occupied=new Set(alive.map(e=>M.roomAt(e.f,e.x,e.z)?.id));
-    return trapRooms.filter(q=>occupied.has(q.room)&&q.doors.every(i=>{
+    return trapRooms.filter(q=>!this.solo?.rooms.has(q.room)&&occupied.has(q.room)&&q.doors.every(i=>{
       const d=M.doors[i];
       return !this.doors[i].lock&&!alive.some(e=>e.f===d.f&&e.x>d.x0-.3&&e.x<d.x1+.3&&e.z>d.z0-.3&&e.z<d.z1+.3);
     }));
   };
   P.lockReady=function(){
     const g=this.g;
-    return this.phase==='play'&&g.lv>=5&&g.dcd<=0&&g.cid>=0&&!g.jamLeft&&g.spirit>=this.cfg.lock&&!this.roomTrap;
+    return !this.solo?.last&&this.controlReady()&&this.phase==='play'&&g.lv>=5&&g.dcd<=0&&g.cid>=0&&!g.jamLeft&&g.spirit>=this.skillFee('lock')&&!this.roomTrap;
   };
   P.canLock=function(){
     return !this.g.lockTarget&&this.lockReady()&&this.lockChoices().length>0;
@@ -6517,6 +6658,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     const e=this.ex[id],g=this.g;
     if(!e?.alive||e.escaped||!this.lockReady())return {ok:false,why:'目前無法指定這名探險者'};
     const site=this.trapSite(e);
+    if(site&&this.solo?.rooms.has(site.room))return {ok:false,why:'這間已封鎖過'};
     // 在房內可立即施法。走廊先掛預約，不預扣靈力或抽取其他人。
     if(site&&this.lockChoices().some(x=>x.room===site.room))return this.lockDoor(id);
     g.lockTarget={id,room:null,left:2.5};
@@ -6556,7 +6698,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
         seen.push([e,d||M.doors[doors[0]],inside]);
       }
     }
-    g.spirit-=this.cfg.lock;g.dcd=this.cfg.lockCd;this.stat.locks=(this.stat.locks||0)+1;
+    g.spirit-=this.skillFee('lock');g.dcd=this.solo?.rage?0:this.cfg.lockCd;this.solo?.rooms.add(room);this.stat.locks=(this.stat.locks||0)+1;
     this.roomTrap={room,doors,left:this.cfg.lockT,serial:this.stat.locks};
     for(const id of doors){
       const d=M.doors[id],s=this.doors[id];s.open=0;s.lock=this.cfg.lockT;
@@ -6587,7 +6729,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
       if(!q.left){const d=M.doors[id];this.emit('doorunlock',{d:id,x:d.x,z:d.z,f:d.f});}
     }
     if(!q.left){
-      this.roomTrap=null;
+      this.roomTrap=null;this.controlEnded();
       for(const e of this.ex){
         if(e.trapRoom!=null)for(const id of q.doors)if(e.ai?.mem.lock)delete e.ai.mem.lock[id];
         e.trapRoom=null;e.trapReported=false;
@@ -6597,11 +6739,11 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     }
   };
   // 唯一例外。索命僅能跟隨被標記者實際開始的那次搜索。
-  P.doomMove = function (e, c) { var g = this.g; if (!M.containers[c] || !M.containers[c].hide || g.doom !== e.id || g.cid < 0 || this.boxAt(c) || this.cont[g.cid].by >= 0) return; g.doom = -1; if (g.cid === c) return; var from = g.cid, k = M.containers[from]; this.unseal(); this.swapIn(from, c, true); g.cid = c; g.res = -1; g.moves++; g.moveCd=YX.MOVE_INTERVAL; this.addAct(4, k.f, k.x, k.z, 'move'); this.emit('relocate', { from: from, to: c, doom: 1, secret: 1 }); this.note('索命：箱女移到 ' + M.containers[c].full); };
+  P.doomMove = function (e, c) { if(this.solo)return false;var g = this.g; if (!M.containers[c] || !M.containers[c].hide || g.doom !== e.id || g.cid < 0 || this.boxAt(c) || this.cont[g.cid].by >= 0) return; g.doom = -1; if (g.cid === c) return; var from = g.cid, k = M.containers[from]; this.unseal(); this.swapIn(from, c, true); g.cid = c; g.res = -1; g.moves++; g.moveCd=YX.MOVE_INTERVAL; this.addAct(4, k.f, k.x, k.z, 'move'); this.emit('relocate', { from: from, to: c, doom: 1, secret: 1 }); this.note('索命：箱女移到 ' + M.containers[c].full); };
 
   P.canJam=function(){
     const g=this.g;
-    return this.phase==='play'&&g.cid>=0&&g.jcd<=0&&!(g.jamLeft>0)&&g.spirit>=this.cfg.jam&&this.alive().length>0;
+    return !this.solo?.last&&this.controlReady()&&this.phase==='play'&&g.cid>=0&&g.jcd<=0&&!(g.jamLeft>0)&&g.spirit>=this.skillFee('jam')&&this.alive().length>0;
   };
   // 心聲只用對局時鐘和獨立亂數，不產生聲響，也不改變遊戲抽籤。
   P.jamThought=function(e,first=false){
@@ -6626,6 +6768,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   P.jamPhone=function(){
     if(!this.canJam())return {ok:false,why:'目前不能干擾手機'};
     const g=this.g,targets=this.alive(),cut=targets.filter(e=>e.tx).length;
+    g.savedSpirit=this.solo?.rage?g.spirit-this.skillFee('jam'):0;
     g.spirit=0;g.jamLeft=this.cfg.jamTime;
     for(const e of targets){
       const interrupted=!!e.tx;
@@ -6654,14 +6797,14 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     const g=this.g;
     if(g.jamLeft>0){
       g.jamLeft-=DT;
-      if(g.jamLeft<1e-8){g.jamLeft=0;g.spirit=0;g.jcd=this.cfg.jamCd;this.emit('jamend',{});}
+      if(g.jamLeft<1e-8)this.endJam();
     }else if(g.jcd>0){g.jcd-=DT;if(g.jcd<1e-8)g.jcd=0;}
   };
 
   // ---- 陷阱 ----
   P.trapWobble = function (tr) { return tr.type === 'vase' && ((this.t - tr.t0) % 2) < .6; };
   // 換防也要有可用次數，且只能替換電腦自己設的陷阱。
-  P.canTrap = function (a,replace) { var A = M.anchors[a], g = this.g;
+  P.canTrap = function (a,replace) { if(this.solo?.last)return false; var A = M.anchors[a], g = this.g;
     if(replace!=null&&!this.traps.some(t=>t.a===replace&&t.bot))return false;
     if (!A || this.phase !== 'play' || (A.type === 'floor' && g.lv < 2) || g.charge < 1 || (this.traps.length >= 2 && replace==null) || this.usedAnchor[a] || this.traps.some(function (t) { return t.a === a; })) return false;
     return !this.alive().some(function (e) { return e.f === A.f && Math.hypot(e.x - A.x, e.z - A.z) < A.r + .1; }); };
@@ -6669,7 +6812,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     if (!this.canTrap(a,replace)) return { ok: false, why: '目前不可設置' };
     if(replace!=null){this.gUntrap(replace);this.stat.retraps=(this.stat.retraps||0)+1;}
     var A = M.anchors[a], g = this.g; g.charge--; g.refill.push(this.t + this.cfg.trapCd); this.traps.push({ a: a, type: A.type, x: A.x, z: A.z, f: A.f, r: A.r, t0: this.t, bot }); this.emit('trapset', { a, bot, replace, secret: 1 }); return { ok: true }; };
-  P.gUntrap = function (a) { var i = this.traps.findIndex(function (t) { return t.a === a; }); if (i < 0) return { ok: false }; this.traps.splice(i, 1); return { ok: true }; };
+  P.gUntrap = function (a) { if(this.solo?.last)return {ok:false}; var i = this.traps.findIndex(function (t) { return t.a === a; }); if (i < 0) return { ok: false }; this.traps.splice(i, 1); return { ok: true }; };
 
   // ---- 探險者動作 ----
   P.reach = function (e, k) { var x = Math.max(k.x0, Math.min(e.x, k.x1)), z = Math.max(k.z0, Math.min(e.z, k.z1)); return e.f === k.f && Math.hypot(e.x - x, e.z - z) < 1.25 && M.los(e.f, e.x, e.z, k.f, k.x + k.nx * (k.d / 2 + .05), k.z + k.nz * (k.d / 2 + .05), this.doorOpen); };
@@ -6691,12 +6834,14 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   const reportPage=p=>shortPage(p)+(p.judge>0?' (真字跡)':p.judge<0?' (假字跡)':p.pair?' ('+p.pair+')':'');
   P.initPapers=function(){
     for(const n of this.notes){n.slot=n.i;n.ink=0;}
+    if(!this.solo){
     const rnd=YX.rng(this.seed*107+6719),slot=Math.floor(rnd()*4);
     const digit=(this.code[slot]+1+Math.floor(rnd()*9))%10;
     const spots=M.containers.filter(c=>(this.roomKey.withNote||c.room!==this.roomKey.room)&&this.cont[c.id].note<0&&!this.keySlots.has(c.id));
     const from=spots[Math.floor(rnd()*spots.length)].id;
     this.cont[from].note=4;
     this.notes.push({i:4,slot,digit,ink:1,from,holder:-1,loose:null,lost:false});
+    }
     this.assignScript();this.published={};this.paperSeq=0;this.photoSeq=0;
     for(const e of this.ex){
       e.papers={};e.paperRev=0;e.inkReady=false;e.inkSolved=false;e.inkPair='';
@@ -6750,6 +6895,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     return this.paperRows(e).map((r,i)=>r.all.length?r.value:(e.board[i]??e.known[i]));
   };
   P.unreported=function(e){
+    if(this.solo)return [];
     return Object.values(e.papers).filter(p=>p.local&&(!p.posted||e.p.key==='pal'&&(p.judge&&!p.publicJudge||p.pair&&!p.publicPair))).sort(paperOrder);
   };
   P.toPhotograph=function(e){
@@ -6803,6 +6949,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   };
   P.take=function(e,n){
     n.loose=null;n.holder=e.id;n.order=++this.paperSeq;
+    if(this.solo)this.soloProgress(n.slot);
     this.learn(e,n.i,'親自讀到');this.comparePapers(e);
     if(n.first==null){
       n.first=this.elapsed();
@@ -6892,6 +7039,10 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     YX.AI?.opened(this,e,c);
     const foundKey=this.findRoomKey(e,c);
     if(!occ)this.taskSearch(e,k);
+    if(this.solo&&!occ&&!this.solo.opened.has(c)){
+      this.solo.opened.add(c);
+      if(this.solo.rage&&!this.solo.last)this.solo.shift=true;
+    }
     if (occ) { this.swallow(e, k, by); if (n) { n.loose = { f: k.f, x: k.fx, z: k.fz }; this.stat.dropped++; this.note('第 ' + (n.slot + 1) + ' 位紙條從箱女身下掉出'); this.emit('drop', { i: n.i, is:[n.i], x: k.fx, z: k.fz, f: k.f }); } }
     else if (n) { this.note(e.name + ' 在 ' + k.full + ' 找到第 ' + (n.slot + 1) + ' 位'); this.take(e, n); } if (!occ && its.length) this.emit('founditem', { e: e.id, cid: c, ks: its.map(function (q) { return q.k; }), note: !!n }); else if (!occ && !n && !doll && !foundKey) this.emit('empty', { e: e.id, cid: c });
   };
@@ -6921,6 +7072,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     this.note(e.name + (call?' 接聽鬼來電':' 打開 ' + k.full) + (by ? '，被箱人 ' + by.name + ' 抓住' : '，被吞噬') + (secret.length ? '。沒說出的第 ' + secret.map(function (i) { return i + 1; }).join('、') + ' 位現在沒人知道' : '') + (fell.length ? '。第 ' + fell.map(function (n) { return n.slot + 1; }).join('、') + ' 位紙條掉在地上' : '')); this.emit('swallow', { call,by: by ? by.id : -1, e: e.id, cid: k.id, x: k.x, z: k.z, f: k.f });
     if (fell.length) this.emit('drop', { is: fell.map(function (n) { return n.i; }), who: e.id, x: k.fx, z: k.fz, f: k.f });
     this.addAct(5, k.f, k.x, k.z, by?'boxCatch':'swallow'); this.witness(e,call?null:k.id);
+    if(this.solo){g.eaten=1;this.finish('ghost',call?'接聽鬼來電時被抓':'被箱女抓住');return;}
     e.box={cid:-1,wait:this.cfg.boxT,catchLeft:0,got:0};
     if(by){
       if(by.box.moveCd!==0)by.box.catchLeft=1;by.box.got++;by.box.next=0;
@@ -7017,7 +7169,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     if(n==='trapped')return '【'+m.place+'】的門全鎖上了，暫時進出不了！';
     if(n==='callHelp')return '【'+m.place+'】在響！誰能幫我接一下電話？'; if (n === 'pos') return '我現在在【' + m.place + '】。'; if (n === 'help') return '我在【' + m.place + '】，有人能過來嗎？'; if (n === 'suspect') return '【' + m.place + '】有低喃聲，小心。'; if (n === 'scout') return '我這裡【' + m.place + '】有異狀，有沒有人願意幫忙探查一下？'; if (n === 'clear') return '我查過【' + m.place + '】了，沒有聽到動靜。'; if (n === 'searched') return '我搜過【' + m.place + '】了。'; if (n === 'gather') return '到【1F・玄關】集合！'; if (n === 'coming') return '我正趕往【' + m.place + '】！'; if (n === 'leave') return '先離開那裡！'; if (n === 'cant') return '我過不去。'; if (n === 'heal') return '我有恢復道具，這就過去【' + m.place + '】。'; if (n === 'nolight') return '我在【' + m.place + '】，沒有燈了，可以跟著你嗎？'; if (n === 'lowbat') return '我在【' + m.place + '】，手機快沒電了，誰有行動電源？';
     if (n === 'share') return '【' + m.place + '】有' + YX.ITEMS[m.k].name + '，我留在那裡了。'; if (n === 'odd') return '我懷疑【' + m.place + '】有問題，先別開。'; if (n === 'emf') return emfReport(m); if (n === 'photo') return '我在【' + m.place + '】拍了 ' + m.n + ' 張照片，先傳上來。'; return ''; };
-  P.send = function (e, kind, d) { if (this.phase !== 'play' || !e.alive || e.escaped || e.tx || e.act || e.say || e.use || e.freeze > 0 || e.sendCd > 0 || !this.online(e)) return false; d = d || {}; if (d.ref != null && !this.msgs[d.ref]) return false; if (kind === 'share' && !e.left || kind === 'emf' && !e.lastEmf || kind === 'photo' && !e.photos.some(function (q) { return !q.up; }) || kind === 'odd' && !M.containers[d.cid]) return false;  var r = M.roomAt(e.f, e.x, e.z), m = { kind: kind, from: e.id, place: d.place || (r ? r.full : '樓梯'), room: d.room != null ? d.room : (r ? r.id : -1), f: e.f, x: e.x, z: e.z, i: d.i, ref: d.ref };
+  P.send = function (e, kind, d) { if (this.solo||this.phase !== 'play' || !e.alive || e.escaped || e.tx || e.act || e.say || e.use || e.freeze > 0 || e.sendCd > 0 || !this.online(e)) return false; d = d || {}; if (d.ref != null && !this.msgs[d.ref]) return false; if (kind === 'share' && !e.left || kind === 'emf' && !e.lastEmf || kind === 'photo' && !e.photos.some(function (q) { return !q.up; }) || kind === 'odd' && !M.containers[d.cid]) return false;  var r = M.roomAt(e.f, e.x, e.z), m = { kind: kind, from: e.id, place: d.place || (r ? r.full : '樓梯'), room: d.room != null ? d.room : (r ? r.id : -1), f: e.f, x: e.x, z: e.z, i: d.i, ref: d.ref };
     if(kind==='omen'){
       const info=this.omenReport(e);if(!info||d.ref!=null)return false;
       m.room=info.room;m.place=info.place;m.warning=info.text;
@@ -7113,7 +7265,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     this.emit('msg', { m: m }); var S = this; this.alive().forEach(function (o) { if (!S.online(o)) return; S.emit('chime', { e: o.id, own: o === e, x: o.x, z: o.z, f: o.f }); S.addNoise(S.cfg.nPhone, 'phone', o.x, o.z, o.f); }); e.phone = Math.max(0, e.phone - 1); };
   // 密碼只開主臥的保險櫃。鑰匙獨立於背包，只有持有人能從玄關內側開門。
   P.ensureReturnTime=function(){
-    if(this.stat.reserveUsed||this.phase!=='play'||this.firstOut>=0)return;
+    if(this.solo||this.stat.reserveUsed||this.phase!=='play'||this.firstOut>=0)return;
     this.stat.reserveUsed=true;
     const add=Math.max(0,this.cfg.finalTime-this.incense);
     if(add>1e-7){
@@ -7150,14 +7302,14 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     this.emit('lock', { e: e.id }); return true; };
   P.closeLock = function (e) { if (this.lockUser === e.id) this.lockUser = -1; };
   P.submit = function (e, code) { if (this.phase !== 'play' || this.lockUser !== e.id || this.safeOpen || !e.alive || e.escaped || !this.atLock(e) || !/^\d{4}$/.test(code)) return null; var L = M.LOCK; this.lockUser = -1;
-    if (code === this.code.join('')) { this.ensureReturnTime();this.safeOpen=true;this.keyHolder=e.id;this.stat.openSafe=this.elapsed();
+    if (code === this.code.join('')) { this.ensureReturnTime();this.safeOpen=true;this.keyHolder=e.id;this.stat.openSafe=this.elapsed();this.soloFinal();
       this.emit('safe',{e:e.id,x:L.x,z:L.z,f:L.f});this.note(e.name+' 打開主臥室保險櫃，取得大門鑰匙'); return true; }
     this.tries++;
     if(!this.safeFailures.includes(code))this.safeFailures.push(code);
     if(!e.wrong.includes(code))e.wrong.push(code);
     this.emit('wrong', { e: e.id, code: code, x: L.x, z: L.z, f: L.f }); this.note(e.name + ' 輸入 ' + code + '，錯誤第 ' + this.tries + ' 次');
     var S = this; this.alive().forEach(function (o) { if (o !== e && o.f === L.f && Math.hypot(o.x - L.x, o.z - L.z) < 4 && M.los(L.f, o.x, o.z, L.f, L.x, L.z, S.doorOpen)&&!o.wrong.includes(code)) o.wrong.push(code); });
-    if (this.tries >= 3) { this.finish('ghost', '密碼錯了三次'); return false; } this.addNoise(this.cfg.nWrong, 'wrong', L.x, L.z, L.f); this.incense -= this.cfg.wrongTime; if (this.incense <= 0) { this.incense = 0; this.finish('ghost', '猜錯耗盡香火'); } return false; };
+    if (this.tries >= 3) { if(this.solo)this.addNoise(this.cfg.nWrong,'wrong',L.x,L.z,L.f); this.finish('ghost', '密碼錯了三次'); return false; } this.addNoise(this.cfg.nWrong, 'wrong', L.x, L.z, L.f); if(this.solo)return false; this.incense -= this.cfg.wrongTime; if (this.incense <= 0) { this.incense = 0; this.finish('ghost', '猜錯耗盡香火'); } return false; };
   // 同分共用名次。名次只看實際逃出的個人流量，失敗者另外列出。
   P.standings=function(){
     const order=this.ex.slice().sort((a,b)=>Math.round(b.views)-Math.round(a.views)||a.id-b.id);
@@ -7179,7 +7331,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   P.finish = function (who, why) { if (this.phase === 'over') return; this.phase = 'over'; var out = this.ex.filter(function (e) { return e.escaped; }).length, n = this.ex.length; this.alive().forEach(function (e) { e.act = e.tx = e.say = e.use = null; }); // 箱女按未逃出人數分級。每位探險者按自己是否逃出判定。
     this.ex.forEach(function(e) { e.bonus = e.escaped ? this.collection(e) : 0; e.views += e.bonus; }, this);
     const captured=this.caught(),got=n-out,stranded=got-captured;
-    const ghostGrade=YX.ghostGrade(got,this.cfg.goal),gw=ghostGrade!=='落敗';
+    const ghostGrade=this.solo?(got?'勝利':'落敗'):YX.ghostGrade(got,this.cfg.goal),gw=ghostGrade!=='落敗';
     if(stranded)this.note('仍在屋內 '+stranded+' 人，計入箱女戰果');
     this.result={captured,stranded,ghostGrade,win: gw ? out ? 'both' : 'ghost' : out ? 'exp' : 'none', ghost: gw, got: got, why: why, out: out, grade: !out ? '' : out * 3 <= n ? '慘勝' : out * 3 <= n * 2 ? '勝利' : '完勝', t: this.elapsed() }; this.note('結束：' + why); this.emit('over'); };
 
@@ -7199,7 +7351,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   P.step = function () {
     if (this.phase === 'over') return; var S = this, cfg = this.cfg, i; this.t += DT;
     if (this.phase === 'setup') { this.left -= DT; if (this.o.human !== 'ghost' && this.left > 3) this.left = 3; if (YX.AI) YX.AI.setup(this); if (this.left <= 0) { this.start(); } return; }
-    this.incense -= DT; var g = this.g; if (g.wcd > 0) g.wcd -= DT; if (g.kcd > 0) g.kcd -= DT; g.refill = g.refill.filter(function (x) { if (x <= S.t) { g.charge = Math.min(2, g.charge + 1); return false; } return true; });
+    if(!this.solo)this.incense -= DT; var g = this.g; if (g.wcd > 0) g.wcd -= DT; if (g.kcd > 0) g.kcd -= DT; g.refill = g.refill.filter(function (x) { if (x <= S.t) { g.charge = Math.min(2, g.charge + 1); return false; } return true; });
     g.moveCd=tickWindow(g.moveCd);
     this.cont.forEach(function (c, id) { if (c.openT > 0) { c.openT -= DT; if (c.openT <= 0) { c.openT = 0; var k = M.containers[id]; S.emit('contclose', { cid: id, x: k.x, z: k.z, f: k.f }); } } });
     this.checkDigits();
@@ -7238,8 +7390,8 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     this.checkDigits(); // 處理最後一幀完成的開櫃、當面告知與回報
     // 同一幀先結算正常升級，時間保底不會再升一次。猜錯扣香不影響計時。
     if(g.lv<5 && this.levelWait()<=1e-7)this.levelUp(true);
-    var A = this.alive(); if (this.firstOut >= 0) { if (!A.length || this.t >= this.endAt || this.incense <= 0) this.finish('exp', '有人逃出古宅'); return; }
-    if (!A.length) return this.finish('ghost', '全員被抓'); if (this.incense <= 0) { this.incense = 0; this.finish('ghost', '香火熄滅'); }
+    var A = this.alive(); if (this.firstOut >= 0) { if (!A.length || this.t >= this.endAt || this.incense <= 0) this.finish('exp', this.solo?'獨自逃出古宅':'有人逃出古宅'); return; }
+    if (!A.length) return this.finish('ghost', '全員被抓'); if (!this.solo&&this.incense <= 0) { this.incense = 0; this.finish('ghost', '香火熄滅'); }
   };
   P.move = function (e) {
     if(this.uploading(e)){e.mx=e.mz=e.speed=0;return;}
@@ -7764,9 +7916,9 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     const rest=S.ex.filter(e=>e!==host&&e!==meter);
     for(let i=rest.length-1;i>0;i--){const j=Math.floor(social()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]];}
     S.rSocial=social;
-    const party=[host,rest[0],meter,rest[1],rest[2],rest[3]];
+    const party=S.solo?S.ex:[host,rest[0],meter,rest[1],rest[2],rest[3]];
     // 只保證兩位能預警的人朝不同方向，其他人可能剛好選到同一間。
-    const home=[rooms[0],rooms[1],rest[2].ai.mem.home];
+    const home=S.solo?[rooms[0]]:[rooms[0],rooms[1],rest[2].ai.mem.home];
     party.forEach((e,i)=>{
       e.ai.mem.home=home[Math.floor(i/2)];
       const rolled=Math.floor(social()*(e.p.key==='pal'?4:3));
@@ -7910,7 +8062,16 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
       if (m.ring[i] == null && T.heard && T.heard.includes(e.id)) m.ring[i] = now;
     });
     // 看到幻影或被碰到：逃開
-    var H = S.phantom; if (H && H.hit[e.id] && m.ph !== H.id) { m.ph = H.id; if (e.act) S.cancelAct(e); e.ai.goal = null; e.ai.think = 0; e.ai.scare = { x: H.x, z: H.z, f: H.f, until: now + 3 + r() * 2 }; }
+    var H = S.phantom;
+    if(H&&H.hit[e.id]&&m.ph!==H.id){
+      m.ph=H.id;
+      // 單人測試角色先躲避，遇到一連串幻影仍會找機會完成動作。傷害照算。
+      if(!S.solo||now>=(m.evadeAfter||0)){
+        if(S.solo)m.evadeAfter=now+14;
+        if(e.act)S.cancelAct(e);
+        e.ai.goal=null;e.ai.think=0;e.ai.scare={x:H.x,z:H.z,f:H.f,until:now+3+r()*2};
+      }
+    }
     // 敲擊聲：近的聽得出是哪個櫃子，遠的只知道大概
     S.knocks.forEach(function (w) { if (w.heard['a' + e.id]) return; w.heard['a' + e.id] = 1; if (S.t > w.t + 2) return; var b = S.band(w, e); if (b < 1) return; var rad = b >= 2 ? .3 : 4, amt = b === 3 ? .6 : b === 2 ? .45 : .15;
       M.containers.forEach(function (k) { if (k.f === w.f && Math.hypot(k.x - w.x, k.z - w.z) < rad) { var s = m.sus[k.id]; m.sus[k.id] = { v: Math.min(.95, (s ? s.v : 0) + amt), t: now }; } }); if (b >= 2 && e.act && e.act.cid === w.c && r() > e.p.brave * .8) { S.cancelAct(e); e.ai.goal = null; } });
@@ -7938,7 +8099,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
 
   // ---------- 探險者決策（純函式：只讀 v） ----------
   function bagOf(e) { var o = {}; e.bag.forEach(function (q) { if (q) o[q.k] = (o[q.k] || 0) + 1; }); return o; }
-  function view(S, e) { var a = e.ai, li = S.lightOf(e); return { exam:!!S.o.exam, now: S.elapsed(), incense: S.incense, tries: S.tries, penalty: S.cfg.wrongTime, humanIn: S.humanIn(), board: e.board.slice(), known: e.known.slice(), digits:S.digitsFor(e),rows:S.paperRows(e),fresh:S.unreported(e),carry:S.held(e).length,samples:e.inkSeen.size,solved:e.inkSolved,pal:S.ex.find(a=>a.p.key==='pal').id,mayAsk:S.t>=e.nextRequest, san: e.san, noPhone: !S.online(e), light: li ? li.k : null, full: S.slot(e) < 0, bag: bagOf(e), devLow: S.weakest(e) ? S.weakest(e).ch : 100, phone: e.phone, x: e.x, z: e.z, f: e.f, p: e.p, id: e.id, mem: a.mem, wrong: e.wrong.slice(), reportAt: a.reportAt, style: AI.style, think: S.cfg.aiThink, busySend: !!e.tx || e.sendCd > 0 || !S.online(e), vW: S.cfg.vWalk * S.pace(e), tellDist: S.cfg.tellDist, scare: a.scare }; }
+  function view(S, e) { var a = e.ai, li = S.lightOf(e); return { exam:!!S.o.exam, now: S.elapsed(), incense: S.incense, tries: S.tries, penalty: S.cfg.wrongTime, humanIn: S.humanIn(), board: e.board.slice(), known: e.known.slice(), digits:S.digitsFor(e),rows:S.paperRows(e),fresh:S.unreported(e),carry:S.held(e).length,samples:e.inkSeen.size,solved:e.inkSolved,pal:S.ex.find(a=>a.p.key==='pal')?.id??-1,mayAsk:!S.solo&&S.t>=e.nextRequest, san: e.san, noPhone: !S.online(e), light: li ? li.k : null, full: S.slot(e) < 0, bag: bagOf(e), devLow: S.weakest(e) ? S.weakest(e).ch : 100, phone: e.phone, x: e.x, z: e.z, f: e.f, p: e.p, id: e.id, mem: a.mem, wrong: e.wrong.slice(), reportAt: a.reportAt, style: AI.style, think: S.cfg.aiThink, busySend: !!S.solo||!!e.tx || e.sendCd > 0 || !S.online(e), vW: S.cfg.vWalk * S.pace(e), tellDist: S.cfg.tellDist, scare: a.scare }; }
   AI.view = view; // 測試用：確認每個人只用自己的資料
   function dist(v, o) { return M.est(v, o); }
   // 封印解開前她一定還在開局那幾間：別處安全，那幾間不碰為妙
@@ -8233,7 +8394,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   AI.floorBound=(S,e)=>!e.human&&e.ai?.social===3&&!escorted(S,e);
   function partners(S){
     const now=S.elapsed();
-    if(S.o.exam||S.o.training||S.t<(S.socialAt||0))return;
+    if(S.solo||S.o.exam||S.o.training||S.t<(S.socialAt||0))return;
     S.socialAt=S.t+.18;
     for(const e of S.ex){
       if(!e.alive||e.escaped)continue;
@@ -8322,7 +8483,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
         // 只有持有人自己可以決定交件。絕不替真人送出背包物件。
         if(!AI.style&&e.p.key!=='pal'&&S.held(e).length&&!e.tx&&!S.busy(e)){
           const pal=S.ex.find(o=>o.p.key==='pal');
-          if(S.canGive(e,pal)&&S.givePapers(e,pal)){
+          if(pal&&S.canGive(e,pal)&&S.givePapers(e,pal)){
             m.inkMeet=null;m.waitInk=0;a.goal=null;a.path=null;a.think=.4;
           }
         }
@@ -8395,7 +8556,11 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
             }
             a.wait = 1.6 + r();
           } } if (S.lockUser === e.id) { a.wait -= DT; if (a.wait <= 0) { var vv = view(S, e), nn = AI.decide(vv, r); if (nn.k === 'lock') S.submit(e, nn.code); else if (nn.k === 'guess'){const code=AI.guessCode(nn.dig,e.wrong,r,nn.choices);if(code)S.submit(e,code);else S.closeLock(e);} else S.closeLock(e); a.goal = null; a.think = 1; } } } else if (go(S, e, M.SAFE_FRONT, hurry) === 0) a.goal = null; break;
-        case 'flee': var best = a.fleeTo; if (!best || a.fleeT !== G.from.until) { a.fleeT = G.from.until; var bd = -1; best = null; for (var i = 0; i < 8; i++) { var q = { f: e.f, x: e.x + Math.sin(i * .785) * 3.2, z: e.z + Math.cos(i * .785) * 3.2 }, w = M.roomAt(q.f, q.x, q.z); if (!w || w.name === '門外庭院') continue; const cell=M.cellOf(q.f,q.x,q.z); if(cell<0)continue; q=M.cellPos(cell); if(q.f!==e.f)continue; d = Math.hypot(q.x - G.from.x, q.z - G.from.z) + (M.los(e.f, e.x, e.z, q.f, q.x, q.z, S.doorOpen) ? 2 : 0); if (d > bd) { bd = d; best = q; } } a.fleeTo = best; } if (!best || go(S, e, best, 'walk') <= 0) stop(e); break;
+        case 'flee': var best = a.fleeTo; if (!best || a.fleeT !== G.from.until) { a.fleeT = G.from.until; var bd = -1; best = null; for (var i = 0; i < 8; i++) { var q = { f: e.f, x: e.x + Math.sin(i * .785) * 3.2, z: e.z + Math.cos(i * .785) * 3.2 }, w = M.roomAt(q.f, q.x, q.z); if (!w || w.name === '門外庭院'||S.solo&&w.id===m.blocked) continue; const cell=M.cellOf(q.f,q.x,q.z); if(cell<0)continue; q=M.cellPos(cell); if(q.f!==e.f)continue; d = Math.hypot(q.x - G.from.x, q.z - G.from.z) + (M.los(e.f, e.x, e.z, q.f, q.x, q.z, S.doorOpen) ? 2 : 0); if (d > bd) { bd = d; best = q; } } a.fleeTo = best; } if(!best||go(S,e,best,'walk')<=0){
+          stop(e);
+          if(S.solo){a.scare=null;a.fleeTo=null;a.goal=null;a.think=.2;}
+        }
+        break;
         case 'loose': if (S.paperInReach(e,G,1.2)) { stop(e); if (S.pickAt(e,G)) a.think = .6; delete m.loose[G.i]; a.goal = null; } else if (go(S, e, G, hurry) < 0) { delete m.loose[G.i]; a.goal = null; } break;
         case 'answer':
           if (S.canAnswer(e, G.i)) {
@@ -8542,11 +8707,18 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   function ideas(S,on){
     const g=S.g,k=M.containers[g.cid],people=S.alive(),plans=[];
     if(!k||S.phase!=='play'||!people.length)return plans;
-    const add=(p,score)=>{if(p)plans.push({...p,score,cost:['vase','floor','shift'].includes(p.k)?0:p.k==='say'?S.whisperCost(p.text):S.cfg[p.k]});};
+    const add=(p,score)=>{if(p)plans.push({...p,score,cost:['vase','floor','shift'].includes(p.k)?0:p.k==='say'?S.whisperCost(p.text):S.skillFee(p.k)});};
+    if(S.solo?.last){
+      if(on('ring')&&S.solo.rings)add(ringPlan(S,people),100);
+      return plans;
+    }
     if(on('vase')||on('floor'))add(trapPlan(S,people,on),68);
     if(!g.jamLeft){
       const near=people.filter(e=>range(e,k)<9),searching=S.cont[g.cid].by>=0;
 
+      // 單人不傳群組訊息。只看已經開始的動作或當前位置。
+      if(S.solo&&on('jam')&&S.canJam()&&people.some(e=>e.act||range(e,M.LOCK)<3))
+        add({k:'jam',label:'全屋干擾・阻斷偵測'},86);
       if(on('jam')&&S.canJam()&&people.some(e=>e.tx))add({k:'jam',label:'全屋干擾・攔截傳訊'},98);
       if(on('shift')&&S.canShiftNote())add({k:'shift',label:'物品調換・隨機密碼紙片'},60);
       if(on('ph')&&S.firstOut<0&&g.lv>=3&&g.pcd<=0)add(phantomPlan(S,people),90);
@@ -8559,7 +8731,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
           .sort((a,b)=>W[b.id]-W[a.id])[0];
         if(q&&W[k.id])add({k:'knock',i:q.id,label:'異響・'+q.full},45);
       }
-      if(on('say')&&g.wcd<=0&&!searching&&g.spirit>=55&&near.some(e=>e.san<40)&&near.every(e=>range(e,k)>3)){
+      if(on('say')&&S.canSpeak()&&g.wcd<=0&&!searching&&g.spirit>=55&&near.some(e=>e.san<40)&&near.every(e=>range(e,k)>3)){
         const text=YX.LINES[S.stat.whispers%YX.LINES.length];
         if(S.whisperCost(text)<=g.spirit)add({k:'say',text,label:'低喃「'+text+'」'},35);
       }
@@ -8686,10 +8858,11 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
       return {plans,input:{phase:'pick one starting hide in a red room',targets}};
     }
     const people=S.alive(),here=M.containers[g.cid];
-    const input={phase:'ambush',seconds:Math.ceil(S.incense),self:here.full,level:g.lv,
+    const input={phase:'ambush',seconds:S.solo?undefined:Math.ceil(S.incense),elapsed:S.solo?Math.floor(S.elapsed()):undefined,self:here.full,level:g.lv,
       spirit:Math.floor(g.spirit),wake:Math.floor(g.awake),moves:S.moveCount(),moveCD:Math.ceil(g.moveCd),
       autoAssist:L.auto(),survivors:people.map(e=>({id:e.id,room:M.roomAt(e.f,e.x,e.z)?.full||'樓梯',
         search:e.act?label(e.act.cid):undefined})),targets};
+    if(S.solo)input.challenge={stage:S.solo.last?'last call only':S.solo.rage?'rage':'solo',controlGrace:Math.ceil(S.soloPause()),remainingCalls:S.solo.last?S.solo.rings:undefined};
     add('wait',{k:'wait',label:'等待'});
     if(L.auto())add('assist_off',{k:'assist_off',label:'停用自動輔助'});
     else add('assist_on',{k:'assist_on',label:'啟用自動輔助'});
@@ -8702,7 +8875,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
       add('phantom_'+e.id,{k:'ph',e:e.id,label:'鬼幻影 · '+e.name});
     M.phones.forEach((q,i)=>{if(S.canRing(i))add('ring_'+i,{k:'ring',i,label:'來電 · '+q.full},q.full);});
     YX.LINES.forEach((text,i)=>{
-      if(!g.jamLeft&&g.wcd<=0&&g.spirit>=S.whisperCost(text))
+      if(S.canSpeak()&&!g.jamLeft&&g.wcd<=0&&g.spirit>=S.whisperCost(text))
         add('whisper_'+i,{k:'say',text,label:'低喃 · '+text},text);
     });
     const d=o=>Math.min(...people.map(e=>range(e,o)));
@@ -8711,7 +8884,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
       add('knock_'+q.id,{k:'knock',i:q.id,label:'異響 · '+q.full},q.full);
     for(const q of M.anchors.filter(a=>S.canTrap(a.id)).sort(close).slice(0,8))
       add(q.type+'_'+q.id,{k:q.type,a:q.id,label:'布置 · '+q.full},q.full);
-    for(const trap of S.traps.filter(t=>t.bot)){
+    for(const trap of S.traps.filter(t=>t.bot&&!S.solo?.last)){
       const q=M.anchors[trap.a];
       add('remove_'+trap.a,{k:q.type,remove:trap.a,label:'撤除 · '+q.full},q.full);
     }
@@ -8733,7 +8906,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     if(L.auto()&&S.t>=(st.aidNext||0)){
       st.aidNext=S.t+.45;
       // 只根據地圖上的人、搜索、技能與陷阱。略過需要探險者私有狀態的條件。
-      for(const p of ideas(S,k=>k!=='say'&&k!=='jam')){
+      for(const p of ideas(S,k=>k!=='say'&&(S.solo||k!=='jam'))){
         if(execute(S,p)){
           L.ghostResult(S,p,true,true);S.stat.aided=(S.stat.aided||0)+1;
           st.aidNext=S.t+1.2;break;
@@ -8761,7 +8934,14 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   function ghost(S){
     if(YX.LocalTeam?.controls(S,'ghost'))return modelGhost(S);
     const st=S.gai;st.next-=DT;if(st.next>0)return;st.next=.3;
-    const gv=AI.gview(S),U=st.used||(st.used={}),wait=AI.SKILL[S.diff].wait;
+    if(S.solo?.last){
+      if(S.solo.rings&&S.controlReady()){
+        const plan=ringPlan(S,S.alive());
+        if(plan)execute(S,plan);
+      }
+      return;
+    }
+    const gv=AI.gview(S),U=st.used||(st.used={}),wait=S.solo?.rage?0:AI.SKILL[S.diff].wait;
     if(S.unsealed==null&&gv.now<20)gv.chance=false;
     const keys={knock:'K',jam:'J',ph:'P',ring:'T',lock:'D'};
     gv.best=()=>ideas(S,k=>{
@@ -9237,7 +9417,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   V.scare = function (t) { V.scareT = t; };
   V.resize = function () { var w = innerWidth, h = innerHeight, q = (YX.set ? YX.set.quality : 1) * (V.autoQ || 1); V.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2) * q * (V.tape ? (YX.set.horror?.84:.62) : 1)); V.r.setSize(w, h, false); V.cam.aspect = w / h; V.fov(); if (V.ready) V.r.render(V.scene, V.cam); }; // 改大小會清空畫布，立刻補畫
   V.fov = function () { V.cam.fov = V.over ? 42 : (YX.set ? YX.set.fov : 65); V.cam.updateProjectionMatrix(); };
-  V.reset = function () { V.eye = 0; V.furnish(); V.scareT = -9; V.cont.forEach(function (c) { c.open = 0; c.slam = -9; c.kn = -9; }); V.doors.forEach(function (d) { d.k = 0; }); for (var k in V.vases) { V.vases[k].v.visible = true; V.vases[k].sh.visible = false; } for (k in V.planks) V.planks[k].c.visible = V.planks[k].b.visible = false; V.smokeT = -9; V.ghoul.visible = false; if(V.ink)V.ink.visible=false; };
+  V.reset = function () { V.eye = 0; V.people?.forEach(p=>p.g.visible=false); V.notes?.forEach(n=>n.visible=false); V.furnish(); V.scareT = -9; V.cont.forEach(function (c) { c.open = 0; c.slam = -9; c.kn = -9; }); V.doors.forEach(function (d) { d.k = 0; }); for (var k in V.vases) { V.vases[k].v.visible = true; V.vases[k].sh.visible = false; } for (k in V.planks) V.planks[k].c.visible = V.planks[k].b.visible = false; V.smokeT = -9; V.ghoul.visible = false; if(V.ink)V.ink.visible=false; };
   V.knock = function (id, t) { V.cont[id].kn = t; };
   V.swallow = function (k, t, first, box, owner) { V.boxOwner=owner; V.gBox = !!box; V.gk = k; V.cont[k.id].slam = t; V.smokeT = t; };
   // cam: {mode:'first', e, a} 或 {mode:'over', x,z,f,yaw,dist}
@@ -11496,14 +11676,14 @@ Y.ButcherView=build;
    if(U.active){A.pause(false);A.amb(0);Y.S=null}
    U.active=false;mode='';
  }
- U.close=release;
+ U.close=release;U.home=hub;
  function hub(){
   screenMode.leave();release();
   show('home','<header><i>幽</i><span>幽匣　／　最後一場直播</span><small>選擇模式　　'+Y.VERSION+'</small></header>'+
    '<div class="hbDuet">'+
-    action('boxes','<img alt="" class="boxArt"><div class="chapter"><sup>壹　／　反躲貓貓</sup><h1>箱女模式</h1><p>她藏起來了。你敢打開嗎？</p><span>探險者　・　箱女</span><strong>進入古宅　→</strong></div>','boxChapter')+
-    action('pig','<img alt="" class="pigArt"><div class="chapter"><sup>貳　／　躲貓貓</sup><h1>屠夫模式</h1><p>六個人躲起來。他只放走一個。</p><span>倖存者　・　屠夫</span><strong>前往獵場　→</strong></div>','pigChapter')+'</div>'+
-    '<footer>壹　尋找密碼，帶著鑰匙逃出去。<span>貳　活過五輪，等他替你開門。</span></footer>');
+    action('boxes','<img alt="" class="boxArt"><div class="chapter"><sup>壹　／　反躲貓貓</sup><h1>箱女模式</h1><p>她藏起來了。你敢打開嗎？</p><span>六人對局　・　單人挑戰</span><strong>進入古宅　→</strong></div>','boxChapter')+
+    action('pig','<img alt="" class="pigArt"><div class="chapter"><sup>貳　／　躲貓貓</sup><h1>屠夫模式</h1><p>六個人躲起來。他只放走一個。</p><span>倖存者　・　屠夫</span><strong>前往獵場　→</strong></div>','pigChapter')+'</div>'+ 
+    '<footer>門上有一行血字。<span>「來玩吧！」</span></footer>');
   root.querySelector('.boxArt').src=document.querySelector('.arrivalArt').src;
   root.querySelector('.pigArt').src=skin;
  }
@@ -13047,6 +13227,47 @@ Y.workshop=[
   function horrorOn(){return !set.calmfx}
 
   // 選角後先讀自己的行前留檔。進門才啟動模擬。
+  let soloPick=false;
+  const soloHero=()=>set.soloRole==='emf'?'emf':'host';
+  function soloBack(){
+    soloPick=false;$('roster').hidden=true;$('roster').replaceChildren();
+    menu();
+    $('menu').querySelector('[data-a="soloLobby"]').focus();
+  }
+  function soloSelect(role,focus=false){
+    set.soloRole=role==='emf'?'emf':'host';
+    const root=$('roster'),p=YX.profile(soloHero()),emf=p.key==='emf';
+    root.querySelectorAll('[data-a="pickSolo"]').forEach(b=>{
+      const chosen=b.dataset.role===p.key;
+      b.setAttribute('aria-pressed',String(chosen));
+      if(focus&&chosen)b.focus({preventScroll:true});
+    });
+    $('soloTalent').innerHTML='<h3>'+p.name+'<small>'+(emf?'定心':'八字輕')+'</small></h3><p>'+
+      (emf?'按 '+kn('emf')+' 開啟探測器。五級表示她就在附近。全屋干擾會使讀數失真。':'第三顆下降心亮起，她就在這間房。神智降到 20 或以下會失去感知。干擾時有一半機會漏察，先頭痛 10 秒，再半速行走。')+'</p>'+
+      (emf?meterPicker():'<div class="soloKit">行動電源　／　礦泉水　／　巧克力</div>');
+  }
+  function soloLobby(){
+    menu();soloPick=true;
+    const root=$('roster'),rec=set.rec.solo||[0,0];
+    $('menu').hidden=true;root.hidden=false;root.scrollTop=0;
+    root.innerHTML='<article class="soloLobby"><header><div><small>箱女模式　／　單人挑戰</small><h1>獨闖古宅</h1></div><button data-a="soloBack">‹　返回箱女模式　Esc</button></header>'+
+      '<div class="soloLine"><div class="soloPair">'+['host','emf'].map(k=>{
+        const p=YX.profile(k);
+        return '<button data-a="pickSolo" data-role="'+k+'"><img src="'+face(p)+'" alt=""><span><small>'+(k==='host'?'01　／　直覺':'02　／　儀器')+'</small><b>'+esc(p.name)+'</b></span></button>';
+      }).join('')+'</div><section class="soloBrief"><h2>「這一次，只有你陪我玩。」</h2>'+
+      '<p>不限時，四張都是真跡。可提前猜碼，錯三次就輸。到二樓主臥取出鑰匙，再回一樓玄關逃生。</p>'+
+      '<ol><li><b>入宅</b>箱女二級起，每找到一張升一級。驚醒累積快 50%，她無法使用索命。</li>'+
+      '<li><b>第三張</b>箱女暴走，技能零冷卻、靈力花費減半。每間房只會封鎖一次，控制結束可喘息 5 秒。</li>'+
+      '<li><b>拿到鑰匙</b>她只剩最後一通鬼來電。正在響的那通也算。</li></ol>'+
+      '<div id="soloTalent" aria-live="polite"></div>'+
+      '<div class="soloButtons"><button data-a="soloDiff" id="soloDiff">'+soloDifficulty()+'</button><button data-a="soloStart">進入古宅　→</button></div></section></div>'+
+      '<footer><span>← → 選人　　Enter 出發　　'+kn('phone')+' 私人筆記</span><span>個人紀錄　'+rec[0]+' 次逃出 ／ '+rec[1]+' 局</span></footer></article>';
+    soloSelect(soloHero(),true);
+  }
+  function soloDifficulty(){return set.soloDiff==null||set.soloDiff==='rand'?'隨機難度':YX.LEVELS[set.soloDiff];}
+  function enterSolo(seed){
+    soloPick=false;save();start('exp',seed,soloHero());
+  }
   let pendingTrip=null;
   function prepareRound(s,seed){
     if(s==='ghost')return start(s,seed);
@@ -13130,16 +13351,17 @@ Y.workshop=[
       planCards()+'<p class="taskRule">任務可略過。被抓仍保留已賺的流量，只有自己逃出去才算贏。</p>'+
       '<blockquote>「'+esc(q.reason)+'」<small>開播前　／　'+esc(me.name)+'</small></blockquote></div>';
   }
-  function start(s, seed) {
+  function start(s, seed, soloRole=null) {
+    const solo=!!soloRole,role=soloRole||set.role,diff=solo?(set.soloDiff??'rand'):set.diff;
     YX.Hunter.close();
     clearRank();
     resetEnding();
     $('roster').hidden=true;
     closeBoard(false);
-    YX.Art.resetFx(); A.hushVoice();A.unlock(); YX.CFG.forEach(function (c) { if (c[7]) delete set.cfg[c[0]]; }); dollT = -9; gLast = {}; gNext = 0; side = s; S = new YX.Sim({ seed: seed != null ? seed : (Math.random() * 1e9) | 0, human: s, cfg: {...set.cfg,artifacts:set.artifacts}, layout: 1, role: set.role, emfModel: s==='exp' && set.role==='emf' ? set.emfModel : 'basic', diff: set.diff === 'rand' ? 'rand' : +set.diff }); YX.S = S; local.bind(S); if(s==='ghost'){Bot.setAid(S,set.aid);S.aid.phNear=!!set.phNear;S.aid.openings=Bot.openings(S);} V.reset(); me = s === 'exp' ? S.ex[0] : null; view = me; evN = 0; yaw = Math.PI; pitch = 0; sneak = false; phone = false; hold = false; sel = null; clearAim(); drag = null; deadAt = -1; sealT = -9; $('seal').hidden = true; document.body.classList.remove('sealed'); shownOver = false; subW = null; lastRoom = null; acc = 0; dom = {}; down = {}; bagO = mapO = ffwd = talkO = false; slotI = 0; armedItem=null;lastC = null; halT = 8; wasSan = 100; missN = 0; A.hushVoice(); $('bag').hidden = $('mapv').hidden = $('talk').hidden = true; $('fear').style.opacity = 0;
+    YX.Art.resetFx(); A.hushVoice();A.unlock(); YX.CFG.forEach(function (c) { if (c[7]) delete set.cfg[c[0]]; }); dollT = -9; gLast = {}; gNext = 0; side = s; S = new YX.Sim({ seed: seed != null ? seed : (Math.random() * 1e9) | 0, human: s, solo, cfg: {...(solo?{}:set.cfg),artifacts:set.artifacts}, layout: 1, role, emfModel: s==='exp' && role==='emf' ? set.emfModel : 'basic', diff: diff === 'rand' ? 'rand' : +diff }); YX.S = S; local.bind(S); if(s==='ghost'){Bot.setAid(S,set.aid);S.aid.phNear=!!set.phNear;S.aid.openings=Bot.openings(S);} V.reset(); me = s === 'exp' ? S.ex[0] : null; view = me; evN = 0; yaw = Math.PI; pitch = 0; sneak = false; phone = false; hold = false; sel = null; clearAim(); drag = null; deadAt = -1; sealT = -9; $('seal').hidden = true; document.body.classList.remove('sealed'); shownOver = false; subW = null; lastRoom = null; acc = 0; dom = {}; down = {}; bagO = mapO = ffwd = talkO = false; slotI = 0; armedItem=null;lastC = null; halT = 8; wasSan = 100; missN = 0; A.hushVoice(); $('bag').hidden = $('mapv').hidden = $('talk').hidden = true; $('fear').style.opacity = 0;
     cam = s === 'ghost' ? { mode: 'over', x: 8.4, z: 7.4, f: 1, yaw: 0, dist: 24, showGhost: true } : { mode: 'first', e: me, yaw: yaw, pitch: 0 }; ['feed', 'sub', 'names', 'icons', 'gmsg'].forEach(function (i) { $(i).innerHTML = ''; }); $('sub').className = ''; $('phone').hidden = $('pad').hidden = $('tellpick').hidden = true; $('flash').style.opacity = 0;
     $('menu').hidden = $('dlg').hidden = true; $('hud').hidden = s !== 'exp'; $('gwh').hidden = $('skills').hidden = $('cast').hidden = true; $('gh').hidden = s !== 'ghost'; document.body.classList.toggle('over', s === 'ghost'); paused = false; film(); A.pause(false); A.amb(1); if (s === 'exp') lock(); else buildIcons();
-    toast(s === 'exp' ? '身後的門砰地關上。<br>門上多了一張紙。「來玩吧！」' : '開局只能藏在紅光房間。找地上的紅色咒印，再點綠圈。', 4);
+    toast(solo?'門栓自己落下了。<br>「這一次，只有你陪我玩。」':s === 'exp' ? '身後的門砰地關上。<br>門上多了一張紙。「來玩吧！」' : '開局只能藏在紅光房間。找地上的紅色咒印，再點綠圈。', 4);
     YX.PlayScreen.enter();
     if(s==='ghost'&&!set.guideRead)showGuide(0);
   }
@@ -13197,9 +13419,9 @@ Y.workshop=[
       '<g fill="#ff9a5a"><circle cx="61" cy="89" r="2.5"/><circle cx="102" cy="61" r="2.5"/><circle cx="138" cy="95" r="2.5"/></g>'+
       '<g stroke="#cd9b63" fill="#22160f" stroke-width="2"><path d="M48 194C3 169 25 150 53 182H147C175 150 197 169 152 194M56 212L50 231H60L74 212M144 212L150 231H140L126 212"/>'+
       '<path d="M41 175C37 211 51 224 100 224S163 211 159 175Z"/><ellipse cx="100" cy="174" rx="60" ry="7" fill="#967453"/><path d="M41 185Q100 198 159 185M55 213Q100 223 145 213M100 190L113 201 100 214 87 201Z"/></g></svg>'+
-      '<small>幽 匣　／　最後一場直播</small></section><section class="restMenu"><div class="restMeta">'+esc(who)+'　・　'+esc(YX.LEVELS[S.diff])+'</div>'+
+      '<small>幽 匣　／　最後一場直播</small></section><section class="restMenu"><div class="restMeta">'+(S.solo?'獨闖古宅　・　':'')+esc(who)+'　・　'+esc(YX.LEVELS[S.diff])+'</div>'+
       '<h2>暫停</h2>'+offering()+(side==='exp'&&me?.alive&&!me.escaped?planCards():'')+'<p>'+esc(msg||'香灰懸在半空，屋裡一片靜。')+'</p><div class="restBtns">'+
-      btn('resume','繼續遊戲')+(side==='ghost'?btn('guide','箱女手札　F1')+btn('study','新手教學'):side==='exp'?btn('study','新手教學'):'')+btn('how','操作說明')+btn('set','設定')+btn('again','重新開局')+btn('menu','回主選單')+'</div></section></section>', '暫停');
+      btn('resume','繼續遊戲')+(side==='ghost'?btn('guide','箱女手札　F1')+btn('study','新手教學'):S.solo?btn('soloLobby','重新選角'):side==='exp'?btn('study','新手教學'):'')+btn('how','操作說明')+btn('set','設定')+btn('again','重新開局')+btn('menu',S.solo?'返回箱女模式':'回主選單')+'</div></section></section>', '暫停');
   }
   function resume() { YX.PlayScreen.enter(); $('dlg').hidden = true; paused = false; last = 0; A.pause(phone||!$('tellpick').hidden); if (talkO) $('tin').focus(); if (side === 'exp' && !soul && !phone && $('tellpick').hidden && !bagO && boardSlot<0 && $('pad').hidden) lock(); }
   function omenText() { return '<b>難度：' + YX.LEVELS[S.diff] + '</b>' + S.omens.map(function (o) { return '<br><small>' + o.n + '。' + o.d + '</small>'; }).join(''); }
@@ -13212,7 +13434,7 @@ Y.workshop=[
     return goal>=YX.GHOST_MAJOR ? '留下 '+goal+' 人大勝' : '留下 '+goal+' 人小勝，'+YX.GHOST_MAJOR+' 人大勝';
   }
   function meterPicker() {
-    const seconds = set.cfg.bEmf ?? YX.defaults().bEmf;
+    const seconds = (soloPick?null:set.cfg.bEmf) ?? YX.defaults().bEmf;
     const radio = (model,title,help)=>'<button data-a="meter" data-meter="'+model+'" aria-pressed="'+(set.emfModel===model)+'"><b>'+title+'</b><small>'+help+'</small></button>';
     return '<div class="meterPick" role="group" aria-label="選擇 EMF 偵測器">'+
       radio('basic','簡易版　'+seconds+' 秒','五色燈　／　低耗電')+
@@ -13250,6 +13472,14 @@ Y.workshop=[
     $('castNo').textContent='CAM 0'+(i+1);
   }
   function rosterAction(a,b){
+    if(a==='soloLobby'){soloLobby();return true;}
+    if(a==='soloBack'){soloBack();return true;}
+    if(a==='soloStart'){enterSolo();return true;}
+    if(a==='pickSolo'){soloSelect(b.dataset.role,true);return true;}
+    if(a==='soloDiff'){
+      set.soloDiff=set.soloDiff==null||set.soloDiff==='rand'?0:set.soloDiff>=3?'rand':+set.soloDiff+1;
+      $('soloDiff').textContent=soloDifficulty();return true;
+    }
     const r=$('roster');
     if(a==='exp'||a==='role'){
       fromRole=a==='role';$('menu').hidden=true;
@@ -13276,6 +13506,14 @@ Y.workshop=[
   }
   function rosterKey(ev){
     if($('roster').hidden)return false;
+    if(soloPick){
+      if(ev.code==='Escape'){ev.preventDefault();soloBack();}
+      else if(['ArrowLeft','ArrowRight'].includes(ev.code)){ev.preventDefault();soloSelect(soloHero()==='host'?'emf':'host',true);}
+      else if(['Enter','NumpadEnter'].includes(ev.code)&&(!ev.target?.dataset?.a||ev.target?.dataset?.a==='pickSolo')){
+        ev.preventDefault();if(!ev.repeat)enterSolo();
+      }
+      return true;
+    }
     if(pendingTrip){
       if(['Escape','Enter','NumpadEnter','Space'].includes(ev.code)){
         ev.preventDefault();
@@ -13292,8 +13530,8 @@ Y.workshop=[
     }else return true;
     ev.preventDefault();return true
   }
-  function menu() { local.bind(null);aiBadge.hidden=true;YX.PlayScreen.leave();YX.Hunter.close();clearRank();resetEnding();closeBoard(false);$('flash').style.opacity=0;document.body.classList.remove('grabbing'); if (phone) { phone = false; A.pause(false); } S = null; YX.S = null; side = null; paused = true; ffwd = false; A.hushVoice(); $('fear').style.opacity = 0; $('hud').hidden = $('gh').hidden = true; $('dlg').hidden = true; $('sub').innerHTML = ''; document.body.classList.remove('over'); film(); A.amb(0); unlock(); V.reset(); cam = null;
-    $('menu').hidden = false; $('menu').innerHTML = '<button class="modeBack" data-hb="home">‹　切換模式</button><div class="recTag"><i></i> 箱女模式　／　反躲貓貓</div><h1 class="ser">幽匣<em>封</em></h1><h2 class="ser">最後一場直播</h2><p class="tag">門上的紙寫著「來玩吧！」<br>六名實況主，一把大門鑰匙。翻到她的人得留下來。</p><div class="sides"><button class="side" data-a="exp"><i class="pathGlyph">尋</i><b>扮演探險者</b><span>找密碼，開保險櫃，帶鑰匙逃生。<br>在群組回報，所有人的手機都會響。</span></button><button class="side g" data-a="ghost"><i class="pathGlyph">藏</i><b>扮演箱女</b><span>俯視古宅，設下陷阱。<br>'+goalText(set.cfg.goal)+'。</span></button></div><div class="lnk"><button data-a="study">新手教學　進入古宅</button><button data-a="role">選擇角色　' + YX.profile(set.role).name + '</button><button data-a="diff">難度：' + (set.diff === 'rand' ? '隨機' : YX.LEVELS[set.diff]) + '</button><button data-a="how">操作與規則</button><button data-a="set">設定</button><button data-a="tune">數值調整</button></div><div class="lnk look"><button data-a="skin">'+(set.horror?'恐怖模式':'不恐怖模式')+'</button><button data-a="phantom">試看鬼影</button><button data-a="props">道具圖鑑</button><button data-a="girl">試看箱女</button><button data-a="man">試看箱人</button></div><p class="ver">' + YX.VERSION + ' 來玩吧｜建議戴耳機｜探險者 ' + set.rec.exp[0] + ' 勝／' + set.rec.exp[1] + ' 局，箱女 ' + set.rec.ghost[0] + ' 勝／' + set.rec.ghost[1] + ' 局' + (saveOk ? '' : '｜瀏覽器不允許存檔，設定只在這次有效') + '</p>'; }
+  function menu() { tT=0;$('toast').className='';$('jamShade').hidden=true;local.bind(null);aiBadge.hidden=true;YX.PlayScreen.leave();YX.Hunter.close();clearRank();resetEnding();closeBoard(false);$('flash').style.opacity=0;document.body.classList.remove('grabbing'); if (phone) { phone = false; A.pause(false); } S = null; YX.S = null; side = null; paused = true; ffwd = false; A.hushVoice(); $('fear').style.opacity = 0; $('hud').hidden = $('gh').hidden = true; $('dlg').hidden = true; $('sub').innerHTML = ''; document.body.classList.remove('over'); film(); A.amb(0); unlock(); V.reset(); cam = null;
+    $('menu').hidden = false; $('menu').innerHTML = '<button class="modeBack" data-hb="home">‹　切換模式</button><div class="recTag"><i></i> 箱女模式　／　反躲貓貓</div><h1 class="ser">幽匣<em>封</em></h1><h2 class="ser">最後一場直播</h2><p class="tag">門上的紙寫著「來玩吧！」<br>六個人分頭找，還是獨自赴約？翻到她的人得留下來。</p><div class="sides"><button class="side" data-a="exp"><i class="pathGlyph">尋</i><b>扮演探險者</b><span>找密碼，開保險櫃，帶鑰匙逃生。<br>在群組回報，所有人的手機都會響。</span></button><button class="side g" data-a="ghost"><i class="pathGlyph">藏</i><b>扮演箱女</b><span>俯視古宅，設下陷阱。<br>'+goalText(set.cfg.goal)+'。</span></button><button class="side soloEntry" data-a="soloLobby"><i class="pathGlyph" aria-hidden="true">獨</i><b>獨闖古宅</b><span>單人挑戰　／　小安或老沈<br>翻到第三張紙條，她就會暴走。</span></button></div><div class="lnk"><button data-a="study">新手教學　進入古宅</button><button data-a="role">選擇角色　' + YX.profile(set.role).name + '</button><button data-a="diff">難度：' + (set.diff === 'rand' ? '隨機' : YX.LEVELS[set.diff]) + '</button><button data-a="how">操作與規則</button><button data-a="set">設定</button><button data-a="tune">數值調整</button></div><div class="lnk look"><button data-a="skin">'+(set.horror?'恐怖模式':'不恐怖模式')+'</button><button data-a="phantom">試看鬼影</button><button data-a="props">道具圖鑑</button><button data-a="girl">試看箱女</button><button data-a="man">試看箱人</button></div><p class="ver">' + YX.VERSION + ' 來玩吧｜建議戴耳機｜探險者 ' + set.rec.exp[0] + ' 勝／' + set.rec.exp[1] + ' 局，箱女 ' + set.rec.ghost[0] + ' 勝／' + set.rec.ghost[1] + ' 局' + (saveOk ? '' : '｜瀏覽器不允許存檔，設定只在這次有效') + '</p>'; }
   var back = null; function dlg(h, b) { $('dlg').innerHTML = '<div class="box">' + h + '</div>'; $('dlg').hidden = false; back = b; }
   function closeDlg() { if (S && S.phase !== 'over') { paused = false; pause(); } else if (S) over(); else $('dlg').hidden = true; }
   let field=null;
@@ -13305,7 +13543,9 @@ Y.workshop=[
       if(!S)YX.PlayScreen.leave();else {YX.PlayScreen.suspend();A.pause(true);}
     }});
   }
-  function how() { var k = function (a) { return '<span class="k">' + kn(a) + '</span>'; }; dlg('<h2 class="ser">操作與規則</h2><h3>傳遞情報</h3><ul><li>按 '+k('phone')+' 一鍵回報。收到的紙條照片可以點開放大。「第幾張」代表照片編號，「第幾位」才是輸入順序。</li><li>靠近隊友按 '+k('tell')+' 可說出情報。選「交給隊友」能把原件交給 1.6 公尺內的隊友，按 '+k('bag')+' 也能查看及轉交原件。</li><li>遇到鬼來電，電腦隊友須有足夠神智承受最高扣除量才會接，趕到時會再評估。最長 60 秒。接聽或時間到，玄關恢復原狀，冷卻才開始。</li></ul><h3>誰贏</h3><ul><li>箱女'+goalText(set.cfg.goal)+'。人數不足就落敗。箱人抓到的人也算，達標後繼續遊戲。被抓的人輸。</li><li>被抓的人 10 秒後會變成箱人，跟隨隊友時也會自動切回俯視。變成箱人後可點「觀戰倖存者」或按空白鍵跟隨、換人。點「回到箱人視角」或按 '+k('find')+' 返回。箱人躲進櫃子裡，並不定時呻吟「來…玩嘛…」。首次藏身會隨機選無人的房間。第一次或之後移入紙條櫃時，紙條和道具一起搬到同側隨機空箱。未搜的優先，搜過的也可用，無處可放才掉地。移入一般道具櫃則與舊櫃交換。打開的人也會被抓，再變成箱人，一直傳下去。箱人只能換位置，沒有其他技能。你被抓後可以操控自己的箱人，但仍算輸。</li><li>逃出去的人也贏，所以同一局兩邊可能都有人贏。結束時還留在屋內的人也算箱女抓到，會在結算標成「受困」，不算箱人感染。</li><li>箱女開局一定在主臥室，或發紅光的房間（一樓和室、佛堂、地下祭壇、鍋爐房）。她第一次換地方時，全場會看到「她來了～～！」，代表第一回合結束，之後她可能在任何地方。</li></ul><h3>探險者</h3><p>每房有 1～4 個櫃子，大房間較容易有三、四個。抽屜和小盒子另計。技能召來的鬼幻影表示施法時箱女就在同層，低神智引起的個人幻覺無法用來判斷。</p><p>六位探險者的身高、腳程、搜索速度和腳步聲量不同。腳步聲量越低越安靜，搜索速度越高，開櫃越快。所有人都有手機和一至兩份補給。沉穩度減少黑暗、幻覺和斷訊的持續神智損失。</p><ul><li>' + ['fwd', 'left', 'back', 'right'].map(k).join('') + ' 移動，' + k('run') + ' 奔跑，' + k('sneak') + ' 切換悄悄走。腳步無聲，速度減半，奔跑會解除。請避免按 Ctrl 加 W，以免關閉分頁。門走過去就會推開，仍有聲響。一般走路、正常開門和當面交談產生的驚醒值減半。</li><li>每局隨機鎖一間房。鑰匙掛在另一層的櫃內，也會翻到其他房間的備用鑰匙。取得時顯示樓層與房名，全隊共用，不占背包，走到對應的門前自動開鎖。上鎖不保證有紙條。</li><li>對準櫃子，短按 ' + k('use') + ' 快開，聲音很大。按住慢開不增加驚醒值，中途放開取消。嵐嵐慢開有 10% 機率撞響。櫃裡有紙條會自動收下，上面寫著第幾位和數字。</li><li>每一局的櫃子位置都不一樣。打開的櫃子過幾秒會自己關上，看不出有沒有人搜過，要靠自己記或用粉筆做記號。</li><li>連抽屜和小木盒裡都可能有她。箱女移形會把紙條和道具換回她的舊櫃，上鎖的房間也能換。搜過的地方可能又有了東西。</li><li>平常是走路，按住 ' + k('run') + ' 才會跑。跑步快，但很吵，她的靈力會漲得快很多，離她越近越快。每局可能有幾種異象，開場會告訴你。</li><li>EMF 調查員能感應同層最近的箱女或箱人，分不出身分和數量。看下排感應判斷距離。同層 5 至未滿 9 公尺為 2 級，2.5 至未滿 5 公尺為 3 級，小於 2.5 公尺顯示「就在旁邊」和 5 級。鬼越近，距離警報越急。真實距離警報會累積驚醒值。全屋干擾可能讓儀器誤報 5 級或歸零。按 ' + k('emf') + ' 開關。簡易版滿電約 90 秒。高階版約 45 秒，分列最近三個不同地點的等級、距離和方位。每處只顯示最強訊號，空列表示沒有其他來源。箭頭朝上就是正前方。雙嗶聲越急，等級越高，驚醒值減半。關機不響也不耗電。</li><li>1F 客廳和 2F 主臥室有電話。電腦隊友會衡量神智和路程，撐不住可用手機求助，你也能先接。紫色電話標記跨樓顯示。每 2 秒響一輪，聽得見的人都會掉神智，接起後停止，接聽者額外承受 30～50 點神智損失。</li><li>' + k('phone') + ' 打開或收起手機。查看時全場暫停，選擇回報後自動收起並開始傳送，送達後才會更新全隊的欄位。文字可邊走邊傳，照片傳送時會站定 5 秒，不能移動或互動。按「誰還在？」可請隊友報平安，20 秒內的回覆會記在「隊友」，沒回覆也可能只是斷訊。小安出現第三顆心時可回報「這間不對勁」。神智 20 點以下會失去感知，回到 21 點就恢復。廚房有七成、客廳有四成機會找到巧克力。嵐嵐的「幸運爆發」從第 3 分鐘起每 10 秒判定，起初 10%，第 6 分鐘 50%，最高 70%。標記是當時的真紙條位置，仍須自己搜索。進門後主要任務是活著離開，原本的目的變成個人次要任務。點「任務」看自己的進度，完成加 1,500 流量，被抓後仍保留流量，個人仍判負。點「紙條」看照片、「隊友」看回報位置、「通報」傳其他訊息。</li><li>' + k('tell') + ' 暫停選擇密碼、上鎖房間、EMF 紀錄或提醒。交談時要待在 3 公尺內。選「交給隊友」可交付 1.6 公尺內的隊友電池或其他物品。親自試出房門上鎖後，也能用手機一鍵回報樓層與房名。</li><li>到 2F 主臥室床頭右邊的保險櫃，按 ' + k('use') + ' 輸入四位數。可以參考群組照片自行試密碼。前兩次錯誤各扣 30 秒香火，第三次錯就輸了。保險櫃不能藏鬼。</li><li>輸對的人自動取得大門鑰匙，不占背包。持有人被抓時鑰匙留在原地，隊友可按 '+k('use')+' 撿起。持有人回 1F 玄關按 '+k('use')+' 開門。</li><li>' + k('light') + ' 開關照明。強光手電筒開場關閉，依序按三次是弱光、強光、關閉。' + k('hi') + ' 可快速切換。手機沒電就不能照明、收發訊息，也不會響。</li><li>' + k('bag') + ' 打開背包。<span class="k">1</span>～<span class="k">6</span> 選一格，按 '+k('use')+' 使用，再按同一數字取消。也可用滑鼠左鍵。背包裡可以把東西交給身邊的人或放在地上。</li><li>裝備不佔背包，拿到就直接裝上：手電筒、行動電源（不限電量，手機自動回充）、軟底鞋、耳塞、平面圖、相機（' + k('cam') + ' 拍照）。</li><li>神智低於 60 時，畫面左下會列出身上能恢復神智的東西，按 ' + k('heal') + ' 使用。</li><li>每個櫃子都可能一次翻出兩種東西。全屋只有一個稻草娃娃，拿到的瞬間符咒會斷，她馬上可以換一次地方。</li><li>EMF 是 EMF 調查員專屬，不會出現在櫃子裡，也不能轉交。箱女干擾他的手機時，EMF 也會誤判：直接跳到 5，或歸 0。</li><li>1 級是沒有訊號。低喃、敲擊等異象會亮 3 級。4 級短音表示鬼剛移形，讀數只閃半秒。4 級長音表示現場可能有人被抓，殘留 45 秒。用手機問「誰還在？」或回報讀數。心聲只有你看得到。上排顯示最強訊號，下排顯示距離，只有殘留時會標示「僅殘留」。</li><li>鏡頭、手電筒與 EMF 會在干擾時閃爍，手機不能傳訊，神智仍會下降。減少驚嚇模式會改為固定暗化。</li><li>實際消耗神智會累積直播流量，死亡仍有流量但算輸。收藏品帶出才加分，神器不加分。</li><li>神器每局 0～2 件，不重複。按 ' + k('ask') + ' 打開通靈板，按 1 或 2 提問，再按一次提問鍵可取消。通靈板與感知棒只記錄當時位置，答案不會自動回報。佛珠自動擋一次抓取，鬼仍可能在原櫃。電腦隊友目擊抓人或親自靠佛珠脫身後，整局避開那一櫃。抽到「謹慎」的小安、老沈遇上全屋干擾，只搜先前用直覺或 EMF 確認過的房間。離房或有新警訊就停搜。幽靈眼鏡可從背包摘下，符燈保護神智 60 秒，仍可能被抓。</li><li>黑暗會消耗神智。手電筒和手機只能減緩消耗，一般環境燈和放在地上的照明燈能讓它暫停，紅光無效。親眼看見同伴被抓，神智基礎損失 40。同房沒看見則損失 25，兩者只算一次。低於 20 時會看到箱女、箱人的幻象，在暗處會更快失去神智。歸零會尖叫並僵住 2 秒，接鬼來電歸零則會被抓。同層 2 公尺內沒有牆或關門阻擋時，每名隊友每秒幫你回復 0.2 神智，最多 0.5。黑暗和異象仍會扣神智。和冷靜的隊友一起待在亮處會慢慢恢復，也可以吃喝身上的東西。</li><li>打開鬼藏的櫃子會被吞噬，身上的東西會消失。他帶的紙條會掉在櫃子前面，誰走過去都能撿。</li><li>第一個人集齊四位密碼時，不滿 90 秒就補到 90 秒，每局一次。首人離開後其他人最多還有 45 秒，香火仍會繼續燒。大門打開後要走出去才算逃出。香火燒完還沒有人出去就輸了。</li></ul><h3>箱女</h3><ul><li>預設專心躲藏。BOT 會自動布置與撤換自己的陷阱，也會代放攻擊技能。索命、移形和預約必須自己決定。點技能列的狀態可隨時啟用或取消自動施放。按技能名稱或快捷鍵仍可手動施放。左側 BOT 可另選確認模式。確認模式按 Y 接受或 N 略過，12 秒未回應就取消。鬼幻影只能指定箱女同層的人。手動任選，BOT 預設同層隨機，可改為最近兩人。</li><li>可以先點目標再用右上角選單，也能先點下方技能再點紅框目標，右鍵取消。1 花瓶、2 木板、3 鬼幻影、4 鬼來電、5 索命、6 鎖門、R 箱中異響、F 全屋干擾、G 移形、J 物品調換。按 J 後用 1～6 選類別，隨機挑一件換到未搜過的空箱。起點和終點都避開有探險者或正在搜索的房間。自動只抽未發現的密碼紙片，成功才冷卻 120 秒，不耗靈力。</li><li>靈力除了低喃，還能點容器用「箱中異響」，點人名用「鬼幻影」。全屋干擾消耗的靈力最多，一次耗盡 100 點。小安八字輕，對強烈靈力的抵抗力弱，會感到窒息、頭痛，前 10 秒無法行動，之後移速減半，直到干擾結束。干擾期間對每個同房的鬼只有 50% 機會感應到，沒亮第三顆心也可能有鬼。鬼幻影不會引起頭痛。可用靈力立即鎖為 0，剩餘干擾量在 30 秒內逐漸耗盡。不能回復或施放耗靈力技能。全樓斷訊 30 秒，期間只自動布置不耗靈力的陷阱。效果結束後才冷卻 60 秒，升級不會縮短。當面說話不受影響。你待的那一格只有你自己。箱女和箱人都能移入空櫃、物品櫃或紙條櫃。切換樓層能看見所有櫃內物件、紙片順位與真假。朱色長髮是箱女，青色面具是箱人。紫色圓圈是你的靈敏範圍：腳步、跑步、電話和 EMF 在哪裡都會加靈力，在圈內加得最快。藏在紅光房間時，聲響與親自抓人回復的靈力再乘 1.5，驚醒值不變。正在跑的人是紅圈，EMF 感應範圍是藍圈。稻草娃娃每局可為箱女補一次移形。</li><li>箱女和箱人只能移入沒有探險者的房間。有人進房後，原本的埋伏仍在，但不能在房內換櫃。只有五級「索命」可以例外。空櫃也能選。移形、預約或索命會把目的櫃內的紙條和道具一起換回舊櫃。先躲進鎖房，再移到有紙條的櫃子，就能把紙條藏進鎖房。房門鑰匙不動。搜過的櫃子關上後也能躲。抓到人後留在原處。親自抓人可存一次移形。箱女最多存兩次，箱人最多一次，沒有使用期限。換位後冷卻 60 秒，只有箱女能靠驚醒重置。箱人首次藏好，等 60 秒或抓人取得第一次機會。</li><li>箱女開局 1 級，最高 5 級。抓到 1 人，再加上這一級從聲響累積到 20 靈力，就會自動升級，不會扣靈力。連續 3 分鐘沒有升級會補升一級，升級後重新計時。</li><li>1 級搖晃花瓶，2 級木板陷阱，3 級鬼幻影（施法時目標與箱女同層，看到的人神智 -14，被碰到合計 -26），4 級鬼來電（獵殺期間只鎖玄關，每兩秒近、中、遠各扣 5、3、1 神智。接聽者另扣 30～50，歸零就被箱女抓走。接起或 60 秒到期，恢復大門並開始冷卻 90 秒），5 級索命（一局一次：神智最低的人下次開箱時，你會直接出現在裡面）。同為 5 級的「鎖門」可獨立使用。手動指定一人，在走廊時可預約進房 2.5 秒後封鎖。自動隨機挑有人的房間。所有門雙向封死 20 秒，冷卻 120 秒。房內和目擊者各受 20 點神智傷害，房內無法回復，每秒再扣 0.2。</li><li>' + ['fwd', 'left', 'back', 'right'].map(k).join('') + ' 平移，滾輪縮放，按住右鍵旋轉，' + k('down') + ' ' + k('up') + ' 切樓層，' + k('find') + ' 找自己，' + k('findr') + ' 找預約處。</li><li><span class="k">Enter</span> 自己打一句話低喃，最多 30 字，靈力是 10 加每字 1。按 <span class="k">T</span> 再按 <span class="k">1</span>～<span class="k">6</span> 或點選現成的句子。越近的人聽得越清楚，神智掉得越多，但也會暴露大概位置。</li></ul><p><span class="k">Esc</span> 暫停。箱女、箱人也能按 Tab 暫停。</p>' + (side === 'exp' ? '' : '<h3>箱女的力量（只想玩探險者的人先別看）</h3><details><summary>展開</summary><p>探險者製造的每個聲響都會變成你的靈力與驚醒進度，包括手機通知。進度滿了補一次移形，並立即清除箱女的移形冷卻。預約只在驚醒時執行，目的地有人就取消預約。陷阱能逼他們發出聲音。金色標籤顯示密碼紙片的順位。可按 J 調換物品。</p></details>') + '<div class="btns"><button data-a="close">返回</button></div>'); }
+  function how() {
+    if(S?.solo)return dlg('<h2>獨闖古宅</h2><p>短按 '+kn('use')+' 快開會發出巨響。按住到搜索結束可慢開。按 '+kn('sneak')+' 切換無聲輕步，'+kn('phone')+' 看紙條和房間筆記。按 '+kn('light')+' 照明，'+kn('bag')+' 整理背包，老沈按 '+kn('emf')+' 切換 EMF。</p><p>箱女從二級開始。每找到一個新位次便升級，第三張起進入暴走，技能零冷卻、靈力費用減半。全屋干擾、鬼來電與封鎖不可同時生效，解除後有 5 秒空檔。</p><p>到 2F 主臥開保險櫃。拿到大門鑰匙後只剩最後一通電話，等它響完或接起後，親自從 1F 玄關離開。接聽會失去 30～50 神智，歸零會被抓。</p><button data-a="close">返回暫停</button>','暫停');
+    var k = function (a) { return '<span class="k">' + kn(a) + '</span>'; }; dlg('<h2 class="ser">操作與規則</h2><h3>傳遞情報</h3><ul><li>按 '+k('phone')+' 一鍵回報。收到的紙條照片可以點開放大。「第幾張」代表照片編號，「第幾位」才是輸入順序。</li><li>靠近隊友按 '+k('tell')+' 可說出情報。選「交給隊友」能把原件交給 1.6 公尺內的隊友，按 '+k('bag')+' 也能查看及轉交原件。</li><li>遇到鬼來電，電腦隊友須有足夠神智承受最高扣除量才會接，趕到時會再評估。最長 60 秒。接聽或時間到，玄關恢復原狀，冷卻才開始。</li></ul><h3>誰贏</h3><ul><li>箱女'+goalText(set.cfg.goal)+'。人數不足就落敗。箱人抓到的人也算，達標後繼續遊戲。被抓的人輸。</li><li>被抓的人 10 秒後會變成箱人，跟隨隊友時也會自動切回俯視。變成箱人後可點「觀戰倖存者」或按空白鍵跟隨、換人。點「回到箱人視角」或按 '+k('find')+' 返回。箱人躲進櫃子裡，並不定時呻吟「來…玩嘛…」。首次藏身會隨機選無人的房間。第一次或之後移入紙條櫃時，紙條和道具一起搬到同側隨機空箱。未搜的優先，搜過的也可用，無處可放才掉地。移入一般道具櫃則與舊櫃交換。打開的人也會被抓，再變成箱人，一直傳下去。箱人只能換位置，沒有其他技能。你被抓後可以操控自己的箱人，但仍算輸。</li><li>逃出去的人也贏，所以同一局兩邊可能都有人贏。結束時還留在屋內的人也算箱女抓到，會在結算標成「受困」，不算箱人感染。</li><li>箱女開局一定在主臥室，或發紅光的房間（一樓和室、佛堂、地下祭壇、鍋爐房）。她第一次換地方時，全場會看到「她來了～～！」，代表第一回合結束，之後她可能在任何地方。</li></ul><h3>探險者</h3><p>每房有 1～4 個櫃子，大房間較容易有三、四個。抽屜和小盒子另計。技能召來的鬼幻影表示施法時箱女就在同層，低神智引起的個人幻覺無法用來判斷。</p><p>六位探險者的身高、腳程、搜索速度和腳步聲量不同。腳步聲量越低越安靜，搜索速度越高，開櫃越快。所有人都有手機和一至兩份補給。沉穩度減少黑暗、幻覺和斷訊的持續神智損失。</p><ul><li>' + ['fwd', 'left', 'back', 'right'].map(k).join('') + ' 移動，' + k('run') + ' 奔跑，' + k('sneak') + ' 切換悄悄走。腳步無聲，速度減半，奔跑會解除。請避免按 Ctrl 加 W，以免關閉分頁。門走過去就會推開，仍有聲響。一般走路、正常開門和當面交談產生的驚醒值減半。</li><li>每局隨機鎖一間房。鑰匙掛在另一層的櫃內，也會翻到其他房間的備用鑰匙。取得時顯示樓層與房名，全隊共用，不占背包，走到對應的門前自動開鎖。上鎖不保證有紙條。</li><li>對準櫃子，短按 ' + k('use') + ' 快開，聲音很大。按住慢開不增加驚醒值，中途放開取消。嵐嵐慢開有 10% 機率撞響。櫃裡有紙條會自動收下，上面寫著第幾位和數字。</li><li>每一局的櫃子位置都不一樣。打開的櫃子過幾秒會自己關上，看不出有沒有人搜過，要靠自己記或用粉筆做記號。</li><li>連抽屜和小木盒裡都可能有她。箱女移形會把紙條和道具換回她的舊櫃，上鎖的房間也能換。搜過的地方可能又有了東西。</li><li>平常是走路，按住 ' + k('run') + ' 才會跑。跑步快，但很吵，她的靈力會漲得快很多，離她越近越快。每局可能有幾種異象，開場會告訴你。</li><li>EMF 調查員能感應同層最近的箱女或箱人，分不出身分和數量。看下排感應判斷距離。同層 5 至未滿 9 公尺為 2 級，2.5 至未滿 5 公尺為 3 級，小於 2.5 公尺顯示「就在旁邊」和 5 級。鬼越近，距離警報越急。真實距離警報會累積驚醒值。全屋干擾可能讓儀器誤報 5 級或歸零。按 ' + k('emf') + ' 開關。簡易版滿電約 90 秒。高階版約 45 秒，分列最近三個不同地點的等級、距離和方位。每處只顯示最強訊號，空列表示沒有其他來源。箭頭朝上就是正前方。雙嗶聲越急，等級越高，驚醒值減半。關機不響也不耗電。</li><li>1F 客廳和 2F 主臥室有電話。電腦隊友會衡量神智和路程，撐不住可用手機求助，你也能先接。紫色電話標記跨樓顯示。每 2 秒響一輪，聽得見的人都會掉神智，接起後停止，接聽者額外承受 30～50 點神智損失。</li><li>' + k('phone') + ' 打開或收起手機。查看時全場暫停，選擇回報後自動收起並開始傳送，送達後才會更新全隊的欄位。文字可邊走邊傳，照片傳送時會站定 5 秒，不能移動或互動。按「誰還在？」可請隊友報平安，20 秒內的回覆會記在「隊友」，沒回覆也可能只是斷訊。小安出現第三顆心時可回報「這間不對勁」。神智 20 點以下會失去感知，回到 21 點就恢復。廚房有七成、客廳有四成機會找到巧克力。嵐嵐的「幸運爆發」從第 3 分鐘起每 10 秒判定，起初 10%，第 6 分鐘 50%，最高 70%。標記是當時的真紙條位置，仍須自己搜索。進門後主要任務是活著離開，原本的目的變成個人次要任務。點「任務」看自己的進度，完成加 1,500 流量，被抓後仍保留流量，個人仍判負。點「紙條」看照片、「隊友」看回報位置、「通報」傳其他訊息。</li><li>' + k('tell') + ' 暫停選擇密碼、上鎖房間、EMF 紀錄或提醒。交談時要待在 3 公尺內。選「交給隊友」可交付 1.6 公尺內的隊友電池或其他物品。親自試出房門上鎖後，也能用手機一鍵回報樓層與房名。</li><li>到 2F 主臥室床頭右邊的保險櫃，按 ' + k('use') + ' 輸入四位數。可以參考群組照片自行試密碼。前兩次錯誤各扣 30 秒香火，第三次錯就輸了。保險櫃不能藏鬼。</li><li>輸對的人自動取得大門鑰匙，不占背包。持有人被抓時鑰匙留在原地，隊友可按 '+k('use')+' 撿起。持有人回 1F 玄關按 '+k('use')+' 開門。</li><li>' + k('light') + ' 開關照明。強光手電筒開場關閉，依序按三次是弱光、強光、關閉。' + k('hi') + ' 可快速切換。手機沒電就不能照明、收發訊息，也不會響。</li><li>' + k('bag') + ' 打開背包。<span class="k">1</span>～<span class="k">6</span> 選一格，按 '+k('use')+' 使用，再按同一數字取消。也可用滑鼠左鍵。背包裡可以把東西交給身邊的人或放在地上。</li><li>裝備不佔背包，拿到就直接裝上：手電筒、行動電源（不限電量，手機自動回充）、軟底鞋、耳塞、平面圖、相機（' + k('cam') + ' 拍照）。</li><li>神智低於 60 時，畫面左下會列出身上能恢復神智的東西，按 ' + k('heal') + ' 使用。</li><li>每個櫃子都可能一次翻出兩種東西。全屋只有一個稻草娃娃，拿到的瞬間符咒會斷，她馬上可以換一次地方。</li><li>EMF 是 EMF 調查員專屬，不會出現在櫃子裡，也不能轉交。箱女干擾他的手機時，EMF 也會誤判：直接跳到 5，或歸 0。</li><li>1 級是沒有訊號。低喃、敲擊等異象會亮 3 級。4 級短音表示鬼剛移形，讀數只閃半秒。4 級長音表示現場可能有人被抓，殘留 45 秒。用手機問「誰還在？」或回報讀數。心聲只有你看得到。上排顯示最強訊號，下排顯示距離，只有殘留時會標示「僅殘留」。</li><li>鏡頭、手電筒與 EMF 會在干擾時閃爍，手機不能傳訊，神智仍會下降。減少驚嚇模式會改為固定暗化。</li><li>實際消耗神智會累積直播流量，死亡仍有流量但算輸。收藏品帶出才加分，神器不加分。</li><li>神器每局 0～2 件，不重複。按 ' + k('ask') + ' 打開通靈板，按 1 或 2 提問，再按一次提問鍵可取消。通靈板與感知棒只記錄當時位置，答案不會自動回報。佛珠自動擋一次抓取，鬼仍可能在原櫃。電腦隊友目擊抓人或親自靠佛珠脫身後，整局避開那一櫃。抽到「謹慎」的小安、老沈遇上全屋干擾，只搜先前用直覺或 EMF 確認過的房間。離房或有新警訊就停搜。幽靈眼鏡可從背包摘下，符燈保護神智 60 秒，仍可能被抓。</li><li>黑暗會消耗神智。手電筒和手機只能減緩消耗，一般環境燈和放在地上的照明燈能讓它暫停，紅光無效。親眼看見同伴被抓，神智基礎損失 40。同房沒看見則損失 25，兩者只算一次。低於 20 時會看到箱女、箱人的幻象，在暗處會更快失去神智。歸零會尖叫並僵住 2 秒，接鬼來電歸零則會被抓。同層 2 公尺內沒有牆或關門阻擋時，每名隊友每秒幫你回復 0.2 神智，最多 0.5。黑暗和異象仍會扣神智。和冷靜的隊友一起待在亮處會慢慢恢復，也可以吃喝身上的東西。</li><li>打開鬼藏的櫃子會被吞噬，身上的東西會消失。他帶的紙條會掉在櫃子前面，誰走過去都能撿。</li><li>第一個人集齊四位密碼時，不滿 90 秒就補到 90 秒，每局一次。首人離開後其他人最多還有 45 秒，香火仍會繼續燒。大門打開後要走出去才算逃出。香火燒完還沒有人出去就輸了。</li></ul><h3>箱女</h3><ul><li>預設專心躲藏。BOT 會自動布置與撤換自己的陷阱，也會代放攻擊技能。索命、移形和預約必須自己決定。點技能列的狀態可隨時啟用或取消自動施放。按技能名稱或快捷鍵仍可手動施放。左側 BOT 可另選確認模式。確認模式按 Y 接受或 N 略過，12 秒未回應就取消。鬼幻影只能指定箱女同層的人。手動任選，BOT 預設同層隨機，可改為最近兩人。</li><li>可以先點目標再用右上角選單，也能先點下方技能再點紅框目標，右鍵取消。1 花瓶、2 木板、3 鬼幻影、4 鬼來電、5 索命、6 鎖門、R 箱中異響、F 全屋干擾、G 移形、J 物品調換。按 J 後用 1～6 選類別，隨機挑一件換到未搜過的空箱。起點和終點都避開有探險者或正在搜索的房間。自動只抽未發現的密碼紙片，成功才冷卻 120 秒，不耗靈力。</li><li>靈力除了低喃，還能點容器用「箱中異響」，點人名用「鬼幻影」。全屋干擾消耗的靈力最多，一次耗盡 100 點。小安八字輕，對強烈靈力的抵抗力弱，會感到窒息、頭痛，前 10 秒無法行動，之後移速減半，直到干擾結束。干擾期間對每個同房的鬼只有 50% 機會感應到，沒亮第三顆心也可能有鬼。鬼幻影不會引起頭痛。可用靈力立即鎖為 0，剩餘干擾量在 30 秒內逐漸耗盡。不能回復或施放耗靈力技能。全樓斷訊 30 秒，期間只自動布置不耗靈力的陷阱。效果結束後才冷卻 60 秒，升級不會縮短。當面說話不受影響。你待的那一格只有你自己。箱女和箱人都能移入空櫃、物品櫃或紙條櫃。切換樓層能看見所有櫃內物件、紙片順位與真假。朱色長髮是箱女，青色面具是箱人。紫色圓圈是你的靈敏範圍：腳步、跑步、電話和 EMF 在哪裡都會加靈力，在圈內加得最快。藏在紅光房間時，聲響與親自抓人回復的靈力再乘 1.5，驚醒值不變。正在跑的人是紅圈，EMF 感應範圍是藍圈。稻草娃娃每局可為箱女補一次移形。</li><li>箱女和箱人只能移入沒有探險者的房間。有人進房後，原本的埋伏仍在，但不能在房內換櫃。只有五級「索命」可以例外。空櫃也能選。移形、預約或索命會把目的櫃內的紙條和道具一起換回舊櫃。先躲進鎖房，再移到有紙條的櫃子，就能把紙條藏進鎖房。房門鑰匙不動。搜過的櫃子關上後也能躲。抓到人後留在原處。親自抓人可存一次移形。箱女最多存兩次，箱人最多一次，沒有使用期限。換位後冷卻 60 秒，只有箱女能靠驚醒重置。箱人首次藏好，等 60 秒或抓人取得第一次機會。</li><li>箱女開局 1 級，最高 5 級。抓到 1 人，再加上這一級從聲響累積到 20 靈力，就會自動升級，不會扣靈力。連續 3 分鐘沒有升級會補升一級，升級後重新計時。</li><li>1 級搖晃花瓶，2 級木板陷阱，3 級鬼幻影（施法時目標與箱女同層，看到的人神智 -14，被碰到合計 -26），4 級鬼來電（獵殺期間只鎖玄關，每兩秒近、中、遠各扣 5、3、1 神智。接聽者另扣 30～50，歸零就被箱女抓走。接起或 60 秒到期，恢復大門並開始冷卻 90 秒），5 級索命（一局一次：神智最低的人下次開箱時，你會直接出現在裡面）。同為 5 級的「鎖門」可獨立使用。手動指定一人，在走廊時可預約進房 2.5 秒後封鎖。自動隨機挑有人的房間。所有門雙向封死 20 秒，冷卻 120 秒。房內和目擊者各受 20 點神智傷害，房內無法回復，每秒再扣 0.2。</li><li>' + ['fwd', 'left', 'back', 'right'].map(k).join('') + ' 平移，滾輪縮放，按住右鍵旋轉，' + k('down') + ' ' + k('up') + ' 切樓層，' + k('find') + ' 找自己，' + k('findr') + ' 找預約處。</li><li><span class="k">Enter</span> 自己打一句話低喃，最多 30 字，靈力是 10 加每字 1。按 <span class="k">T</span> 再按 <span class="k">1</span>～<span class="k">6</span> 或點選現成的句子。越近的人聽得越清楚，神智掉得越多，但也會暴露大概位置。</li></ul><p><span class="k">Esc</span> 暫停。箱女、箱人也能按 Tab 暫停。</p>' + (side === 'exp' ? '' : '<h3>箱女的力量（只想玩探險者的人先別看）</h3><details><summary>展開</summary><p>探險者製造的每個聲響都會變成你的靈力與驚醒進度，包括手機通知。進度滿了補一次移形，並立即清除箱女的移形冷卻。預約只在驚醒時執行，目的地有人就取消預約。陷阱能逼他們發出聲音。金色標籤顯示密碼紙片的順位。可按 J 調換物品。</p></details>') + '<div class="btns"><button data-a="close">返回</button></div>'); }
   const local=YX.LocalTeam;
   let sessionKey='';
   function setupTeam(){
@@ -13391,7 +13631,7 @@ Y.workshop=[
     if(a==='spectate'&&S&&!paused&&!ffwd&&me?.box?.mine)return nextView();
     if(a==='ownBox'&&S&&!paused&&!ffwd&&side==='exp'&&me?.box?.mine)return beBox();
     if(a==='pin')return locateNote(+b.dataset.no);
-     if(a==='skipEnd'){showReport();return;}if(trialAction(a))return; if(a==='skin'){set.horror=!set.horror;save();menu();return} if (rosterAction(a,b))return; if (a === 'ghost') start(a); if (a === 'resume') resume(); if (a === 'again') prepareRound(side); if (a === 'same') prepareRound(side,S.seed); if (a === 'menu') menu(); if (a === 'diff') { set.diff = set.diff === 'rand' ? 0 : set.diff >= 3 ? 'rand' : +set.diff + 1; save(); menu(); } if (a === 'how') how(); if (a === 'set') sets(); if (a === 'tune') tune(); if (a === 'close') { rebind = null; save(); closeDlg(); } if (a === 'keyreset') { set.keys = {}; save(); sets(); } if (a === 'treset') { set.cfg = {}; save(); tune(); } if (a === 'tcopy') tcopy(); if (a === 'watch') { deadAt = -1; nextView(); } if (a === 'ffwd') { local.finish();aiBadge.hidden=true;deadAt = -1; soulOff(); ffwd = true; dlg('<h2 class="ser">快轉中</h2><p id="ffx">其他人還在古宅裡。</p>'); } });
+     if(a==='skipEnd'){showReport();return;}if(trialAction(a))return; if(a==='skin'){set.horror=!set.horror;save();menu();return} if (rosterAction(a,b))return; if (a === 'ghost') start(a); if (a === 'resume') resume(); if (a === 'again') S?.solo?enterSolo():prepareRound(side); if (a === 'same') S?.solo?enterSolo(S.seed):prepareRound(side,S.seed); if (a === 'menu') S?.solo?soloBack():menu(); if (a === 'diff') { set.diff = set.diff === 'rand' ? 0 : set.diff >= 3 ? 'rand' : +set.diff + 1; save(); menu(); } if (a === 'how') how(); if (a === 'set') sets(); if (a === 'tune') tune(); if (a === 'close') { rebind = null; save(); closeDlg(); } if (a === 'keyreset') { set.keys = {}; save(); sets(); } if (a === 'treset') { set.cfg = {}; save(); tune(); } if (a === 'tcopy') tcopy(); if (a === 'watch') { deadAt = -1; nextView(); } if (a === 'ffwd') { local.finish();aiBadge.hidden=true;deadAt = -1; soulOff(); ffwd = true; dlg('<h2 class="ser">快轉中</h2><p id="ffx">其他人還在古宅裡。</p>'); } });
   document.addEventListener('input', function (ev) { var d = ev.target.dataset, v; if(ev.target.id==='spotList'){trialSpot=+ev.target.value;if(!scrub)trialTime=0;return} if(ev.target.id==='seek'){scrub=true;trialTime=+ev.target.value;return} if(ev.target.id==='propList'){itemIndex=ev.target.selectedIndex;propChange(0);return} if (!d) return; if (d.s) { v = +ev.target.value; set[d.s] = v; ev.target.nextElementSibling.textContent = v; A.vol(); V.resize(); if (d.s !== 'ui') scale(); } if (d.c === 'fps') $('fps').hidden = !set.fps; if (d.c) set[d.c] = ev.target.checked; if (d.t) { v = +ev.target.value; set.cfg[d.t] = v; ev.target.nextElementSibling.textContent = v; } if (d.s || d.c || d.t) save(); });
   var tT = 0; function toast(s, d) { $('toast').innerHTML = s; $('toast').className = 'on'; tT = time + (d || 2.5); }
 
@@ -13463,7 +13703,7 @@ Y.workshop=[
       armedItem=!it||it.id===armedItem?null:it.id;dom.slots='';
       if(!it)toast('這一格是空的',1);
       return;
-    } if (c === key('sneak')&&!ev.ctrlKey) { sneak = !sneak; return; } if (c === key('tell')) return tell(); if (c===key('use')&&!ev.repeat){
+    } if (c === key('sneak')&&!ev.ctrlKey) { sneak = !sneak; return; } if (c === key('tell')) return S.solo?toast('只有我一個人。按 '+kn('phone')+' 查看筆記。'):tell(); if (c===key('use')&&!ev.repeat){
       if(bagO)togBag();
       if(armedItem!=null){const id=armedItem;armedItem=null;if(me.bag[slotI]?.id===id)useSlot(slotI);return;}
       use();
@@ -13527,7 +13767,7 @@ Y.workshop=[
   }
   function paperBag(e,near){
     const held=S.held(e),pal=e.p.key==='pal';
-    const hint=pal?(e.inkSolved?'比對完成，用手機把結果傳給大家。':e.inkSeen.size<2?'收到原件或讀取群組照片後可比對。':'還需要另一張原件或照片。'):'靠近阿土，按 '+kn('tell')+' 選「交給隊友」，或用手機傳照片。';
+    const hint=S.solo?'依位次記在手機裡，四張都是真跡。':pal?(e.inkSolved?'比對完成，用手機把結果傳給大家。':e.inkSeen.size<2?'收到原件或讀取群組照片後可比對。':'還需要另一張原件或照片。'):'靠近阿土，按 '+kn('tell')+' 選「交給隊友」，或用手機傳照片。';
     return '<section class="papers"><header>紙條原件　'+held.length+' <small>不占背包格</small></header>'+
       held.map(n=>'<div class="paperLine"><div><img class="tinyShot" alt="原件" src="'+photoArt(S.seed,n)+'">'+pageCard(e,n)+'</div><div class="bs">'+near.map(o=>'<button data-p="sendPaper" data-key="'+n.slot+':'+n.digit+'" data-r="'+o.id+'">給'+esc(o.name)+'</button>').join('')+'</div></div>').join('')+
       '<small>'+hint+'</small></section>';
@@ -13551,8 +13791,8 @@ Y.workshop=[
     }
     return h;
   }
-  function drawPad(m) { $('pad').innerHTML = '<div>主臥室保險櫃</div>'+paperSummary(me,true)+(me.wrong.length?'<small>保險櫃錯碼紀錄　'+me.wrong.join('、')+'</small>':'')+'<div class="scrn">' + (padStr + '____').slice(0, 4) + '</div><div style="min-height:26px;color:#ff9a78">' + (m || '') + '</div><div class="g">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '<', 0, 'ok'].map(function (k) { return '<button data-p="pad" data-v="' + k + '">' + (k === '<' ? '退' : k === 'ok' ? '確認' : k) + '</button>'; }).join('') + '</div><p style="margin-top:12px;font-size:14px">已錯 ' + S.tries + '／3　'+(S.tries>=2?'再錯就輸':'猜錯扣 '+S.cfg.wrongTime+' 秒')+'<br>按 <span class="k">' + kn('use') + '</span> 離開</p>'; }
-  function padKey(k) { A.play('key', null, .4); if (k === '<') padStr = padStr.slice(0, -1); else if (k === 'ok') { if (padStr.length < 4) return drawPad('要輸入四位數'); var r = S.submit(me, padStr); $('pad').hidden = true; if (S.phase !== 'over' && !paused) lock(); return r; } else if (padStr.length < 4) padStr += k; drawPad(me.wrong.includes(padStr)?'這組已試過，再按確認會再扣一次。':''); }
+  function drawPad(m) { $('pad').innerHTML = '<div>主臥室保險櫃</div>'+paperSummary(me,true)+(me.wrong.length?'<small>保險櫃錯碼紀錄　'+me.wrong.join('、')+'</small>':'')+'<div class="scrn">' + (padStr + '____').slice(0, 4) + '</div><div style="min-height:26px;color:#ff9a78">' + (m || '') + '</div><div class="g">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '<', 0, 'ok'].map(function (k) { return '<button data-p="pad" data-v="' + k + '">' + (k === '<' ? '退' : k === 'ok' ? '確認' : k) + '</button>'; }).join('') + '</div><p style="margin-top:12px;font-size:14px">已錯 ' + S.tries + '／3　'+(S.tries>=2?'再錯就輸':S.solo?'猜錯會發出巨響':'猜錯扣 '+S.cfg.wrongTime+' 秒')+'<br>按 <span class="k">' + kn('use') + '</span> 離開</p>'; }
+  function padKey(k) { A.play('key', null, .4); if (k === '<') padStr = padStr.slice(0, -1); else if (k === 'ok') { if (padStr.length < 4) return drawPad('要輸入四位數'); var r = S.submit(me, padStr); $('pad').hidden = true; if (S.phase !== 'over' && !paused) lock(); return r; } else if (padStr.length < 4) padStr += k; drawPad(me.wrong.includes(padStr)?'這組已試過，再確認會多算一次。':''); }
   function closePad() { S.closeLock(me); $('pad').hidden = true; lock(); }
   let whispers=[];
   function tell(){
@@ -13692,7 +13932,8 @@ Y.workshop=[
   function useSlot(i) { armedItem=null; if (!S || S.uploading(me) || S.headache(me)>0 || paused || S.phase !== 'play') return; var it = me.bag[i], c = target && target.k === 'cont' ? target.c : lastC && time - lastCT < 8 ? lastC : null, r = S.useItem(me, i, c ? c.id : null); if(r==='board')return showBoard(i); if (r === 'map') return togMap(); if (r !== true) return toast(r); if (it.k === 'chalk') toast(S.marks[c.id] ? '在' + c.name + '畫了叉' : '擦掉' + c.name + '上的叉', 1.6); else if (it.k === 'cam') toast('拍了一張，太暗了看不清楚', 1.8); else if (it.k === 'plug' || it.k === 'soft') toast((it.on ? '戴上' : '拿下') + IT[it.k].name, 1.5); else A.play('click', null, .3); dom.bag = ''; }
   function togBag() { if (phone) togPhone(true); bagO = !bagO; $('bag').hidden = !bagO; if (bagO) { endHold(); unlock(); dom.bag = ''; } else lock(); }
   function togMap() { if (!mapO && !YX.has(me, 'map')) return toast('你還沒有古宅平面圖'); mapO = !mapO; $('mapv').hidden = !mapO; if (mapO) drawMap(); }
-  function drawMap() { $('mapv').innerHTML = '<h3>古宅平面圖</h3><canvas width="1640" height="1060" style="width:820px;height:530px"></canvas><p>金色「你」標出開圖時所在位置。看不到其他人或搜索紀錄。按 <span class="k">' + kn('map') + '</span> 收起來。</p>'; var g = $('mapv').querySelector('canvas').getContext('2d'), z = 39; g.textAlign = 'center'; g.textBaseline = 'middle'; [0, 1, 2].forEach(function (f) { var ox = (f === 2 ? 0 : f) * 830 + 10, oy = f === 2 ? 590 : 60; g.fillStyle = '#ffd9a4'; g.font = '600 30px sans-serif'; g.fillText(M.FN[f], ox + 24, oy - 32); M.rooms.forEach(function (r) { if (r.f !== f || r.name === '門外庭院') return; var here = M.roomAt(me.f, me.x, me.z) === r, x = ox + r.x0 * z, y = oy + r.z0 * z, w = (r.x1 - r.x0) * z, h = (r.z1 - r.z0) * z; g.fillStyle = here ? '#4a2f1c' : '#1c1512'; g.fillRect(x, y, w, h); g.strokeStyle = '#a58a6a'; g.lineWidth = 3; g.strokeRect(x, y, w, h); g.fillStyle = here ? '#ffd49a' : '#cbbda6'; var n = r.name, ts = Math.min(26, (w - 12) / n.length); if (ts < 17 && n.length > 3) { g.font = '20px sans-serif'; var hf = Math.ceil(n.length / 2); g.fillText(n.slice(0, hf), x + w / 2, y + h / 2 - 13); g.fillText(n.slice(hf), x + w / 2, y + h / 2 + 13); } else { g.font = ts + 'px sans-serif'; g.fillText(n, x + w / 2, y + h / 2); } }); g.fillStyle='#f6cf88';g.font='bold 22px sans-serif';
+  function drawMap() { $('mapv').innerHTML = '<h3>古宅平面圖</h3><canvas width="1640" height="1060" style="width:820px;height:530px"></canvas><p>金色「你」標出開圖時所在位置。看不到其他人或搜索紀錄。按 <span class="k">' + kn('map') + '</span> 收起來。</p>'; paintMap($('mapv').querySelector('canvas')); }
+  function paintMap(canvas){var g=canvas.getContext('2d'), z=39; g.textAlign = 'center'; g.textBaseline = 'middle'; [0, 1, 2].forEach(function (f) { var ox = (f === 2 ? 0 : f) * 830 + 10, oy = f === 2 ? 590 : 60; g.fillStyle = '#ffd9a4'; g.font = '600 30px sans-serif'; g.fillText(M.FN[f], ox + 24, oy - 32); M.rooms.forEach(function (r) { if (r.f !== f || r.name === '門外庭院') return; var here = M.roomAt(me.f, me.x, me.z) === r, x = ox + r.x0 * z, y = oy + r.z0 * z, w = (r.x1 - r.x0) * z, h = (r.z1 - r.z0) * z; g.fillStyle = here ? '#4a2f1c' : '#1c1512'; g.fillRect(x, y, w, h); g.strokeStyle = '#a58a6a'; g.lineWidth = 3; g.strokeRect(x, y, w, h); g.fillStyle = here ? '#ffd49a' : '#cbbda6'; var n = r.name, ts = Math.min(26, (w - 12) / n.length); if (ts < 17 && n.length > 3) { g.font = '20px sans-serif'; var hf = Math.ceil(n.length / 2); g.fillText(n.slice(0, hf), x + w / 2, y + h / 2 - 13); g.fillText(n.slice(hf), x + w / 2, y + h / 2 + 13); } else { g.font = ts + 'px sans-serif'; g.fillText(n, x + w / 2, y + h / 2); } }); g.fillStyle='#f6cf88';g.font='bold 22px sans-serif';
       if(me.f===f){g.save();g.translate(ox+me.x*z,oy+me.z*z);g.fillStyle='#f8ce76';g.strokeStyle='#2d1909';g.lineWidth=4;g.beginPath();g.arc(0,0,19,0,Math.PI*2);g.fill();g.stroke();g.fillStyle='#2d1909';g.fillText('你',0,1);g.restore();}
       if(f===1)g.fillText('◆ 保險櫃',ox+M.LOCK.x*z,oy+M.LOCK.z*z+3);
       if(f===0)g.fillText('◆ 大門',ox+M.GATE.x*z,oy+11.4*z);
@@ -13704,14 +13945,14 @@ Y.workshop=[
       if(S.keyDrop&&S.keyDrop.f===f){g.fillStyle='#ffbd58';g.fillText('鑰匙',ox+S.keyDrop.x*z,oy+S.keyDrop.z*z);}
       g.fillStyle = '#e0b070'; M.doors.forEach(function (d) { if (d.f !== f) return; g.fillRect(ox + d.x * z - (d.hor ? d.w * z / 2 : 4), oy + d.z * z - (d.hor ? 4 : d.w * z / 2), d.hor ? d.w * z : 8, d.hor ? 8 : d.w * z); }); }); }
   function drawBag() { var near = S.alive().filter(function (o) { return S.canGive(me, o); }), sig = [me.paperRev,me.bag.map(function (q) { return q ? q.id + ':' + (q.ch == null ? q.n : Math.ceil(q.ch)) + q.on : '-'; }).join(), near.map(function (o) { return o.id; }).join(), me.src, me.lit, me.emf, !!me.use, lastC && time - lastCT < 8 ? lastC.id : -1].join('|'); if (dom.bag === sig) return; dom.bag = sig;
-    $('bag').innerHTML = paperBag(me,near)+'<h3>背包 ' + me.bag.slice(0, 6).filter(Boolean).length + '／6</h3>' + (near.length ? '' : '<small style="color:#a99a86">走到隊友身邊就能把東西交給他（對方背包要有空位）。</small>') + me.bag.map(function (q, i) { if (!q && i > 5) return ''; var hd = i === 6 || (i > 6 && !me.bag.slice(6, i).some(Boolean)) ? '<h3 style="margin-top:14px">裝備（不佔背包）</h3>' : ''; if (!q) return '<div class="it"><small>' + (i + 1) + '　空的</small></div>'; var d = IT[q.k], on = q.k === 'torch' || q.k === 'strong' ? me.src === q.id && me.lit : q.on, lab = q.k === 'specs'||q.k === 'plug' || q.k === 'soft' ? (on ? '拿下' : '穿戴') : q.k === 'torch' || q.k === 'strong' ? (on ? '關掉' : '打開') : q.k === 'cam' ? '拍照' : q.k === 'map' ? '看地圖' : q.k === 'chalk' ? (lastC && time - lastCT < 8 ? '畫在' + lastC.name : '先看著櫃子') : '使用'; return hd + '<div class="it"><div>' + YX.Art.thumb(q.k==='emf'&&me.emfPro?'emfPro':q.k)+(i > 5 ? '' : (i + 1) + '　') + '<b>' + (q.k==='emf'?(me.emfPro?'高階':'簡易'):'') + itemLabel(q.k) + '</b>' + (q.k==='power'?'　∞':q.ch != null ? '　' + Math.ceil(q.ch) + '%' : d.n ? '　剩 ' + q.n + ' 次' : '') + (d.san||q.k==='charm'?'<small>使用時間 '+(+S.itemSeconds(me,q.k).toFixed(1))+' 秒</small>':'<small>' + d.d + '</small>')+'</div><div class="bs">' + (d.bonus||q.k==='beads'?'<small>'+(d.bonus?'收藏':'自動護身')+'</small>':q.k === 'emf' ? '<button data-p="use" data-v="' + i + '">' + (me.emfOn ? '關掉' : '打開') + '</button>' : q.k === 'power' ? '<small>' + '不限電量' + '</small>' : '<button data-p="use" data-v="' + i + '"' + (me.use ? ' disabled' : '') + '>' + lab + '</button>') + near.filter(function (o) { return S.canGive(me, o, q.k); }).map(function (o) { return '<button data-p="give" data-v="' + i + '" data-r="' + o.id + '">給' + o.name + '</button>'; }).join('') + (q.k === 'emf' ? '' : '<button data-p="drop" data-v="' + i + '">放下</button>') + '</div></div>'; }).join('') + '<div class="btns" style="margin-top:12px"><button data-p="closebag">關閉</button></div>'; }
+    $('bag').innerHTML = paperBag(me,near)+'<h3>背包 ' + me.bag.slice(0, 6).filter(Boolean).length + '／6</h3>' + (S.solo||near.length ? '' : '<small style="color:#a99a86">走到隊友身邊就能把東西交給他（對方背包要有空位）。</small>') + me.bag.map(function (q, i) { if (!q && i > 5) return ''; var hd = i === 6 || (i > 6 && !me.bag.slice(6, i).some(Boolean)) ? '<h3 style="margin-top:14px">裝備（不佔背包）</h3>' : ''; if (!q) return '<div class="it"><small>' + (i + 1) + '　空的</small></div>'; var d = IT[q.k], on = q.k === 'torch' || q.k === 'strong' ? me.src === q.id && me.lit : q.on, lab = q.k === 'specs'||q.k === 'plug' || q.k === 'soft' ? (on ? '拿下' : '穿戴') : q.k === 'torch' || q.k === 'strong' ? (on ? '關掉' : '打開') : q.k === 'cam' ? '拍照' : q.k === 'map' ? '看地圖' : q.k === 'chalk' ? (lastC && time - lastCT < 8 ? '畫在' + lastC.name : '先看著櫃子') : '使用'; return hd + '<div class="it"><div>' + YX.Art.thumb(q.k==='emf'&&me.emfPro?'emfPro':q.k)+(i > 5 ? '' : (i + 1) + '　') + '<b>' + (q.k==='emf'?(me.emfPro?'高階':'簡易'):'') + itemLabel(q.k) + '</b>' + (q.k==='power'?'　∞':q.ch != null ? '　' + Math.ceil(q.ch) + '%' : d.n ? '　剩 ' + q.n + ' 次' : '') + (d.san||q.k==='charm'?'<small>使用時間 '+(+S.itemSeconds(me,q.k).toFixed(1))+' 秒</small>':'<small>' + d.d + '</small>')+'</div><div class="bs">' + (d.bonus||q.k==='beads'?'<small>'+(d.bonus?'收藏':'自動護身')+'</small>':q.k === 'emf' ? '<button data-p="use" data-v="' + i + '">' + (me.emfOn ? '關掉' : '打開') + '</button>' : q.k === 'power' ? '<small>' + '不限電量' + '</small>' : '<button data-p="use" data-v="' + i + '"' + (me.use ? ' disabled' : '') + '>' + lab + '</button>') + near.filter(function (o) { return S.canGive(me, o, q.k); }).map(function (o) { return '<button data-p="give" data-v="' + i + '" data-r="' + o.id + '">給' + o.name + '</button>'; }).join('') + (q.k === 'emf' ? '' : '<button data-p="drop" data-v="' + i + '">放下</button>') + '</div></div>'; }).join('') + '<div class="btns" style="margin-top:12px"><button data-p="closebag">關閉</button></div>'; }
   function togPhone(noLock) {
     if (bagO) { bagO = false; $('bag').hidden = true; }
     if (mapO) { mapO = false; $('mapv').hidden = true; }
     phone = !phone; $('phone').hidden = !phone;
     down = {}; drag = null; last = 0; endHold(); A.pause(phone);
     me.phoneOpen = phone || !!me.tx;
-    if (phone) { unlock(); S.readPhotos(me);dom.ph = '';cellTab='chat';$('phone').replaceChildren();drawPhone(); }
+    if (phone) { unlock(); S.readPhotos(me);dom.ph = '';cellTab=S.solo?'photos':'chat';$('phone').replaceChildren();drawPhone(); }
     else if (!noLock) lock();
   }
   // 三套手繪單線筆形。樣式由照片攜帶，視圖不讀任何未發現原件。
@@ -13791,7 +14032,7 @@ Y.workshop=[
   function phoneHeader(){
     const pct=Math.ceil(me.phone),rm=M.roomAt(me.f,me.x,me.z);
     return '<div class="osbar"><strong>Ⅱ　暫停</strong><i></i><span>'+phoneIcon(me.jam>0?'off':'signal')+pct+'% <em><b style="width:'+pct+'%"></b></em></span></div>'+
-      '<header class="chatHead"><button data-p="closephone" aria-label="收起手機">'+phoneIcon('back')+'</button><span><b>最後一場直播 <small>（6）</small></b><small class="place">'+phoneIcon('team')+esc(rm?.full||'樓梯')+'</small></span><button data-p="closephone">收起 '+kn('phone')+'</button></header>';
+      '<header class="chatHead"><button data-p="closephone" aria-label="收起手機">'+phoneIcon('back')+'</button><span><b>'+(S.solo?'獨闖古宅':'最後一場直播 <small>（6）</small>')+'</b><small class="place">'+phoneIcon('team')+esc(rm?.full||'樓梯')+'</small></span><button data-p="closephone">收起 '+kn('phone')+'</button></header>';
   }
   function chatBubble(m,dis){
     const who=S.ex[m.from],own=me.id===m.from;
@@ -13850,6 +14091,7 @@ Y.workshop=[
     $('phone').appendChild(el);
   }
   function drawPhone() {
+    if(S.solo)return soloPhone();
     const lockRoom=S.canReportLock(me)?M.rooms[me.sealedRoom]:null;
     const callHelp=S.hunt>=0&&!S.tel[S.hunt].asked,reportTrap=me.trapRoom!=null&&!me.trapReported;
     var un = S.unreported(me), rm = M.roomAt(me.f, me.x, me.z), ms = S.msgs.slice(0, me.seenMsg), sig = [cellTab,S.tasks[me.id].count,me.paperRev,Math.max(0,Math.ceil(me.nextRequest-S.t)), lockRoom?.id,callHelp,reportTrap,S.hunt,me.trapRoom, me.seenMsg, me.phone <= 0, Math.floor(me.phone / 2), me.left && me.left.id, me.lastEmf && me.lastEmf.t, me.photos.length, me.use ? 1 : 0, me.freeze > 0, lastC && time - lastCT < 20 ? lastC.id : -1, !!S.lightOf(me), rm && rm.id, !!me.tx, me.sendCd > 0, me.jam > 0, me.board.join(), Math.floor(S.elapsed() / 5)].join('|'); if (me.tx) { var b = $('phone').querySelector('.bar i'); if (b) b.style.width = me.tx.t / S.sendDuration(me) * 100 + '%'; } if (dom.ph === sig) return; dom.ph = sig; if (me.phone <= 0) { $('phone').innerHTML = phoneHeader() + '<div style="margin:auto;text-align:center;color:#6d7a82">手機沒電了<br><small>不能照明、收發訊息或看紀錄</small>' + (YX.has(me, 'power') ? '<br><small>行動電源 ∞</small>' : '') + '</div>'; return; } var more = [['help', '需要幫助'], ['suspect', '這裡有低喃聲'], ['scout', '有異狀，請人來探查'], ['searched', '這裡搜過了'], ['gather', '到玄關集合']]; if (!S.lightOf(me) || me.src === 'phone') more.push(['nolight', '沒有手電筒，想跟著人']); if (me.phone < 40) more.push(['lowbat', '手機快沒電了']); if (me.lastEmf) more.push(['emf', '回報 EMF ' + me.lastEmf.lv + ' 級' + (me.lastEmf.tone === 'short' ? '短音' : me.lastEmf.tone === 'long' ? '長音' : '')]); if (me.left) more.push(['share', '分享留下的' + IT[me.left.k].name]); if (lastC && time - lastCT < 20 && !S.cont[lastC.id].searched) more.push(['odd', '懷疑「' + lastC.name + '」', lastC.id]); if (me.photos.some(function (q) { return !q.up; })) more.push(['photo', '上傳照片 · 站定 5 秒']); var dis = me.tx || me.use || me.freeze > 0 || me.sendCd > 0 || me.jam > 0 || me.act || me.say || S.phase !== 'play' ? ' disabled' : '';
@@ -14202,7 +14444,61 @@ Y.workshop=[
   function emblem(name){
     return '<svg class="glyph" viewBox="0 0 32 32" aria-hidden="true">'+emblems[name]+'</svg>';
   }
+  function soloClock(){
+    const a=S.solo,g=S.g,grace=Math.ceil(S.soloPause());
+    const label=a.last?'尾聲':a.rage?'暴走':'獨闖';
+    const state=S.hunt>=0?(a.last?'最後一通':'鬼來電')+'　'+Math.ceil(S.tel[S.hunt].left)+' 秒':
+      g.jamLeft?'全屋干擾　'+Math.ceil(g.jamLeft)+' 秒':
+      S.roomTrap?'房門封鎖　'+Math.ceil(S.roomTrap.left)+' 秒':
+      grace?'喘息　'+grace+' 秒':a.last?(a.rings?'她還能打一通電話':'快走，電話不會再響了'):a.rage?'靈力消耗減半　／　零冷卻':'找到第三張後暴走';
+    return '<div class="soloClock'+(a.rage&&!a.last?' enraged':'')+'"><small>'+label+'</small><strong>'+clock(S.elapsed())+'</strong><span>箱女 '+g.lv+' 級</span><div'+(grace?' class="grace"':'')+'>'+state+'</div></div>';
+  }
+  function soloPhone(){
+    const a=S.solo,held=S.held(me),room=M.roomAt(me.f,me.x,me.z);
+    const sig='solo/'+cellTab+'/'+S.t;
+    if(dom.ph===sig)return;
+    dom.ph=sig;
+    let body='';
+    if(me.phone<=0){$('phone').innerHTML=phoneHeader()+'<div class="log">手機沒電了</div>';return;}
+    if(cellTab==='task')body=myPlan();
+    else if(cellTab==='rooms'){
+      const counts=new Map();
+      for(const c of a.opened){const id=M.containers[c].room;counts.set(id,(counts.get(id)||0)+1);}
+      body='<div class="log soloDiary"><h3>我的搜索筆記</h3><p>現在位置　'+esc(room?.full||'樓梯')+'</p>'+
+        (me.sealedRoom!=null?'<p>'+esc(M.rooms[me.sealedRoom].full)+'　'+(S.roomKey.opened==null?'房門上鎖':'已開鎖')+'</p>':'')+
+        [...counts].map(([id,n])=>'<div class="soloRow"><b>'+esc(M.rooms[id].full)+'</b><span>已搜 '+n+' 處</span></div>').join('')+
+        '<p>只記下自己搜過的地方。她移形後，物品也可能換位置。</p></div>';
+    }else if(cellTab==='map'){
+      body='<div class="log soloDiary"><h3>古宅平面圖</h3>'+(YX.has(me,'map')?
+        '<canvas id="diaryMap" width="1640" height="1060"></canvas><p>金色圓點是你的位置。收起手機後按 '+kn('map')+' 看大圖。</p>':
+        '<p>還沒找到平面圖。先記住二樓主臥的保險櫃和一樓玄關。</p>')+'</div>';
+    }else{
+      body='<div class="log soloDiary"><h3>密碼紙條　'+a.slots.size+' / 4</h3><p>每張都是真跡。依位次排列，數字可能重複。</p><section>'+
+        [0,1,2,3].map(i=>{
+          const n=held.find(x=>x.slot===i);
+          return '<figure>'+(n?'<img alt="手寫數字 '+n.digit+'" src="'+photoArt(S.seed,n)+'">':'<i>？</i>')+
+            '<figcaption>第 '+(i+1)+' 位　'+(n?n.digit:'待尋')+'</figcaption></figure>';
+        }).join('')+'</section><p>可以提前試密碼。每次錯誤都會發出巨響，第三次直接失敗。</p></div>';
+    }
+    $('phone').innerHTML=phoneHeader()+body+'<nav class="soloNav">'+
+      [['photos','紙條','photos'],['rooms','筆記','chat'],['map','地圖','team'],['task','任務','task']].map(([v,n,icon])=>'<button data-p="cell" data-v="'+v+'" aria-pressed="'+(cellTab===v)+'">'+phoneIcon(icon)+n+'</button>').join('')+
+      '</nav><button class="homeLine" data-p="closephone" aria-label="收起手機"></button>';
+    if($('diaryMap'))paintMap($('diaryMap'));
+  }
+  function soloReport(title,number){
+    const r=S.result,won=me.escaped,q=S.tasks[0],rec=set.rec.solo||[0,0];
+    const row=(label,value)=>'<div><small>'+label+'</small><strong>'+value+'</strong></div>';
+    $('dlg').classList.add('report');
+    dlg('<section class="ledger soloLedger '+(won?'clear':'failed')+'"><header><span>◉　獨闖古宅　／　'+esc(YX.LEVELS[S.diff])+'</span><span>'+esc(me.name)+'　·　'+(me.p.key==='emf'?me.emfPro?'高階 EMF':'簡易 EMF':'八字輕')+'</span></header>'+
+      '<div class="headline"><div><h2 class="ser">'+title+'</h2><p>'+esc(r.why)+'　·　密碼 '+S.code.join('')+'　·　試錯 '+S.tries+' 次</p></div><div class="sum"><small>直播流量</small><strong>'+number(me.views)+'</strong></div></div>'+
+      '<div class="soloStats">'+row(won?'通關時間':'存活時間',clock(r.t))+row('取得紙條',S.solo.slots.size+' / 4')+row('暴走開始',S.stat.rage==null?'未觸發':clock(S.stat.rage))+row('取得大門鑰匙',S.stat.openSafe==null?'未取得':clock(S.stat.openSafe))+'</div>'+
+      '<div class="summary"><span>次要目標　'+esc(q.title)+'　'+(me.taskBonus?'完成 ＋'+number(me.taskBonus):'未完成')+'</span><span>帶走收藏 ＋'+number(me.bonus)+'</span></div>'+
+      '<p>最低神智 '+Math.floor(me.minSan)+'　／　搜索 '+S.solo.opened.size+' 處　／　箱女移形 '+S.g.moves+' 次　／　封房 '+(S.stat.locks||0)+' 次　／　鬼來電 '+(S.stat.rings||0)+' 次</p>'+
+      '<details><summary>查看直播紀錄</summary><div class="log">'+S.log.map(l=>clock(l.t)+'　'+esc(l.text)).join('<br>')+'</div></details>'+
+      '<footer><small>種子 '+S.seed+'　・　逃出 '+rec[0]+'／'+rec[1]+'</small><button data-a="menu">返回箱女模式</button><button data-a="soloLobby">重新選角</button><button data-a="same">同一局重玩</button><button data-a="again">再來一局</button></footer></section>');
+  }
   function offering(){
+    if(S.solo)return soloClock();
     const setup=S.phase==='setup',last=S.firstOut>=0;
     const t=setup?S.left:last?Math.min(S.endAt-S.t,S.incense):S.incense;
     const fill=setup?100:Math.max(0,Math.min(100,t*100/S.cfg.incense));
@@ -14444,12 +14740,12 @@ Y.workshop=[
 
   // ---------- 探險者畫面 ----------
   function expHud() {
-    var v = view, setup = S.phase === 'setup', own = v === me && me.alive; html('inc',offering()); const loc=S.keyDrop,rm=loc&&M.roomAt(loc.f,loc.x,loc.z);
+    var v = view, setup = S.phase === 'setup', own = v === me && me.alive; html('inc',offering()); $('hud').classList.toggle('soloRage',!!S.solo?.rage&&!S.solo.last&&S.phase==='play'); const loc=S.keyDrop,rm=loc&&M.roomAt(loc.f,loc.x,loc.z);
     roomRing(v);
     const entries=own?S.paperRows(me):null,digits=own?S.digitsFor(me):v.board;
     const ready=digits.every(b=>b!=null),conflict=entries?.some(r=>r.conflict);
     objectiveHud(own,digits,conflict);
-    $('tries').textContent=S.hunt>=0?'玄關封鎖　接聽或等待倒數結束':S.gate?'大門已開　穿過玄關逃出古宅':loc?'鑰匙掉落　'+(rm?rm.full:M.FN[loc.f]+' 樓梯'):S.safeOpen?(S.keyHolder===v.id?'持有鑰匙　回 1F 玄關開門':S.ex[S.keyHolder].name+' 持有鑰匙　到 1F 集合'):(conflict?'紙條有出入，帶原件找阿土':ready?'已集齊四位數，請核對密碼':'')+(S.tries?'　密碼錯誤 '+S.tries+'／3':'');
+    $('tries').textContent=S.hunt>=0?'玄關封鎖　接聽或等待倒數結束':S.gate?'大門已開　穿過玄關逃出古宅':loc?'鑰匙掉落　'+(rm?rm.full:M.FN[loc.f]+' 樓梯'):S.safeOpen?(S.keyHolder===v.id?'持有鑰匙　回 1F 玄關開門':S.ex[S.keyHolder].name+' 持有鑰匙　到 1F 集合'):(conflict?'紙條有出入，帶原件找阿土':ready?(S.solo?'四張齊了　前往 2F 主臥':'已集齊四位數，請核對密碼'):'')+(S.tries?'　密碼錯誤 '+S.tries+'／3':'');
     html('board', digits.map((b,i)=>{
       const row=entries?.[i];
       if(row?.conflict)return '<div class="dg uncertain">'+row.possible.join('/')+'</div>';
@@ -14458,7 +14754,7 @@ Y.workshop=[
     const pending=own?S.unreported(me):[];
     html('mine',pending.length?'<i></i>'+pending.length+' 筆待回報　'+kn('phone')+' 群組':conflict?kn('tell')+' 交原件給阿土':'');
     const jamSense=own&&me.jam>0?(S.omenBlocked(me)?'感知中斷':'感知率 50%'):'';
-    var r = M.roomAt(v.f, v.x, v.z); if (r && r !== lastRoom) { lastRoom = r; $('room').textContent = M.FN[r.f] + '｜' + r.name; } html('mode', own && phone ? 'Ⅱ　全場暫停　<span class="k">' + kn('phone') + '</span> 收起手機' : own ? S.uploading(me)?'<b>傳送照片　'+(5-me.tx.t).toFixed(1)+' 秒</b>　無法移動或互動' : S.headache(me)>0 ? '<b>頭痛難耐　無法行動 '+Math.ceil(S.headache(me)-1e-8)+' 秒</b>　'+jamSense : S.jamSlow(me)&&me.freeze<=0 ? '<b>移速減半　'+Math.ceil(me.jam-1e-8)+' 秒</b>　'+jamSense+'　<span class="k">'+kn('tell')+'</span> 當面說' : (me.freeze > 0 ? '<b>嚇得動不了</b>' : me.use ? '正在使用' + IT[(S.itemOf(me, me.use.id) || { k: 'water' }).k].name + '…' : me.phone <= 0 ? '<b>手機沒電了</b>' : me.jam > 0 ? '<b>手機沒有訊號</b>' : me.tx ? '傳訊中…' : me.say ? '小聲說話中，別走遠' : '') + ' ' + (sneak ? '<b>悄悄走 · 無聲</b>' : down[key('run')] ? '<b>奔跑（很吵，會養大她的靈力）</b>' : '走路') + '　<span class="k">' + kn('phone') + '</span> 手機　<span class="k">' + kn('tell') + '</span> 當面說／交付　<span class="k">' + kn('bag') + '</span> 背包' : (v === me ? '' : spectateControls(v)));
+    var r = M.roomAt(v.f, v.x, v.z); if (r && r !== lastRoom) { lastRoom = r; $('room').textContent = M.FN[r.f] + '｜' + r.name; } html('mode', own && phone ? 'Ⅱ　全場暫停　<span class="k">' + kn('phone') + '</span> 收起手機' : own ? S.uploading(me)?'<b>傳送照片　'+(5-me.tx.t).toFixed(1)+' 秒</b>　無法移動或互動' : S.headache(me)>0 ? '<b>頭痛難耐　無法行動 '+Math.ceil(S.headache(me)-1e-8)+' 秒</b>　'+jamSense : S.jamSlow(me)&&me.freeze<=0 ? '<b>移速減半　'+Math.ceil(me.jam-1e-8)+' 秒</b>　'+jamSense+(S.solo?'':'　<span class="k">'+kn('tell')+'</span> 當面說') : (me.freeze > 0 ? '<b>嚇得動不了</b>' : me.use ? '正在使用' + IT[(S.itemOf(me, me.use.id) || { k: 'water' }).k].name + '…' : me.phone <= 0 ? '<b>手機沒電了</b>' : me.jam > 0 ? '<b>手機沒有訊號</b>' : me.tx ? '傳訊中…' : me.say ? '小聲說話中，別走遠' : '') + ' ' + (sneak ? '<b>悄悄走 · 無聲</b>' : down[key('run')] ? '<b>奔跑（很吵，會養大她的靈力）</b>' : '走路') + '　<span class="k">' + kn('phone') + (S.solo?'</span> 筆記　':'</span> 手機　<span class="k">' + kn('tell') + '</span> 當面說／交付　')+'<span class="k">' + kn('bag') + '</span> 背包' : (v === me ? '' : spectateControls(v)));
     me.phoneOpen = (phone || !!me.tx) && me.alive; vitals(v, own); target = own && !S.headache(me) && !S.uploading(me) && !phone && !mapO && $('pad').hidden && !setup ? aim() : null; if (target && target.k === 'cont') { lastC = target.c; lastCT = time; } if (bagO && own) { drawBag(); target = null; } var p = '', K = '<kbd>' + kn('use') + '</kbd> '; if(armedItem!=null&&me.bag[slotI]?.id!==armedItem)armedItem=null;
     if(own&&S.uploading(me))p='';
     else if(own&&me.use){
@@ -14527,7 +14823,7 @@ Y.workshop=[
         '幸運爆發　'+Math.round(100*S.inspireChance(sec))+'%　'+Math.max(1,Math.ceil(sec-S.elapsed()))+' 秒後判定';
       h='<div class="luckNote'+(hint&&!hint.checked?' found':'')+'">'+label+'</div>'+h;
     }
-    if (own && s < 60) { var hl = S.healers(v); h = '<div class="heal">' + (S.omenBlocked(v)?'<b class="senseLost">感知中斷</b>　神智回到 21 點恢復'+(hl.length?'':'<br>'):'神智偏低。') + (hl.length ? '<br><span class="k">' + kn('heal') + '</span> 用' + itemLabel(hl[0].k) + (hl.length > 1 ? '<br><small>還有：' + [...new Set(hl.slice(1).map(q=>q.k))].map(k=>{const n=hl.slice(1).filter(q=>q.k===k).length;return itemLabel(k)+(n>1?' ×'+n:'');}).join('、') + '</small>' : '') : '身上沒有能恢復的東西。<br><small>待在有燈、有隊友的地方會慢慢好轉</small>') + '</div>' + h; } html('vit', h);
+    if (own && s < 60) { var hl = S.healers(v); h = '<div class="heal">' + (S.omenBlocked(v)?'<b class="senseLost">感知中斷</b>　神智回到 21 點恢復'+(hl.length?'':'<br>'):'神智偏低。') + (hl.length ? '<br><span class="k">' + kn('heal') + '</span> 用' + itemLabel(hl[0].k) + (hl.length > 1 ? '<br><small>還有：' + [...new Set(hl.slice(1).map(q=>q.k))].map(k=>{const n=hl.slice(1).filter(q=>q.k===k).length;return itemLabel(k)+(n>1?' ×'+n:'');}).join('、') + '</small>' : '') : '身上沒有能恢復的東西。<br><small>'+(S.solo?'在有燈的地方停下來休息':'待在有燈、有隊友的地方會慢慢好轉')+'</small>') + '</div>' + h; } html('vit', h);
     html('slots', own ? v.bag.slice(0, 6).map(function (q, i) { var on = q && q.on; return '<div class="' + (q ? '' : 'e') + (i === slotI ? ' s' : '') + (own&&q&&q.id===armedItem?' armed':'') + (on ? ' a' : '') + '"><small>' + (i + 1) + '</small>' + (q ? (q.ch != null ? '<em>' + Math.ceil(q.ch) + '</em>' : q.k === 'chalk' ? '<em>' + q.n + '</em>' : '') + YX.Art.thumb(q.k)+IT[q.k].s+'<b class="slotGain'+(IT[q.k].bonus?' relic':'')+'">（'+quickPurpose(q.k)+'）</b>' : '') + '</div>'; }).join('') : ''); }
   // 神智的感受：黑影、喘息、幻聽。只影響自己的畫面與聲音，不碰規則
   function senses(dt) { var v = view, s = v && v.alive ? v.san : 100, fx = side === 'exp' && !set.calmfx && S.phase === 'play'; $('fear').style.opacity = fx ? Math.max(0, Math.min(.85, (78 - s) / 78)).toFixed(3) : 0; if (side !== 'exp') return; if (fx && ((wasSan >= 60 && s < 60) || (wasSan >= 40 && s < 40) || (wasSan >= 20 && s < 20))) A.play('gasp', null, .4); wasSan = s;
@@ -14588,8 +14884,12 @@ Y.workshop=[
     return '已抓 '+n+' 人，'+(n>=t?'箱女'+YX.ghostGrade(n,t):'還差 '+(t-n)+' 人');
   }
   function events() { for (; evN < S.ev.length; evN++) { var e = S.ev[evN], g = side === 'ghost', o = e.e != null ? S.ex[e.e] : null, mine = o && o === view && !g && side !== 'box', pos = e.x != null ? { x: e.x, z: e.z, f: e.f, own: mine } : null; if (e.secret && !g && !(side === 'box' && /^box/.test(e.type))) continue; switch (e.type) {
+      case 'countdown':
+        if(e.count===2)feed('觀眾　「先別翻下一張。」');
+        if(e.count===3){feed('<b>她數到三了。</b>　箱女暴走');A.play('bell',null,.55);}
+        break;
       case 'roomblocked':
-        A.play('rattle',pos,.7);if(mine)toast(M.rooms[e.room].full+' 上鎖了'+(o.lockReported?'，隊友已回報':'　'+kn('phone')+' 回報／'+kn('tell')+' 當面說'),3);break;
+        A.play('rattle',pos,.7);if(mine)toast(M.rooms[e.room].full+' 上鎖了'+(S.solo?'，已記在手機裡':o.lockReported?'，隊友已回報':'　'+kn('phone')+' 回報／'+kn('tell')+' 當面說'),3);break;
       case 'roomkey':
         if(g)toast(o.name+' 取得 '+M.rooms[e.room].full+' 鑰匙',2);
         if(side==='exp'){
@@ -14600,7 +14900,7 @@ Y.workshop=[
         break;
       case 'roomopen':
         toast((mine?'你':o.name)+' 用鑰匙打開 '+M.rooms[e.room].full,2.8);break;
-      case 'start': A.play('bell', null, .5); toast(g ? '香火點燃。他們進來了。' : '主要目標　活著離開古宅<br><small>原定計畫已改為次要目標　'+kn('phone')+' → 任務</small>', 3); if (g || view === me) setTimeout(function () { if (S && S.phase === 'play' && S.elapsed() < 9) toast(omenText(), 6); }, 3000); break; case 'chime': A.play(e.own ? 'sent' : 'chime', pos, mine ? .64:.42); break;
+      case 'start': A.play('bell', null, .5); toast(g ? '香火點燃。他們進來了。' : S.solo?'獨闖古宅　／　不限時<br><small>四張真跡，可提早試碼。第三次猜錯就輸。</small>':'主要目標　活著離開古宅<br><small>原定計畫已改為次要目標　'+kn('phone')+' → 任務</small>', 3); if (g || view === me) setTimeout(function () { if (S && S.phase === 'play' && S.elapsed() < 9) toast(omenText(), 6); }, 3000); break; case 'chime': A.play(e.own ? 'sent' : 'chime', pos, mine ? .64:.42); break;
       case 'msg': if (!g && S.online(view)) feed('<b>' + (e.m.from === 0 ? '你' : S.ex[e.m.from].name) + '</b>　' + inkText(e.m.text)); break; case 'door': A.play('door', pos, .58); break; case 'doorclose': A.play('doorclose', pos, .22); break; case 'opened':
         A.play('open',pos,e.quick?.95:e.clumsy?.73:.13);
         if(mine&&e.clumsy)toast('笨手笨腳，撞響了櫃門！',2);
@@ -14620,7 +14920,7 @@ Y.workshop=[
           else toast(o.name+' 交來 '+e.count+' 張原件<br><small>'+kn('bag')+' 查看原件　'+kn('phone')+' 回報</small>',3.4);
         }
         break;
-      case 'empty': if (mine) toast('裡面是空的', 1.2); break; case 'take': A.play('paper', pos, .5); if (mine) toast('紙條寫著：第 ' + (e.i + 1) + ' 位是「' + e.digit + '」 '+inkTag(e.inkLabel)+'<br><small>'+kn('phone')+' 回報　'+kn('bag')+' 查看原件</small>', 3.5); break; case 'drop': A.play('bag', pos, .7); var dm = e.is.length ? '有張紙條' : '有東西'; if (side === 'box') break; if (!g) { if (view.f === e.f && Math.hypot(view.x - e.x, view.z - e.z) < 8 && M.los(view.f, view.x, view.z, e.f, e.x, e.z, S.doorOpen)) toast(dm + '掉在櫃子前面', 3); } else { if (side === 'ghost') later(function () { setTimeout(toast, 2600, (e.who != null ? S.ex[e.who].name + ' 的紙條' : dm) + '掉在櫃子前面', 2.5); }.bind(null)); }; break;
+      case 'empty': if (mine) toast('裡面是空的', 1.2); break; case 'take': A.play('paper', pos, .5); if(S.solo){toast('第 '+(e.i+1)+' 位　「'+e.digit+'」<br><small>'+kn('phone')+' 查看紙條</small>',3);break;} if (mine) toast('紙條寫著：第 ' + (e.i + 1) + ' 位是「' + e.digit + '」 '+inkTag(e.inkLabel)+'<br><small>'+kn('phone')+' 回報　'+kn('bag')+' 查看原件</small>', 3.5); break; case 'drop': A.play('bag', pos, .7); var dm = e.is.length ? '有張紙條' : '有東西'; if (side === 'box') break; if (!g) { if (view.f === e.f && Math.hypot(view.x - e.x, view.z - e.z) < 8 && M.los(view.f, view.x, view.z, e.f, e.x, e.z, S.doorOpen)) toast(dm + '掉在櫃子前面', 3); } else { if (side === 'ghost') later(function () { setTimeout(toast, 2600, (e.who != null ? S.ex[e.who].name + ' 的紙條' : dm) + '掉在櫃子前面', 2.5); }.bind(null)); }; break;
       case 'offer': if(side==='exp'&&me?.id===e.to)toast(o.name+'「'+Bot.inviteLine(o)+'」　'+kn('tell')+' 回覆',5);break;
       case 'part': if(side==='exp'&&me?.alive&&(mine||e.other===me.id))toast('已結束同行，繼續各自探索。');break;
       case 'buddyWarn': if(side==='exp'&&(mine||e.other===me.id))toast(o.name+'「'+e.text+'」',3.5);break;
@@ -14630,7 +14930,7 @@ Y.workshop=[
           break;
         }
         if (!g) { if (mine) toast('已小聲告訴 ' + e.to.map(function (q) { return S.ex[q].name; }).join('、'), 2.5); else if (e.to.indexOf(view.id) >= 0) toast(o.name+' 小聲說「'+inkText(e.info.text)+'」',4); } break; case 'tell': A.play('hush', pos, .3); break; case 'tellfail': if (mine) toast('對方走遠了，沒說成', 2); break;
-      case 'trap': A.play(e.kind === 'floor' ? 'floor' : 'vase', pos, .8); if (mine) toast(e.kind === 'floor' ? '地板在你腳下裂開' : '花瓶摔碎了', 2); if (g) toast(o.name + ' 踩中陷阱', 2); break; case 'wrong': A.play('wrong', pos, 1); toast(S.tries>=3?'密碼錯了三次':('密碼 ' + (g || mine ? e.code + ' ' : '') + '錯誤，香火少了 ' + S.cfg.wrongTime + ' 秒'), 3); break; case 'returntime':toast('香火延長至 '+e.seconds+' 秒，快把鑰匙帶回玄關',3);break;
+      case 'trap': A.play(e.kind === 'floor' ? 'floor' : 'vase', pos, .8); if (mine) toast(e.kind === 'floor' ? '地板在你腳下裂開' : '花瓶摔碎了', 2); if (g) toast(o.name + ' 踩中陷阱', 2); break; case 'wrong': A.play('wrong', pos, 1); toast(S.tries>=3?'密碼錯了三次':S.solo?'密碼錯誤　還可試 '+(3-S.tries)+' 次':('密碼 ' + (g || mine ? e.code + ' ' : '') + '錯誤，香火少了 ' + S.cfg.wrongTime + ' 秒'), 3); break; case 'returntime':toast('香火延長至 '+e.seconds+' 秒，快把鑰匙帶回玄關',3);break;
       case 'shift':
         if(side==='ghost')toast('調換・'+e.name+'<br>'+M.containers[e.from].full+' → '+M.containers[e.to].full,3);
         break;
@@ -14668,7 +14968,7 @@ Y.workshop=[
           if(!$('pad').hidden){$('pad').hidden=true;padStr='';}
           if(!document.pointerLockElement)lock();
         }
-        toast((e.cut?'訊息被攔截，':'')+'全屋斷訊 '+S.cfg.jamTime+' 秒'+(pain?'':'，可當面說'),3);
+        toast((e.cut?'訊息被攔截，':'')+'全屋斷訊 '+S.cfg.jamTime+' 秒'+(pain||S.solo?'':'，可當面說'),3);
       }break;
       case 'jamall':if(g){A.play('stat',null,.5);toast('全屋干擾　'+e.n+' 人斷訊，攔截 '+e.cut+' 則',2.5);}break;
       case 'jamend':if(g)toast('干擾結束，冷卻 '+S.cfg.jamCd+' 秒',2);else if(me&&me.alive&&!me.escaped&&me.phone>0)toast('手機訊號恢復',2);break; case 'escape': if (o === me) { unlock(); toast('你逃出來了', 3); phone = bagO = mapO = false; $('phone').hidden = $('bag').hidden = $('mapv').hidden = true; } break; } } }
@@ -14714,6 +15014,7 @@ Y.workshop=[
     const R=S.result,ghost=side==='ghost',won=ghost?R.ghost:me.escaped;
     const title={escape:'你逃出來了',caught:'你被抱走了',claim:'箱女'+R.ghostGrade,miss:'箱女落敗',lost:'你沒能離開'}[ending.kind];
     const number=n=>Math.round(n).toLocaleString('zh-TW');
+    if(S.solo)return soloReport(title,number);
     const all=S.ex.reduce((sum,p)=>sum+p.views,0);
     const path=S.gate?'大門已開':S.safeOpen?'已取出鑰匙':'保險櫃未開';
     const {winners,losers,hunters}=S.standings();
@@ -14755,7 +15056,7 @@ Y.workshop=[
      decisionHistory()+'<footer><small>種子 '+S.seed+'</small><button data-a="menu">主選單</button><button data-a="same">同一局重玩</button><button data-a="again">再來一局</button></footer></section>');
     $('dlg').firstElementChild.scrollTop=0;
   }
-  function over(skip) { YX.PlayScreen.suspend();local.finish();aiBadge.hidden=true; if (side === 'box'||me?.box) { side = 'exp'; view = me; $('gwh').hidden = false; } var R = S.result, won = side === 'ghost' ? R.ghost : me.escaped, c = S.code.join(''); if (!shownOver) { shownOver = true; if (!Object.keys(set.cfg).length) { set.rec[side][1]++; if (won) set.rec[side][0]++; save(); } A.amb(0); A.play(won ? 'win' : 'lose', null, .7); } unlock(); $('hud').hidden = $('gh').hidden = true; $('sub').innerHTML = '';
+  function over(skip) { YX.PlayScreen.suspend();local.finish();aiBadge.hidden=true; if (side === 'box'||me?.box) { side = 'exp'; view = me; $('gwh').hidden = false; } var R = S.result, won = side === 'ghost' ? R.ghost : me.escaped, c = S.code.join(''); if (!shownOver) { shownOver = true; if(S.solo){const rec=set.rec.solo??=[0,0];rec[1]++;if(won)rec[0]++;save();}else if (!Object.keys(set.cfg).length) { set.rec[side][1]++; if (won) set.rec[side][0]++; save(); } A.amb(0); A.play(won ? 'win' : 'lose', null, .7); } unlock(); $('hud').hidden = $('gh').hidden = true; $('sub').innerHTML = '';
     soulOff();$('hud').hidden=true;clearArrival();A.hushVoice();playEnding(skip);
   }
   function photos() { var L = []; S.ex.forEach(function (e) { e.photos.forEach(function (q) { if (q.up || e.alive) L.push(clock(q.t) + ' ' + e.name + ' 在' + q.place + '：' + (q.hit ? '<b>畫面裡有不該在那裡的東西</b>' : '什麼也沒拍到')); }); }); return L.length ? '<h3>照片</h3><p>' + L.join('<br>') + '</p>' : ''; }
