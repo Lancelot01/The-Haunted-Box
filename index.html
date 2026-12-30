@@ -764,6 +764,8 @@ body.learning #sealLine{z-index:1202}
 #missionRail.compact .keyWallet{width:254px;font-size:14px;line-height:1.34;padding:5px 12px}
 #keyRing .needsKey{font-size:14px;max-width:278px;line-height:1.35;padding:5px 10px}
 #missionRail.compact #keyRing .needsKey{max-width:254px;font-size:13px}
+#keyRing .witnessKey{max-width:278px;color:#ffe1a4;font-size:14px;line-height:1.4;padding:5px 10px;border-right-color:#d49748}
+#missionRail.compact #keyRing .witnessKey{max-width:254px;font-size:13px}
 #prompt .handName{color:#ffdc9e;font-weight:600}
 #folio .lockedRoom{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:14px;border-top:1px solid #bb8a53a1;padding:8px 3px 5px;color:#fed596}
 #folio .lockedRoom strong:before{content:'鎖　';color:#e28e6c}
@@ -819,7 +821,15 @@ body.learning #sealLine{z-index:1202}
 #tellpick .tradeCount,#tellpick .tradeAction{white-space:nowrap}
 #tellpick .tradeAction{margin-left:auto;font-size:13px;letter-spacing:1px;color:#ffe2af;border:1px solid #b98c50a8;border-radius:3px;padding:4px 8px;background:#603b20a8}
 #tellpick button.sendOriginal{display:flex;align-items:center;gap:6px}
-#bag button:is([data-p="give"],[data-p="sendPaper"]){border-color:#c3a06aa6;color:#ffe0a5;background-color:#4b311e}
+#bag button:is([data-p="give"],[data-p="sendPaper"],[data-p="giveRoomKey"]){border-color:#c3a06aa6;color:#ffe0a5;background-color:#4b311e}
+#bag .keyBag{margin-bottom:14px;color:#e9d3ae}
+#bag .keyBag small{font:14px/1.5 "Microsoft JhengHei",sans-serif;color:#c9b69a;letter-spacing:0}
+#bag .keyBag .paperLine b{color:#ffe3b6;font-weight:600}
+#bag .keyBag .bs{justify-content:flex-end}
+#tellpick button.giftKey{display:flex;align-items:center;gap:10px;background:linear-gradient(110deg,#463021,#241b14);border-color:#8c704f;color:#ffdfaa}
+#tellpick .giftKey small{color:#d9c5a6}
+#tellpick .giftKey:not(:disabled):hover,#bag .keyBag button:not(:disabled):hover{border-color:#f7d592;background:#553a25}
+.tradeReceipt .keyEtch{width:29px;height:29px}
 #toast:has(.tradeReceipt){padding:0;border:1px solid #a68759;box-shadow:0 4px 24px #0009;background:linear-gradient(108deg,#261d16f7,#100e0df5)}
 .tradeReceipt{display:flex;gap:14px;align-items:center;padding:10px 16px;text-align:left;line-height:1.5}
 .tradeReceipt strong,.tradeReceipt small{display:block;color:#abe5cf;font-size:15px}
@@ -933,6 +943,18 @@ body.learning #sealLine{z-index:1202}
 .teamList .rollTag.replied{color:#96e5c9}
 #phone .cellActions button.callRequest{color:#e7c9ff;background:#4d3064}
 #phone .cellActions button.reportLock{color:#ffdfb8;background:#5b402a}
+#phone .cellActions button.keyShortcut{color:#ffe5aa;background:#503c25}
+#phone .keyShortcut .keyEtch,.keyChat .keyEtch{width:1.1em;height:1.1em;vertical-align:-.2em}
+.keyChat{color:#ffe5ae}
+#phone .keyNotices{margin-bottom:14px;padding-bottom:13px;border-bottom:1px solid #53636b}
+#phone .keyNotices h4{color:#f4dba9;margin:10px 0 3px}
+#phone .keyNotices button{display:flex;align-items:center;gap:10px;width:100%;margin-top:7px;padding:8px 11px;background:#293638;border:1px solid #a9a07355;text-align:left}
+#phone .keyNotices button small{margin-left:.7em;color:#cddaba}
+#phone .keyNotices button b{min-width:3.6em;margin-left:auto;font-size:.92em;text-align:center;color:#ffe5ad}
+#phone .keyNotices button:disabled{opacity:.7}
+#phone .keyNotices button:enabled:hover{border-color:#ffc478;background:#344647}
+#phone .keyNotices p{padding-left:10px;border-left:2px solid #cd9a5c;margin:8px 0;line-height:1.45}
+#phone .keyNotices p small{display:block;color:#c3d7d8}
 .cellHint{font-size:12px;color:#99afb5;text-align:center;padding:5px 5px 8px}.cellHint.disconnected{color:#fb997a}
 #phone nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #aec9d125;padding:6px 9px 0}
 #phone nav button{display:grid;place-items:center;font-size:13px;color:#8fa5ae;gap:3px;padding:5px}
@@ -6755,7 +6777,7 @@ void main() {
 <script type="application/x-youxia" id="yx-core">'use strict';
 // 可調數值集中在這裡。who：使用者＝已同意的規格；AI＝開發時補的值。
 var YX = (typeof YX !== 'undefined') ? YX : {};
-YX.VERSION = 'v0.18.23-test';
+YX.VERSION = 'v0.18.24-test';
 // 六人出發前就聽過的傳聞。畫面文案和聊天背景共用，不產生通報或感知線索。
 YX.TRIP={
   group:'幽匣',owner:'host',
@@ -7493,7 +7515,10 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     const cid=pick(empty.length?empty:outside).id;
     this.roomKey={room:r.id,doors,cid,withNote,found:null,opened:null};
     this.lockReport=null;this.roomKeyDrops=[];this.keySlots=new Map([[cid,r.id]]);
-    for(const e of this.ex)e.roomKeys=[];
+    for(const e of this.ex){
+      e.roomKeys=[];e.keyMemories=[];e.reportedKeys=new Set();
+      e.receivedKeys=new Set();e.keyGivenAt={};
+    }
     const spares=sealRooms.map(x=>x.r.id).filter(i=>i!==r.id);
     const count=2+Math.floor(rnd()*3);
     for(let i=0;i<count;i++){
@@ -7518,6 +7543,31 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     return !this.keySlots.has(c)&&s.note<0&&!s.item&&!s.item2;
   };
   P.roomKeysOf=function(e){return e.roomKeys;};
+  // 回報只證明發話當時持有這把鑰匙。換人後由新持有人決定要不要再次回報。
+  P.canReportKey=function(e,room){
+    return !this.solo&&this.phase==='play'&&e.alive&&!e.escaped&&!e.realm&&
+      this.roomKey.opened==null&&e.roomKeys.includes(room)&&!e.reportedKeys.has(room);
+  };
+  P.canGiveRoomKey=function(e,room,to){
+    if(!to||this.solo||this.ex[e.id]!==e||this.ex[to.id]!==to||!e.roomKeys.includes(room))return false;
+    return this.canGive(e,to)&&[e,to].every(p=>this.canAct(p)&&!this.busy(p)&&!p.tx&&!this.headache(p));
+  };
+  P.giveRoomKey=function(e,room,to){
+    if(!this.canGiveRoomKey(e,room,to))return false;
+    e.roomKeys.splice(e.roomKeys.indexOf(room),1);
+    e.reportedKeys.delete(room);to.reportedKeys.delete(room);
+    to.roomKeys.push(room);to.receivedKeys.add(room);
+    e.keyGivenAt[room]=to.keyGivenAt[room]=this.t;
+    // 當面可說明自己已經知道的鎖房，不能靠交付猜出尚未發現的門。
+    if(e.sealedRoom===room)to.sealedRoom=room;
+    this.stat.roomKeyGives=(this.stat.roomKeyGives||0)+1;
+    this.note(e.name+' 把「'+M.rooms[room].full+'」鑰匙交給 '+to.name);
+    this.emit('roomkeygive',{e:e.id,to:to.id,room});
+    return true;
+  };
+  P.forgetKeyDrop=function(room){
+    for(const e of this.ex)e.keyMemories=e.keyMemories.filter(k=>k.room!==room);
+  };
   // 銘牌只給房名。僅依本人試門、聽見或收到的回報判讀，不能讀取尚未發現的鎖房。
   P.roomKeyStatus=function(e,room){
     if(this.roomKey.opened!=null)return '不需要';
@@ -7542,6 +7592,8 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     const p=this.nearRoomKey(e,room);
     if(!p||!this.canAct(e)||this.busy(e))return false;
     this.roomKeyDrops.splice(this.roomKeyDrops.indexOf(p),1);
+    this.forgetKeyDrop(p.room);
+    e.reportedKeys.delete(p.room);
     e.roomKeys.push(p.room);
     this.note(e.name+' 撿起「'+M.rooms[p.room].full+'」鑰匙');
     this.emit('roomkey',{e:e.id,room:p.room,picked:true,x:e.x,z:e.z,f:e.f});
@@ -7561,6 +7613,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
       return false;
     }
     e.roomKeys.splice(at,1);
+    e.reportedKeys.delete(q.room);
     for(const i of q.doors)this.doors[i].sealed=false;
     q.opened=this.stat.roomOpen=this.elapsed();
     if(this.mapper?.journal.lock!=null){this.mapper.journal.lock=null;this.mapper.journal.rev++;}
@@ -7569,6 +7622,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     for(const o of this.ex){
       o.sealedRoom=null;o.testedLock=false;o.lockReported=false;
       if(o.tx?.m.kind==='lockedRoom')o.tx=null;
+      if(o.tx?.m.kind==='roomKey')o.tx=null;
       if(o.say?.info.kind==='lockedRoom')o.say=null;
     }
     this.note(e.name+' 用房門鑰匙打開 '+M.rooms[q.room].full);
@@ -8946,13 +9000,16 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
       this.emit('ward',{e:e.id,cid:k.id,x:k.x,z:k.z,f:k.f});
       this.note(e.name+' 的佛珠碎了，擋住一次抓取'); return;
     }
-    for(const room of e.roomKeys.splice(0)){
+    const lostKeys=e.roomKeys.splice(0);
+    e.reportedKeys.clear();
+    for(const room of lostKeys){
       const p={room,x:e.x,z:e.z,f:e.f};
       this.roomKeyDrops.push(p);
       this.note(e.name+' 遺落了「'+M.rooms[room].full+'」鑰匙');
       this.emit('roomkeydrop',{e:e.id,...p});
     }
     if(this.keyHolder===e.id){
+      lostKeys.push(-1);
       this.keyHolder=-1;
       this.keyDrop={x:e.x,z:e.z,f:e.f};
       this.note(e.name+' 遺落了大門鑰匙');
@@ -8962,7 +9019,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     const secret=[...new Set(this.unreported(e).filter(p=>!this.published[p.key]&&!this.alive().some(o=>o.papers[p.key])).map(p=>p.slot))];e.unsent=secret;
     this.note(e.name + (call?' 接聽鬼來電':' 打開 ' + k.full) + (by ? '，被箱人 ' + by.name + ' 抓住' : '，被吞噬') + (secret.length ? '。沒說出的第 ' + secret.map(function (i) { return i + 1; }).join('、') + ' 位現在沒人知道' : '') + (fell.length ? '。第 ' + fell.map(function (n) { return n.slot + 1; }).join('、') + ' 位紙條掉在地上' : '')); this.emit('swallow', { call,by: by ? by.id : -1, e: e.id, cid: k.id, x: k.x, z: k.z, f: k.f });
     if (fell.length) this.emit('drop', { is: fell.map(function (n) { return n.i; }), who: e.id, x: k.fx, z: k.fz, f: k.f });
-    this.addAct(5, k.f, k.x, k.z, by?'boxCatch':'swallow'); this.witness(e,call?null:k.id);
+    this.addAct(5, k.f, k.x, k.z, by?'boxCatch':'swallow'); this.witness(e,call?null:k.id,lostKeys);
     if(this.solo){g.eaten=1;this.finish('ghost',call?'接聽鬼來電時被抓':'被箱女抓住');return;}
     e.box={cid:-1,origin:k.id,wait:this.cfg.boxT,catchLeft:0,got:0};
     if(by){
@@ -8978,9 +9035,12 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   P.canReportLock=function(e){
     return e.testedLock && e.sealedRoom!=null && !e.lockReported;
   };
-  P.lockText=function(room){
+  P.lockText=function(room,e){
     const name='【'+M.rooms[room].full+'】';
-    return this.ex.some(o=>o.roomKeys.includes(room))?name+'還沒開，鑰匙已經找到了，請帶來開門！':name+'上鎖了，幫忙找房門鑰匙！';
+    if(e?.roomKeys.includes(room))return name+'上鎖了，鑰匙已經找到了，我來開門！';
+    if(e&&this.msgs.some(m=>m.id<e.seenMsg&&m.kind==='roomKey'&&m.keyRoom===room))
+      return name+'上鎖了，拿到鑰匙的人請來開門！';
+    return name+'上鎖了，幫忙找房門鑰匙！';
   };
   // 只用小安已感受到的同房警訊；傳送期間離開，仍回報當時的房間。
   P.omenReport=function(e){
@@ -9040,7 +9100,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     if(local.length>1)out.push({kind:'pages',pages:local.map(({slot,digit,judge,pair})=>({slot,digit,judge,pair})),text:'一次告知　'+local.map(reportPage).join('、')});
     for(const p of local)out.push({kind:'digit',key:p.key,i:p.slot,digit:p.digit,judge:p.judge,pair:p.pair,text:reportPage(p)});
     if(e.trapRoom!=null)out.push({kind:'trapped',room:e.trapRoom,text:M.rooms[e.trapRoom].full+' 的門全鎖上了，先別過來！'});
-    if(e.sealedRoom!=null)out.push({kind:'lockedRoom',room:e.sealedRoom,text:this.lockText(e.sealedRoom)});
+    if(e.sealedRoom!=null)out.push({kind:'lockedRoom',room:e.sealedRoom,text:this.lockText(e.sealedRoom,e)});
     // 只使用發話人實際記錄的儀表讀數，連干擾造成的誤報也保留。
     const a=e.lastEmf;
     if(a)out.push({kind:'emf',lv:a.lv,place:a.place,room:a.room,sampleAt:a.t,t:a.t,tone:a.tone,jammed:a.jammed,text:emfReport(a)});
@@ -9103,7 +9163,8 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
       if(n==='gather')return '先回【1F・玄關】集合，我們點完名再走。';
       if(n==='lampMeet')return '我回 1F 玄關開安神燈，撐不住的跟我一起走，好嗎？';
     }
-    if(n==='lampMeet')return '我回 1F 玄關照安神燈，有人要一起嗎？'; if(n==='lockedRoom')return this.lockText(m.room);
+    if(n==='roomKey')return '我有【'+M.rooms[m.keyRoom].full+'】的鑰匙。';
+    if(n==='lampMeet')return '我回 1F 玄關照安神燈，有人要一起嗎？'; if(n==='lockedRoom')return this.lockText(m.room,this.ex[m.from]);
     if(n==='askExpert')return lessons[m.topic].ask;
     if(n==='explain')return lessons[m.topic].answer;
     if(n==='omen')return m.warning;
@@ -9192,6 +9253,10 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
       if(!this.canReportLock(e)||d.ref!=null)return false;
       m.room=e.sealedRoom;m.place=M.rooms[m.room].full;
     }
+    if(kind==='roomKey'){
+      if(!this.canReportKey(e,d.room)||d.ref!=null||this.headache(e)||this.lockUser===e.id)return false;
+      m={kind,from:e.id,keyRoom:d.room,place:M.rooms[d.room].full};
+    }
     if (d.ref != null && kind!=='chat') { m.f = this.msgs[d.ref].f; m.x = this.msgs[d.ref].x; m.z = this.msgs[d.ref].z; m.place = this.msgs[d.ref].place; m.room=this.msgs[d.ref].room; } if (kind === 'share') { m.k = e.left.k; m.item = e.left.id; m.place = e.left.place; m.room = e.left.room; m.f = e.left.f; m.x = e.left.x; m.z = e.left.z; } if (kind === 'emf') { m.sampleAt=e.lastEmf.t; m.lv = e.lastEmf.lv; m.tone = e.lastEmf.tone; m.jammed = e.lastEmf.jammed; m.place = e.lastEmf.place; m.room = e.lastEmf.room; } if (kind === 'odd') { m.cid = d.cid; m.place = M.containers[d.cid].full; m.room = M.containers[d.cid].room; } if (kind === 'photo') m.n = e.photos.filter(function (q) { return !q.up; }).length; if(kind==='photo')m.format='image';
     if(m.format==='image'){
       if(this.lockUser===e.id)return false;
@@ -9206,6 +9271,12 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     return this.ex.filter(o=>o!==sender&&this.online(o)&&!o.p.silentPhone);
   };
   P.deliver = function (e, m) {
+    if(m.kind==='roomKey'){
+      if(!this.online(e)||this.headache(e)||!this.canReportKey(e,m.keyRoom))return;
+      e.reportedKeys.add(m.keyRoom);
+      this.stat.roomKeyReports=(this.stat.roomKeyReports||0)+1;
+      this.note(e.name+' 回報持有「'+m.place+'」鑰匙');
+    }
     if(m.kind==='chat'){
       if(!this.online(e)||m.ticket==null||YX.LocalTeam?.chatTicket(this)!==m.ticket)return;
       if(m.roll!=null&&!this.validRoll(e,m,true))return;
@@ -9294,7 +9365,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
       this.note(e.name+' 回報上鎖房間 '+m.place);
     }
     // 線索所指的房間可能和發話人不同，例如回覆別人的求援或報告異地紙條。
-    m.spokenAt=m.kind==='chat'?m.place:this.voicePlace(e);
+    if(m.kind!=='roomKey')m.spokenAt=m.kind==='chat'?m.place:this.voicePlace(e);
     m.id = this.msgs.length; m.t = this.elapsed(); m.text = this.sayText(m); this.msgs.push(m); this.stat.msgs++; if (m.kind === 'share') e.left = null; if (m.kind === 'emf') e.lastEmf = null; if (m.kind === 'photo') e.photos.forEach(function (q) { q.up = true; }); if (m.kind === 'roll' || m.kind === 'here' || m.kind === 'pos' || m.kind === 'help' || m.kind === 'scout' || m.kind === 'nolight' || m.kind === 'lowbat') this.lastPos[e.id] = { place: m.place, t: m.t };
 
     if(m.kind!=='chat')this.taskSent(e,m);
@@ -9324,7 +9395,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
   };
   P.takeKey=function(e){
     if(!this.safeOpen||this.gate||this.keyHolder!==-1||!this.atKey(e)||!this.canAct(e)||this.busy(e))return false;
-    this.keyDrop=null; this.keyHolder=e.id;
+    this.keyDrop=null;this.forgetKeyDrop(-1);this.keyHolder=e.id;
     this.note(e.name+' 撿起大門鑰匙'); this.emit('keytake',{e:e.id,x:e.x,z:e.z,f:e.f});return true;
   };
   P.unlockGate=function(e){
@@ -9558,7 +9629,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
           e.tx=null;S.emit('imagecancel',{e:e.id});
         }
       }
-      if(e.tx?.m.kind==='chat'&&!S.online(e))e.tx=null;
+      if((e.tx?.m.kind==='chat'||e.tx?.m.kind==='roomKey')&&!S.online(e))e.tx=null;
       if(e.tx){e.tx.t+=DT;if(e.tx.t+1e-8>=S.sendDuration(e)){const m=e.tx.m;e.tx=null;e.sendCd=2;S.deliver(e,m);}}
       S.move(e); });
     if(this.luck?.target)this.validateLuck();
@@ -10095,12 +10166,18 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     o.san=Math.min(100,o.san+loss/2);this.stat.reunions=(this.stat.reunions||0)+1;
     this.emit('reunite',{e:o.id,who:id});
   };
-  P.witness=function(v,cid=null){
+  P.witness=function(v,cid=null,lostKeys=[]){
     const room=M.roomAt(v.f,v.x,v.z);
     for(const o of this.alive()){
       if(o===v||o.f!==v.f)continue;
       const seen=this.seesCapture(o,v);
       if(!seen&&(!room||M.roomAt(o.f,o.x,o.z)?.id!==room.id))continue;
+      // 只記下親眼看見的真掉落。聽見同房尖叫和假箱女的演出都不建立標記。
+      if(seen&&lostKeys.length){
+        const pos={x:v.x,z:v.z,f:v.f,victim:v.id};
+        for(const id of lostKeys)o.keyMemories.push({...pos,room:id});
+        this.emit('keywitness',{e:o.id,rooms:lostKeys.slice(),...pos});
+      }
       const cost=seen?this.cfg.sWitness:this.cfg.sWitnessRoom;
       const before=o.sanSpent;
       this.hurt(o,cost,seen?'witness':'witnessRoom');
@@ -10677,13 +10754,14 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
       for(const id of S.roomTrap.doors)m.lock[id]=now+S.roomTrap.left;
       e.ai.path=null;
     }
-    const tag=e.sealedRoom,hasKey=tag!=null&&S.roomKeysOf(e).includes(tag);
-    // 只記住親眼見到的落地鑰匙。未收到回報前不會因為銘牌而得知哪間上鎖。
-    if(m.keySpot&&visible(m.keySpot))m.keySpot=null;
-    if(tag!=null&&!hasKey){
-      const spot=S.roomKeyDrops.find(p=>p.room===tag&&visible(p));
-      if(spot)m.keySpot={...spot};
-    }else m.keySpot=null;
+    const tag=e.sealedRoom,keys=S.roomKeysOf(e),hasKey=tag!=null&&keys.includes(tag);
+    // 只追親眼目擊抓取留下的記號。路過地上的鑰匙只在可撿範圍內處理。
+    const memory=e.keyMemories;
+    const near=!hasKey&&S.nearRoomKey(e,tag);
+    const pickup=near&&S.roomKeyStatus(e,near.room)!=='不需要'?near:
+      tag!=null&&!hasKey&&memory.find(p=>p.room===tag);
+    m.keySpot=pickup?{room:pickup.room,x:pickup.x,z:pickup.z,f:pickup.f}:null;
+    m.reportKey=keys.find(room=>(tag==null||tag===room)&&S.canReportKey(e,room));
     const blocked=hasKey?null:tag;
     if(m.blocked!=blocked){
       m.blocked=blocked;e.ai.path=null;e.ai.nextThink=0;
@@ -10692,10 +10770,18 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
       if(e.ai.goal?.k==='survey')e.ai.goal=null;
       if(e.ai.goal?.k==='search'&&M.containers[e.ai.goal.c].room===blocked)e.ai.goal=null;
     }
+    if(hasKey&&m.keyRoom!==tag){m.retryDoor=0;e.ai.nextThink=0;e.ai.path=null;}
     m.keyRoom=hasKey?tag:null;
     m.gate = S.gate; // 全隊可見的任務資訊，不包含持有人的即時座標。
-    m.safeOpen=S.safeOpen; m.keyHolder=S.keyHolder;
-    m.keyDrop=S.keyDrop?{...S.keyDrop}:null;
+    m.safeOpen=S.safeOpen;m.keyHolder=S.keyHolder===e.id?e.id:-1;
+    const lost=!!S.keyDrop,gateKey=lost&&memory.find(p=>p.room===-1);
+    m.keyDrop=gateKey?{x:gateKey.x,z:gateKey.z,f:gateKey.f}:null;
+    if(!lost||gateKey)m.seekGate=null;
+    else m.seekGate??={leg:0,first:(e.id%2===0)};
+    if(lost&&S.atKey(e)){
+      m.keyDrop={x:e.x,z:e.z,f:e.f};
+      e.ai.nextThink=0;
+    }
   }
   // 事件：低喃、訊息、吞噬
   // 錄製低喃只按聲程改變音量和濾波。相同遠近的聲音不能提供前後左右。
@@ -10849,6 +10935,11 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
         }
       }
       if (q.from === e.id) continue; // 只讀自己手機真的收到的
+      if(q.kind==='roomKey'){
+        // 有人剛報過這張銘牌時，不再為它特地跨樓找櫃；不推論鎖房或持有人現址。
+        (m.keyClaims??={})[q.keyRoom]=q.t+32;
+        continue;
+      }
       if(q.kind==='roll'&&m.modelRoll!==q.id)m.roll={id:q.id,at:now+1+e.id*.55,until:q.t+20};
       if (q.kind === 'share') m.items[q.item] = { id: q.item, k: q.k, x: q.x, z: q.z, f: q.f };
       if(['nolight','lowbat','pos','help','scout'].includes(q.kind))m.seen[q.from]={x:q.x,z:q.z,f:q.f,t:q.t,cid:-1};
@@ -10918,6 +11009,15 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     if (m.gate) return { k: 'exit' };
     if(m.safeOpen) {
       if(m.keyDrop)return {k:'pickupKey',...m.keyDrop};
+      if(m.seekGate){
+        // 不知道掉落處時分頭從玄關、保險櫃兩端找，沿途沒找到便輪流查看各房間。
+        const {leg,first}=m.seekGate;
+        if(leg%3===2){
+          const room=exploreRooms[(v.id+Math.floor(leg/3))%exploreRooms.length];
+          if(room.id!==m.blocked)return {k:'seekGate',f:room.f,x:(room.x0+room.x1)/2,z:(room.z0+room.z1)/2};
+        }
+        return {k:'seekGate',...(first===(leg%2===0)?M.SAFE_FRONT:M.ENTRY)};
+      }
       return {k:m.keyHolder===v.id?'unlockGate':'gatherGate'};
     }
     if(m.listening)return {k:'observe'};
@@ -10960,6 +11060,8 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     }
     if (v.scare && v.scare.until > v.now) return { k: 'flee', from: v.scare };
     if(m.keySpot)return {k:'takeRoomKey',...m.keySpot};
+    if(canPost&&free&&m.reportKey!=null&&!(m.keyPostAfter>v.now))
+      return {k:'send',kind:'roomKey',room:m.reportKey};
     if(m.keyRoom!=null&&!(m.retryDoor>v.now)){
       const room=M.rooms[m.keyRoom];
       return {k:'openRoom',room:room.id,x:(room.x0+room.x1)/2,z:(room.z0+room.z1)/2,f:room.f};
@@ -11011,7 +11113,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
         const key=id===m.keyRoom;
         const others=mates.filter(t=>M.roomAt(t.s.f,t.s.x,t.s.z)===room).length;
         const c=dist(v,p)+searchDetour(m,id,room.f,v.now)+others*cling+r()*6+(m.visited[id]!=null?12:0)
-          -(home?33:0)-(key?32:0)-(m.keyHunt>v.now&&room.f!==M.rooms[m.blocked]?.f?24:0)
+          -(home?33:0)-(key?32:0)-(m.keyHunt>v.now&&!(m.keyClaims?.[m.blocked]>v.now)&&room.f!==M.rooms[m.blocked]?.f?24:0)
           +(m.reports[id]>v.now-25?9:0);
         if(c<best){best=c;next={k:'survey',room:id,...p};}
       }
@@ -11486,6 +11588,26 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
     }
     return true;
   }
+  // 能親自送到就自己去。需要跨樓卻不敢獨行、快崩潰或試門受阻才交給眼前的隊友。
+  function passRoomKey(S,e,now){
+    const a=e.ai,m=a.mem,id=m.keyRoom;
+    if(id==null||e.human||S.solo||S.o.training||S.o.exam||S.safeOpen||S.gate||S.incense<=45||
+       m.call!=null||e.tx||S.busy(e)||followsStar(m,now)||e.receivedKeys.has(id)||
+       S.t-(e.keyGivenAt[id]??-Infinity)<20)return;
+    const room=M.rooms[id],cross=room.f!==e.f&&AI.floorBound(S,e);
+    if(!cross&&e.san>=35&&!(m.retryDoor>now))return;
+    const dest={f:room.f,x:(room.x0+room.x1)/2,z:(room.z0+room.z1)/2};
+    if(!cross&&dist(e,dest)<4)return;
+    for(const i in m.seen){
+      const p=m.seen[i];
+      if(!p.visual||p.f!==e.f||now-p.t>.25||p.shaky||!cross&&dist(p,dest)>dist(e,dest)+.4)continue;
+      const to=S.ex[i];
+      if(!S.canGiveRoomKey(e,id,to)||!S.giveRoomKey(e,id,to))continue;
+      m.keyRoom=m.reportKey=null;
+      a.goal=a.path=null;a.nextThink=a.nextSee=0;a.think=.25;
+      return;
+    }
+  }
   AI.step = function (S) {
     celebrate(S);
     partners(S);
@@ -11516,6 +11638,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
         }
         if(m.inkMeet?.until<=now)m.inkMeet=null;
         for(const p of S.unreported(e))a.reportAt[p.key]??=now+.65+(1.1-e.p.talk)*(2+r()*6);
+        if(m.keyRoom!=null)passRoomKey(S,e,now);
         // 只有持有人自己可以決定交件。絕不替真人送出背包物件。
         if(!AI.style&&!followsStar(m,now)&&e.p.key!=='pal'&&S.held(e).length&&!e.tx&&!S.busy(e)){
           const pal=S.ex.find(o=>o.p.key==='pal');
@@ -11570,14 +11693,20 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
           break;
         }
         case 'takeRoomKey':
-          if(S.nearRoomKey(e,G.room)){stop(e);S.takeRoomKey(e,G.room);m.keySpot=null;a.goal=null;}
+          if(m.keySpot?.room!==G.room){a.goal=null;break;}
+          if(S.nearRoomKey(e,G.room)){stop(e);S.takeRoomKey(e,G.room);m.keySpot=null;a.goal=null;a.nextSee=0;}
           else if(go(S,e,G,hurry)<=0){m.keySpot=null;a.goal=null;}
           break;
         case 'openRoom':
           if(m.keyRoom!==G.room||go(S,e,G,hurry)<=0){m.retryDoor=now+5;a.goal=null;a.path=null;}
           break;
+        case 'seekGate':
+          if(!m.seekGate||!S.keyDrop){a.goal=null;break;}
+          if(S.atKey(e)){stop(e);S.takeKey(e);a.goal=null;a.nextSee=0;break;}
+          if(go(S,e,G,'run')<=0){m.seekGate.leg++;a.goal=null;a.path=null;}
+          break;
         case 'pickupKey':
-          if(!S.keyDrop){a.goal=null;break;}
+          if(!S.keyDrop||!m.keyDrop){a.goal=null;break;}
           if(S.atKey(e)){stop(e);S.takeKey(e);a.goal=null;}
           else if(go(S,e,G,'run')<=0)a.goal=null;
           break;
@@ -11628,7 +11757,7 @@ YX.rng = function (s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var
           break;
         case 'item': if (Math.hypot(G.x - e.x, G.z - e.z) < 1 && G.f === e.f) { stop(e); if (S.pickItem(e, G.id)) a.think = .5; delete m.items[G.id]; a.goal = null; } else if (go(S, e, G, hurry) < 0) { m.leave[G.id] = now + 40; a.goal = null; } break;
         case 'tell': stop(e); if (S.tell(e, G.i)) { m.told[G.i] = m.told[G.i] || {}; G.to.forEach(function (o) { m.told[G.i][o] = 1; }); } a.goal = null; break;
-        case 'send': stop(e); if (!e.tx) { var okk = S.send(e, G.kind, { format:G.format, cid: G.cid, i: G.i, ref: G.ref, room: G.room, place: G.room != null ? M.rooms[G.room].full : null }); if(okk&&G.kind==='omen')m.omenAfter=now+35; if (G.kind === 'suspect') m.wantSuspect = 0; if (G.kind === 'scout') { m.wantScout = 0; m.scoutAt = now + 45; } if (m.wantReport && G.kind === m.wantReport.kind) m.wantReport = null; if (G.kind === 'odd') m.wantOdd = null; if (G.kind === 'emf') m.wantEmf = 0; if (G.kind === 'nolight' || G.kind === 'lowbat') m.needAt = now + 90; if (G.kind === 'searched') m.doneRoom = null; if (okk&&(G.kind === 'coming' || G.kind === 'heal')) { G.help.sent=true; m.go = { ...G.help,x: G.help.x, z: G.help.z, f: G.help.f, until: now + (G.help.scout ? 24 : 18), scout: G.help.scout, room: G.help.room }; m.help = null; } } a.goal = null; a.nextThink = 0; a.think = S.sendDuration(e); break;
+        case 'send': stop(e); if (!e.tx) { var okk = S.send(e, G.kind, { format:G.format, cid: G.cid, i: G.i, ref: G.ref, room: G.room, place: G.room != null ? M.rooms[G.room].full : null }); if(G.kind==='roomKey')m.keyPostAfter=now+12; if(okk&&G.kind==='omen')m.omenAfter=now+35; if (G.kind === 'suspect') m.wantSuspect = 0; if (G.kind === 'scout') { m.wantScout = 0; m.scoutAt = now + 45; } if (m.wantReport && G.kind === m.wantReport.kind) m.wantReport = null; if (G.kind === 'odd') m.wantOdd = null; if (G.kind === 'emf') m.wantEmf = 0; if (G.kind === 'nolight' || G.kind === 'lowbat') m.needAt = now + 90; if (G.kind === 'searched') m.doneRoom = null; if (okk&&(G.kind === 'coming' || G.kind === 'heal')) { G.help.sent=true; m.go = { ...G.help,x: G.help.x, z: G.help.z, f: G.help.f, until: now + (G.help.scout ? 24 : 18), scout: G.help.scout, room: G.help.room }; m.help = null; } } a.goal = null; a.nextThink = 0; a.think = S.sendDuration(e); break;
         case 'goto': d = Math.hypot(G.x - e.x, G.z - e.z); if (d < (G.near || .5) && G.f === e.f) { stop(e); if (G.why === 'help') { e.yaw += DT * .7; if (m.go && m.go.scout) { if (!m.go.hearT) { m.go.hearT = now; m.go.until = now + 5; } else if (now - m.go.hearT > 4) { // 站著聽 4 秒（調查員同時開 EMF），再回報哪個櫃子可疑，或沒聽到動靜
           var top = -1, ts = .4; M.containers.forEach(function (k) { var q = m.cases[k.id] && k.hide && k.room === m.go.room ? sus(m, k.id, now) : 0; if (q > ts) { ts = q; top = k.id; } }); if (m.wantOdd == null) m.wantReport = top >= 0 ? { kind: 'odd', cid: top } : { kind: 'clear', room: m.go.room }; m.go = null; a.goal = null; } } } } else if (go(S, e, G, hurry) < 0) a.goal = null; break;
         case 'survey': {
@@ -19456,7 +19585,7 @@ Y.workshop=[
       target.classList.toggle('hasScroll',target.scrollHeight>target.clientHeight+1);
   }):null;
   // 官方日誌與設定頁共用同一張顯存表。只接受純文字儲存格。
-  const updates="# 幽匣：最後一場直播　官方更新日誌\n\n## v0.18.23-test\n\n按 1～6 把道具拿到手上。按 E 使用、按 G 丟在腳邊，按右鍵收起。連按同一個數字鍵也能直接使用。老沈收起道具後仍能按 G 開關 EMF。第三章可以親手練習丟下、撿回和吃掉巧克力。\n\n右上角「隨身鑰匙」會列出你拿到的鑰匙。親自試門、聽到隊友當面告知或收到鎖房回報後，房門鑰匙才會從「待確認」改為「需要」或「不需要」。收到訊息前，斷訊的手機不會透露答案。\n\n房門鑰匙改由個人持有。持有人走到對應的門前推門，就能替大家開鎖。持有人被抓，隊友可到原地按 E 撿起鑰匙。大門仍由大門鑰匙的持有人按 E 開啟。\n\n## v0.18.22-test\n\n夢魘的夜裡，開到假箱女會在另一個二樓醒來。你聽不見隊友，手機也沒有訊號。箱女和箱人的幻影不會追你，真正的鬼也無法干涉。\n\n每個可搜索的箱櫃裡都有一張靈符，只有一張是真的。對準櫃子按一下搜索鍵。拿到假符會聽見箱女的笑聲。找到真符後，穿過解除屏障的樓梯往下走，就能回到剛才開櫃的位置。還得從古宅大門逃出才算贏。時間到仍在異空間，即使拿到真符也算受困，個人落敗。\n\n箱女畫面會把進入異空間的探險者頭像轉成黑白。對方脫逃時，頭像恢復彩色並顯示姓名提示。凶險的夜和絕望的夜維持原本的傳送規則。\n\n## v0.18.21-test\n\n箱女、箱人與假箱女頭像統一使用恐怖版造型。主選單可直接切換「減少驚嚇」，開啟後會略過抓取特寫、眼霧和部分突發音效，角色外觀維持不變。讀到舊版的「不恐怖模式」設定時，會自動開啟「減少驚嚇」。\n\n防 3D 暈固定開啟。走路和受驚時鏡頭不再晃動，抓取時維持固定視角。仍可調整視野、滑鼠靈敏度和字幕大小。\n\n## v0.18.20-test\n\n新增「假箱女」。「凶險的夜」起，箱女三級後每局能放一次，讓她守在某個櫃子裡。EMF 和小安都會把她當成真的。\n\n打開那個櫃子的人會被帶到別的房間，旁邊的隊友會以為他被抓了。「絕望的夜」起，他醒來的房間還可能鎖住 20 秒。\n\n被帶走的人會暫時斷訊。訊號一恢復，手機就會自動報平安。隊友看到訊息或和他重逢後，神智會稍微平復。\n\n假箱女守著的櫃子，東西都沒動過，別人還能再去拿。\n\n選擇難度時，會標出哪幾夜可能遇到假箱女。\n\n## v0.18.19-test\n\n電腦探險者進房後，會先逛約五秒、聽聽動靜，再決定要不要開櫃。有時他根本沒打算開，只是進來晃一圈，讓箱女白等。\n\n電腦箱女更沉得住氣。有人走近她藏身的地方時，她會先閉嘴，不再用低喃洩漏位置。\n\n選角畫面的生存率、星等與難度印章，改用新版「絕望的夜」1,000 場對局重新計算。\n\n六個人的遊玩訣竅重新寫過，角色表也加上每個人的玩法建議。\n\n## v0.18.18-test\n\n電腦探險者更懂得挑櫃子。他們會留意離門遠近、剛離開的人和身邊的動靜，先開比較安全的地方。\n\n小安和老沈在同一間房查清後，會當場告訴身旁的隊友。\n\n電腦隊友換房時，有時會先繞進別的房間，讓箱女猜錯他真正的目標。\n\n電腦箱女會提早移到有人要去的地方埋伏。「凶險的夜」起，她平時會避開小安和老沈，等全屋干擾讓兩人失靈時再出手。她也會指揮箱人、和他們分開守，偶爾還會挑出人意料的櫃子。\n\n四種夜晚的電腦箱女強弱分得更清楚，前兩夜比較好應付。\n\n設定新增「亮度」，最多可以增加 20%，預設維持原本的畫面。\n\n## v0.18.17-test\n\n調整嵐嵐的「幸運直覺」，讓她在逃生關頭更能把握找到線索的機會。\n\n修正箱女施放「索命」時的提示文字。\n\n## v0.18.16-test\n\n群組訊息、快捷通報和當面交談都會顯示說話者的頭像。來訊會在畫面左下角短暫停留，不會自動打開手機。\n\n調整六人局的對局節奏與箱女技能，獨闖古宅維持原有玩法。\n\n改善昏暗場景中的遠景顯示，並修整完整回放與精彩合集的畫面。\n\n## v0.18.15-test\n\n箱女按 K 開啟鬼群時，全場暫停。可以安心切換箱人、私訊和下令。收起鬼群或選擇「調度箱人」後繼續。\n\n箱女的六招都加上專屬圖示。1 鬼來電、2 索命、3 鎖門預設自動。點技能下方的「自動中」可個別改回手動。\n\n箱女俯視介面重新排版。左上方按樓層顯示探險者頭像，點頭像就能定位。右上方小地圖以藏身櫃為中心，切去別層時仍能留意身旁動靜。\n\n香爐、鬼火與紅眼分別顯示剩餘時間、靈力和驚醒值。探險者的名牌會互相避讓。\n\n箱女與箱人按住滑鼠中鍵拖曳，就能平移地圖。右鍵旋轉、滾輪縮放照舊。\n\n鎖門預設自動。按 3 選擇要盯住的探險者，技能可用時，等他進房就鎖門。底排會顯示他的頭像。改選「？」或目標離場後恢復隨機。\n\n鬼來電會自動挑選樓層，也可以提前預約。按 1 選樓層，條件滿足後就撥出。鎖門和來電的指定會保留到本局結束，隨時能改選或取消。\n\n手動與確認模式的技能冷卻結束時，畫面會短暫顯示技能名和按鍵。自動施放的技能不會提醒。\n\n## v0.18.14-test\n\n流暢度測試改為一次問一個角色，連測四次。想知道多人同時行動時會不會排隊，可以另外按「尖峰測試」。兩項分開評分。\n\n畫面效能改看完整一秒，短暫掉幀不再立刻停測。測試未滿一秒就停止時，畫面欄會標出未測滿。\n\n結算展開「本局模型與自動輔助紀錄」，可分開查看決策和對話的平均、最慢回應時間。\n\n## v0.18.13-test\n\n群組打字和當面交談都會附上發言時的樓層與房名。啟用隊友模型後，快捷通報也能收到快捷句或自由回覆。每位隊友都會根據自己記得的對話與行動接話。\n\n神智歸零時，會聽見角色被抓時的男聲或女聲尖叫。箱女俯視地圖上的鑰匙也有房名標籤了。\n\n只要有人受困，全場都能看到「最後一步」。捶門後再揭曉自己的結局，已逃出去的人依然獲勝。\n\n連上隊友模型後，打開手機群組就能直接打字。物品交易現在會顯示隊友頭像、距離和道具用途，交付後也有圖文提示。\n\n精彩合集的收視率改為每半秒更新，換鏡時會接續上一段。片段榜依各段實際顯示的最高收視率排名。\n\n箱女底排精簡為六招。按 1 選樓層打電話，按 2 立即索命，按 3 選人鎖門。索命預設自動，目標頭上會出現雙刀。古宅會自行製造異象，不耗靈力。全屋干擾仍用 F。\n\n物品調換改用 H。箱女可以跨樓層選櫃，點第二個綠圈就會立即調換。箱女與箱人都先按 G，再點綠圈移形。\n\n## v0.18.12-test\n\n手機群組的第二顆快捷鍵改為「搜過了」，會附上樓層和房間。要回報目前位置，請點「更多」或「隊友」。\n\n修正隔著牆也能撞倒花瓶的問題。花瓶底座會擋住人物，瓶子碎了也要繞過底座。\n\nBOT 和 LLM 操控的探險者發現花瓶或木板陷阱時會優先繞路。真的繞不開時，會放輕腳步通過。\n\n## v0.18.11-test\n\n開場漫畫調整了順序。先看小安和嵐嵐，再看箱女的反應。\n\nLLM 流暢度測試改為每 100 毫秒送一筆，最多八筆。現在可以看到收發順序、第一秒回了幾筆，以及最多有幾筆在等待。\n\n測試中若畫面低於 30 FPS、四筆請求持續積壓，或單筆超過一秒，遊戲會自動停測並顯示原因。\n\n每次改版首次進入選單時，會彈出本版更新。想回顧舊版，隨時可以從選單開啟完整日誌。\n\n## v0.18.10-test\n\n開場加入箱女的四格漫畫。想看看她為什麼偏愛 LLM？到「箱女模式 → 設定」試試看。新增流暢度測試，同時觀察古宅畫面和電腦角色的回應速度。也能照常使用離線 BOT。\n\n## v0.18.9-test\n\n箱女模式的房門會在通過後約半秒闔上。隊友緊跟著過門時，會等最後一人通過。修正站在門邊搜索時，房門一直開著、角色感知遲遲沒有更新的問題。精彩合集的評分改稱「收視率」。\n\n## v0.18.8-test\n\n六人局新增受困片尾「最後一步」。當你拚命捶著大門，身後傳來了一聲笑。畫面淡入黑幕後，接續個人題字和箱女的結局。\n\n## v0.18.7-test\n\n六人局按 K 開啟「鬼群」。箱女和箱人能單獨私訊，箱人也能自己決定是否配合密令。點一下「桌布」，看看陰間總機在忙什麼。\n\n想玩得更刺激？試試開啟 LLM，跟隊友聊聊，看今晚的箱女會怎麼出招！\n\n先載入模型並啟動服務，在箱女模式的「設定」→「電腦決策」選「LLM ／ API」。可用 Ollama、llama.cpp、LocModel 或其他相容 API。選「雙方電腦角色」並按「套用並測試」。\n\n| 顯示記憶體（VRAM） | Gemma 4 E4B 建議版本 |\n| --- | --- |\n| 12 GB 以上 | Q8（作者使用） |\n| 8 GB～未滿 12 GB | 從 Q4 試起 |\n| 未滿 8 GB | 建議先用離線 BOT |\n\n請預留顯存給遊戲。實際用量會隨模型設定和其他程式而變。\n\n## v0.18.6-test\n\n調整古宅裡幾處細微的聲響。\n\n## v0.18.5-test\n\n箱女的三段結局重新配音，字幕也跟著她的語氣停頓。調整了幾處環境音。\n\n## v0.18.4-test\n\n箱女可能會在不經意間發出一點聲音。\n\n箱女按 J 可選兩個櫃子調度，箱人也能按 G 移形。調整「箱中異響」的操作。\n\n改善 LLM 探險者的行動。新增可拖曳、可跳至指定版本的更新日誌。\n\n## v0.18.3-test\n\n新增鬼方通訊。箱女可以下令，箱人能回報近況。觀戰時也能收到換位通知。\n\n## v0.18.2-test\n\n更新「病嬌」和「狂暴」兩幅箱女肖像。\n\n## v0.18.1-test\n\n新增五幅箱女肖像，六人局開放「夢魘模式」。調整各難度的技能冷卻與箱人移形。\n\n## v0.18.0-test\n\n選角時可以查看生存率、星等與角色特色。調整角色天賦、專屬裝備顯示和鬼方技能操作。\n\n新增當面打字、隊友通報與鬼方密令。改善 LLM 箱女的表現。逃出的探險者會離開場景。\n\n精彩合集新增收視率、片段排行和分段跳轉。\n\n## v0.17.5-test\n\n小安建了新群組。六人各有自己的手機桌布，群組也能自由聊天和傳送更多通報。\n\n更新晴晴、哲哥的隨身裝備與嵐嵐的天賦。\n\n## v0.17.4\n\n按一次數字鍵選取物品，再按同一鍵或 E 使用。滑鼠右鍵可取消。\n\n## v0.17.3\n\n精簡快速開櫃與當面交談的畫面提示，同步更新教學。\n\n## v0.17.2\n\n撿起密碼碎片可以直接查看原件，按任意鍵收起。改善吃喝與放下物品的操作，修正走廊掛鐘穿模和回放特寫。\n\n## v0.17.1\n\n精彩合集加入雙視角，補上鬼來電、幻影與逃生特寫。調整小安的探索行為。\n\n## v0.17.0\n\n新增完整回放、一分鐘精彩合集、事件簿與本機存讀。修正嵐嵐的天賦判定。\n\n## v0.16.2\n\n修正 EMF 音效與鬼語方向，調整「箱中異響」。\n\n## v0.16.1\n\n調整玄關安神燈的續航和恢復效果，六人局與獨闖古宅同步更新。\n\n## v0.16.0\n\n讀取時由合掌的箱女陪你等候。更新古宅家具、道具和照明，新增探路筆記、指北、分貝計與透明小地圖。\n\n新增秘密任務，也能約隊友一起回玄關。\n\n## v0.15.5\n\n逃出後自動切換觀戰。結局前新增個人題字，小勝片尾補上配音和逐字字幕。\n\n## v0.15.4\n\n新增棄權投票與玄關安神燈。更新家具、照明、被抓時的音效與結局演出。\n\n## v0.15.3\n\n調整小安的天賦。重繪目標、夜晚題字與暫停畫面。\n\n## v0.15.2\n\n改善解封演出與被抓畫面的銜接。\n\n## v0.15.1\n\n新增箱女讀取畫面，兩款 EMF 恢復原有外觀。調整鬼聲混響、笑聲和自由低喃的演出。\n\n## v0.15.0\n\n更新櫃門與古宅設備，加入第一人稱被抓演出、六人局結局影片及逐字字幕。\n\n## v0.14.1\n\n「獨闖古宅」移入箱女模式，與扮演探險者和扮演箱女並列。\n\n## v0.14.0\n\n新增單人挑戰「獨闖古宅」。選擇小安或老沈，獨自走進古宅，挑戰自己的逃生紀錄。\n\n## v0.13.13\n\n選角卡新增難度印章與逃出率。小視窗也能捲動介紹，隨時確認角色。\n\n## v0.13.12\n\n調整電腦隊友的應變、角色天賦與房間補給。索命與鎖門改用獨立按鍵，輕步改用 C。\n\n補上物品效果說明、觀戰按鈕與防誤關提醒。\n\n## v0.13.11\n\n改善移形換位和觀戰切換，修正小安的感應顯示。\n\n## v0.13.10\n\n按 T 可邀請隊友同行。電腦隊友有了不同個性，也更願意互相幫忙。\n\n新增自訂 API、分陣營模型設定與決策紀錄。\n\n## v0.13.9\n\n修正保險櫃操作卡住、重複試碼和隊友來回折返。教學加入手機操作練習。\n\n## v0.13.8\n\n重做古宅實地教學。先扮演箱女，再換小安探索，最後可以參加畢業考。\n\n## v0.13.7\n\n探險者可選離線 BOT 或本機模型。改善隊友對警告和求助的反應。\n\n## v0.13.6\n\n主要目標與個人次要目標常駐畫面，也能從手機和暫停選單查看。\n\n## v0.13.5\n\n新增雙方實地教學，更新箱女、箱人的聲音與字幕。改善高階 EMF、滑鼠轉向和全螢幕切換。\n\n## v0.13.4\n\n新增兩款 EMF 和配套的音效與通報。延長探索時間，調整箱女成長、移形和第一人稱轉向。\n\n## v0.13.3\n\n嵐嵐的天賦更名為「幸運爆發」，同步更新選角和教學。\n\n## v0.13.2\n\n重新剪輯屠夫模式的女聲尖叫，改善隔門聽到的效果。\n\n## v0.13.1\n\n調高屠夫模式的女聲尖叫音調。\n\n## v0.13.0\n\n每位探險者都有自己的秘密任務。補上人物年齡和特質，加入快開、慢開與輕步。\n\n## v0.12.1\n\n補齊六人的職業、動機與優缺點，更新角色天賦。新增群組點名，改善拍照操作和 EMF 續航。\n\n## v0.12.0\n\n新增智慧型手機群組，可用文字或照片分享線索，也能當面交付原件。更新教學、鬼來電與保險櫃操作。\n\n## v0.11.2\n\n新增鎖房回報、物品交付、鬼來電提示和箱女的樓層名單。調整房間擺設與鬼方技能，修正隔門撿取。\n\n## v0.11.1\n\n新增房門鑰匙，調整移形與探索。神器可以自由開關，屠夫模式觀戰時也能認出隊友。\n\n## v0.11.0\n\n新增屠夫模式。這一次，換你躲起來。\n\n調整箱人重生時的物品處理。\n\n## v0.10.3\n\n新增箱女手札、升級提示、鬼方頭像和箱人獵捕榜。改善隊友移動、古宅材質與環境音。\n\n## v0.10.2\n\n箱女戰果分為小勝和大勝。新增流量排行、獻香、物品調換、箱人換位和「她來了」演出。\n\n## v0.10.1\n\n新增鬼來電、全屋干擾、角色天賦與「專心躲藏」。更新逃生流程、片尾與結算。\n\n## v0.10.0\n\n選角新增寫實肖像，更新角色模型、箱女造型和旁觀演出。\n\n## v0.9.0\n\n新增箱女技能快捷列、直播流量、收藏品、神器、道具圖鑑與原聲配樂《櫃縫》。\n\n## v0.8.1\n\n調整箱人的音效和電腦隊友的求助方式。\n\n## v0.8.0\n\n被抓後也能從箱人視角繼續遊戲。改善隊友的探索與互動。\n\n## v0.7.0\n\n調整紙條的拾取與掉落。EMF 改用 G 開關。\n\n## v0.6.0\n\n調整箱女的勝利條件，修正箱人圖示變形。\n\n## v0.5.1\n\n縮短手機干擾的持續時間。\n\n## v0.5.0\n\n新增可操作的箱人、手機干擾與專屬 EMF。按 Tab 可以暫停，改善電腦隊友開櫃時的反應。\n\n## v0.4.0\n\n新增鎖門、咒印、稻草娃娃和鬼幻影，調整背包與神智提示。\n\n## v0.3.0\n\n古宅開放地下室，新增隨機布局、鬼來電、箱女等級和直播錄影畫面。\n\n## v0.2.0\n\n新增神智、手機電量、背包、EMF、粉筆與平面圖。箱女可以自由輸入低喃。\n\n## v0.1.1\n\n箱女學會了移形、箱中異響和手機干擾。\n\n## v0.1.0\n\n第一次開放古宅探索。\n".trim().split(/^## /m).slice(1).map(block=>{
+  const updates="# 幽匣：最後一場直播　官方更新日誌\n\n## v0.18.24-test\n\n拿到房門鑰匙後，按 Tab 在群組點「回報鑰匙」，選擇要回報的房名。隊友會看到誰拿了哪把鑰匙。訊息只記錄發送時的持有情況，不附你的位置。發現哪間房上鎖，仍要另行回報。\n\n走到隊友身邊，按 T 再按 Tab，在「物品交易」選人和房門鑰匙。也能按 B 從背包交付。斷訊、背包已滿都可以接手。如果你已知道這把鑰匙正好能開鎖，會一起告訴收下鑰匙的隊友。玄關大門鑰匙仍須親自帶回去。\n\n親眼看見隊友被抓，才會記住房門鑰匙和大門鑰匙掉在哪裡。右上角和手機「通報」會留下紀錄，有地圖或探路筆記也能查看標記。只聽見叫聲的人可以到現場找，走近按 E 撿起。拾回後，相應的掉落標記就會消失。\n\n## v0.18.23-test\n\n按 1～6 把道具拿到手上。按 E 使用、按 G 丟在腳邊，按右鍵收起。連按同一個數字鍵也能直接使用。老沈收起道具後仍能按 G 開關 EMF。第三章可以親手練習丟下、撿回和吃掉巧克力。\n\n右上角「隨身鑰匙」會列出你拿到的鑰匙。親自試門、聽到隊友當面告知或收到鎖房回報後，房門鑰匙才會從「待確認」改為「需要」或「不需要」。收到訊息前，斷訊的手機不會透露答案。\n\n房門鑰匙改由個人持有。持有人走到對應的門前推門，就能替大家開鎖。持有人被抓，隊友可到原地按 E 撿起鑰匙。大門仍由大門鑰匙的持有人按 E 開啟。\n\n## v0.18.22-test\n\n夢魘的夜裡，開到假箱女會在另一個二樓醒來。你聽不見隊友，手機也沒有訊號。箱女和箱人的幻影不會追你，真正的鬼也無法干涉。\n\n每個可搜索的箱櫃裡都有一張靈符，只有一張是真的。對準櫃子按一下搜索鍵。拿到假符會聽見箱女的笑聲。找到真符後，穿過解除屏障的樓梯往下走，就能回到剛才開櫃的位置。還得從古宅大門逃出才算贏。時間到仍在異空間，即使拿到真符也算受困，個人落敗。\n\n箱女畫面會把進入異空間的探險者頭像轉成黑白。對方脫逃時，頭像恢復彩色並顯示姓名提示。凶險的夜和絕望的夜維持原本的傳送規則。\n\n## v0.18.21-test\n\n箱女、箱人與假箱女頭像統一使用恐怖版造型。主選單可直接切換「減少驚嚇」，開啟後會略過抓取特寫、眼霧和部分突發音效，角色外觀維持不變。讀到舊版的「不恐怖模式」設定時，會自動開啟「減少驚嚇」。\n\n防 3D 暈固定開啟。走路和受驚時鏡頭不再晃動，抓取時維持固定視角。仍可調整視野、滑鼠靈敏度和字幕大小。\n\n## v0.18.20-test\n\n新增「假箱女」。「凶險的夜」起，箱女三級後每局能放一次，讓她守在某個櫃子裡。EMF 和小安都會把她當成真的。\n\n打開那個櫃子的人會被帶到別的房間，旁邊的隊友會以為他被抓了。「絕望的夜」起，他醒來的房間還可能鎖住 20 秒。\n\n被帶走的人會暫時斷訊。訊號一恢復，手機就會自動報平安。隊友看到訊息或和他重逢後，神智會稍微平復。\n\n假箱女守著的櫃子，東西都沒動過，別人還能再去拿。\n\n選擇難度時，會標出哪幾夜可能遇到假箱女。\n\n## v0.18.19-test\n\n電腦探險者進房後，會先逛約五秒、聽聽動靜，再決定要不要開櫃。有時他根本沒打算開，只是進來晃一圈，讓箱女白等。\n\n電腦箱女更沉得住氣。有人走近她藏身的地方時，她會先閉嘴，不再用低喃洩漏位置。\n\n選角畫面的生存率、星等與難度印章，改用新版「絕望的夜」1,000 場對局重新計算。\n\n六個人的遊玩訣竅重新寫過，角色表也加上每個人的玩法建議。\n\n## v0.18.18-test\n\n電腦探險者更懂得挑櫃子。他們會留意離門遠近、剛離開的人和身邊的動靜，先開比較安全的地方。\n\n小安和老沈在同一間房查清後，會當場告訴身旁的隊友。\n\n電腦隊友換房時，有時會先繞進別的房間，讓箱女猜錯他真正的目標。\n\n電腦箱女會提早移到有人要去的地方埋伏。「凶險的夜」起，她平時會避開小安和老沈，等全屋干擾讓兩人失靈時再出手。她也會指揮箱人、和他們分開守，偶爾還會挑出人意料的櫃子。\n\n四種夜晚的電腦箱女強弱分得更清楚，前兩夜比較好應付。\n\n設定新增「亮度」，最多可以增加 20%，預設維持原本的畫面。\n\n## v0.18.17-test\n\n調整嵐嵐的「幸運直覺」，讓她在逃生關頭更能把握找到線索的機會。\n\n修正箱女施放「索命」時的提示文字。\n\n## v0.18.16-test\n\n群組訊息、快捷通報和當面交談都會顯示說話者的頭像。來訊會在畫面左下角短暫停留，不會自動打開手機。\n\n調整六人局的對局節奏與箱女技能，獨闖古宅維持原有玩法。\n\n改善昏暗場景中的遠景顯示，並修整完整回放與精彩合集的畫面。\n\n## v0.18.15-test\n\n箱女按 K 開啟鬼群時，全場暫停。可以安心切換箱人、私訊和下令。收起鬼群或選擇「調度箱人」後繼續。\n\n箱女的六招都加上專屬圖示。1 鬼來電、2 索命、3 鎖門預設自動。點技能下方的「自動中」可個別改回手動。\n\n箱女俯視介面重新排版。左上方按樓層顯示探險者頭像，點頭像就能定位。右上方小地圖以藏身櫃為中心，切去別層時仍能留意身旁動靜。\n\n香爐、鬼火與紅眼分別顯示剩餘時間、靈力和驚醒值。探險者的名牌會互相避讓。\n\n箱女與箱人按住滑鼠中鍵拖曳，就能平移地圖。右鍵旋轉、滾輪縮放照舊。\n\n鎖門預設自動。按 3 選擇要盯住的探險者，技能可用時，等他進房就鎖門。底排會顯示他的頭像。改選「？」或目標離場後恢復隨機。\n\n鬼來電會自動挑選樓層，也可以提前預約。按 1 選樓層，條件滿足後就撥出。鎖門和來電的指定會保留到本局結束，隨時能改選或取消。\n\n手動與確認模式的技能冷卻結束時，畫面會短暫顯示技能名和按鍵。自動施放的技能不會提醒。\n\n## v0.18.14-test\n\n流暢度測試改為一次問一個角色，連測四次。想知道多人同時行動時會不會排隊，可以另外按「尖峰測試」。兩項分開評分。\n\n畫面效能改看完整一秒，短暫掉幀不再立刻停測。測試未滿一秒就停止時，畫面欄會標出未測滿。\n\n結算展開「本局模型與自動輔助紀錄」，可分開查看決策和對話的平均、最慢回應時間。\n\n## v0.18.13-test\n\n群組打字和當面交談都會附上發言時的樓層與房名。啟用隊友模型後，快捷通報也能收到快捷句或自由回覆。每位隊友都會根據自己記得的對話與行動接話。\n\n神智歸零時，會聽見角色被抓時的男聲或女聲尖叫。箱女俯視地圖上的鑰匙也有房名標籤了。\n\n只要有人受困，全場都能看到「最後一步」。捶門後再揭曉自己的結局，已逃出去的人依然獲勝。\n\n連上隊友模型後，打開手機群組就能直接打字。物品交易現在會顯示隊友頭像、距離和道具用途，交付後也有圖文提示。\n\n精彩合集的收視率改為每半秒更新，換鏡時會接續上一段。片段榜依各段實際顯示的最高收視率排名。\n\n箱女底排精簡為六招。按 1 選樓層打電話，按 2 立即索命，按 3 選人鎖門。索命預設自動，目標頭上會出現雙刀。古宅會自行製造異象，不耗靈力。全屋干擾仍用 F。\n\n物品調換改用 H。箱女可以跨樓層選櫃，點第二個綠圈就會立即調換。箱女與箱人都先按 G，再點綠圈移形。\n\n## v0.18.12-test\n\n手機群組的第二顆快捷鍵改為「搜過了」，會附上樓層和房間。要回報目前位置，請點「更多」或「隊友」。\n\n修正隔著牆也能撞倒花瓶的問題。花瓶底座會擋住人物，瓶子碎了也要繞過底座。\n\nBOT 和 LLM 操控的探險者發現花瓶或木板陷阱時會優先繞路。真的繞不開時，會放輕腳步通過。\n\n## v0.18.11-test\n\n開場漫畫調整了順序。先看小安和嵐嵐，再看箱女的反應。\n\nLLM 流暢度測試改為每 100 毫秒送一筆，最多八筆。現在可以看到收發順序、第一秒回了幾筆，以及最多有幾筆在等待。\n\n測試中若畫面低於 30 FPS、四筆請求持續積壓，或單筆超過一秒，遊戲會自動停測並顯示原因。\n\n每次改版首次進入選單時，會彈出本版更新。想回顧舊版，隨時可以從選單開啟完整日誌。\n\n## v0.18.10-test\n\n開場加入箱女的四格漫畫。想看看她為什麼偏愛 LLM？到「箱女模式 → 設定」試試看。新增流暢度測試，同時觀察古宅畫面和電腦角色的回應速度。也能照常使用離線 BOT。\n\n## v0.18.9-test\n\n箱女模式的房門會在通過後約半秒闔上。隊友緊跟著過門時，會等最後一人通過。修正站在門邊搜索時，房門一直開著、角色感知遲遲沒有更新的問題。精彩合集的評分改稱「收視率」。\n\n## v0.18.8-test\n\n六人局新增受困片尾「最後一步」。當你拚命捶著大門，身後傳來了一聲笑。畫面淡入黑幕後，接續個人題字和箱女的結局。\n\n## v0.18.7-test\n\n六人局按 K 開啟「鬼群」。箱女和箱人能單獨私訊，箱人也能自己決定是否配合密令。點一下「桌布」，看看陰間總機在忙什麼。\n\n想玩得更刺激？試試開啟 LLM，跟隊友聊聊，看今晚的箱女會怎麼出招！\n\n先載入模型並啟動服務，在箱女模式的「設定」→「電腦決策」選「LLM ／ API」。可用 Ollama、llama.cpp、LocModel 或其他相容 API。選「雙方電腦角色」並按「套用並測試」。\n\n| 顯示記憶體（VRAM） | Gemma 4 E4B 建議版本 |\n| --- | --- |\n| 12 GB 以上 | Q8（作者使用） |\n| 8 GB～未滿 12 GB | 從 Q4 試起 |\n| 未滿 8 GB | 建議先用離線 BOT |\n\n請預留顯存給遊戲。實際用量會隨模型設定和其他程式而變。\n\n## v0.18.6-test\n\n調整古宅裡幾處細微的聲響。\n\n## v0.18.5-test\n\n箱女的三段結局重新配音，字幕也跟著她的語氣停頓。調整了幾處環境音。\n\n## v0.18.4-test\n\n箱女可能會在不經意間發出一點聲音。\n\n箱女按 J 可選兩個櫃子調度，箱人也能按 G 移形。調整「箱中異響」的操作。\n\n改善 LLM 探險者的行動。新增可拖曳、可跳至指定版本的更新日誌。\n\n## v0.18.3-test\n\n新增鬼方通訊。箱女可以下令，箱人能回報近況。觀戰時也能收到換位通知。\n\n## v0.18.2-test\n\n更新「病嬌」和「狂暴」兩幅箱女肖像。\n\n## v0.18.1-test\n\n新增五幅箱女肖像，六人局開放「夢魘模式」。調整各難度的技能冷卻與箱人移形。\n\n## v0.18.0-test\n\n選角時可以查看生存率、星等與角色特色。調整角色天賦、專屬裝備顯示和鬼方技能操作。\n\n新增當面打字、隊友通報與鬼方密令。改善 LLM 箱女的表現。逃出的探險者會離開場景。\n\n精彩合集新增收視率、片段排行和分段跳轉。\n\n## v0.17.5-test\n\n小安建了新群組。六人各有自己的手機桌布，群組也能自由聊天和傳送更多通報。\n\n更新晴晴、哲哥的隨身裝備與嵐嵐的天賦。\n\n## v0.17.4\n\n按一次數字鍵選取物品，再按同一鍵或 E 使用。滑鼠右鍵可取消。\n\n## v0.17.3\n\n精簡快速開櫃與當面交談的畫面提示，同步更新教學。\n\n## v0.17.2\n\n撿起密碼碎片可以直接查看原件，按任意鍵收起。改善吃喝與放下物品的操作，修正走廊掛鐘穿模和回放特寫。\n\n## v0.17.1\n\n精彩合集加入雙視角，補上鬼來電、幻影與逃生特寫。調整小安的探索行為。\n\n## v0.17.0\n\n新增完整回放、一分鐘精彩合集、事件簿與本機存讀。修正嵐嵐的天賦判定。\n\n## v0.16.2\n\n修正 EMF 音效與鬼語方向，調整「箱中異響」。\n\n## v0.16.1\n\n調整玄關安神燈的續航和恢復效果，六人局與獨闖古宅同步更新。\n\n## v0.16.0\n\n讀取時由合掌的箱女陪你等候。更新古宅家具、道具和照明，新增探路筆記、指北、分貝計與透明小地圖。\n\n新增秘密任務，也能約隊友一起回玄關。\n\n## v0.15.5\n\n逃出後自動切換觀戰。結局前新增個人題字，小勝片尾補上配音和逐字字幕。\n\n## v0.15.4\n\n新增棄權投票與玄關安神燈。更新家具、照明、被抓時的音效與結局演出。\n\n## v0.15.3\n\n調整小安的天賦。重繪目標、夜晚題字與暫停畫面。\n\n## v0.15.2\n\n改善解封演出與被抓畫面的銜接。\n\n## v0.15.1\n\n新增箱女讀取畫面，兩款 EMF 恢復原有外觀。調整鬼聲混響、笑聲和自由低喃的演出。\n\n## v0.15.0\n\n更新櫃門與古宅設備，加入第一人稱被抓演出、六人局結局影片及逐字字幕。\n\n## v0.14.1\n\n「獨闖古宅」移入箱女模式，與扮演探險者和扮演箱女並列。\n\n## v0.14.0\n\n新增單人挑戰「獨闖古宅」。選擇小安或老沈，獨自走進古宅，挑戰自己的逃生紀錄。\n\n## v0.13.13\n\n選角卡新增難度印章與逃出率。小視窗也能捲動介紹，隨時確認角色。\n\n## v0.13.12\n\n調整電腦隊友的應變、角色天賦與房間補給。索命與鎖門改用獨立按鍵，輕步改用 C。\n\n補上物品效果說明、觀戰按鈕與防誤關提醒。\n\n## v0.13.11\n\n改善移形換位和觀戰切換，修正小安的感應顯示。\n\n## v0.13.10\n\n按 T 可邀請隊友同行。電腦隊友有了不同個性，也更願意互相幫忙。\n\n新增自訂 API、分陣營模型設定與決策紀錄。\n\n## v0.13.9\n\n修正保險櫃操作卡住、重複試碼和隊友來回折返。教學加入手機操作練習。\n\n## v0.13.8\n\n重做古宅實地教學。先扮演箱女，再換小安探索，最後可以參加畢業考。\n\n## v0.13.7\n\n探險者可選離線 BOT 或本機模型。改善隊友對警告和求助的反應。\n\n## v0.13.6\n\n主要目標與個人次要目標常駐畫面，也能從手機和暫停選單查看。\n\n## v0.13.5\n\n新增雙方實地教學，更新箱女、箱人的聲音與字幕。改善高階 EMF、滑鼠轉向和全螢幕切換。\n\n## v0.13.4\n\n新增兩款 EMF 和配套的音效與通報。延長探索時間，調整箱女成長、移形和第一人稱轉向。\n\n## v0.13.3\n\n嵐嵐的天賦更名為「幸運爆發」，同步更新選角和教學。\n\n## v0.13.2\n\n重新剪輯屠夫模式的女聲尖叫，改善隔門聽到的效果。\n\n## v0.13.1\n\n調高屠夫模式的女聲尖叫音調。\n\n## v0.13.0\n\n每位探險者都有自己的秘密任務。補上人物年齡和特質，加入快開、慢開與輕步。\n\n## v0.12.1\n\n補齊六人的職業、動機與優缺點，更新角色天賦。新增群組點名，改善拍照操作和 EMF 續航。\n\n## v0.12.0\n\n新增智慧型手機群組，可用文字或照片分享線索，也能當面交付原件。更新教學、鬼來電與保險櫃操作。\n\n## v0.11.2\n\n新增鎖房回報、物品交付、鬼來電提示和箱女的樓層名單。調整房間擺設與鬼方技能，修正隔門撿取。\n\n## v0.11.1\n\n新增房門鑰匙，調整移形與探索。神器可以自由開關，屠夫模式觀戰時也能認出隊友。\n\n## v0.11.0\n\n新增屠夫模式。這一次，換你躲起來。\n\n調整箱人重生時的物品處理。\n\n## v0.10.3\n\n新增箱女手札、升級提示、鬼方頭像和箱人獵捕榜。改善隊友移動、古宅材質與環境音。\n\n## v0.10.2\n\n箱女戰果分為小勝和大勝。新增流量排行、獻香、物品調換、箱人換位和「她來了」演出。\n\n## v0.10.1\n\n新增鬼來電、全屋干擾、角色天賦與「專心躲藏」。更新逃生流程、片尾與結算。\n\n## v0.10.0\n\n選角新增寫實肖像，更新角色模型、箱女造型和旁觀演出。\n\n## v0.9.0\n\n新增箱女技能快捷列、直播流量、收藏品、神器、道具圖鑑與原聲配樂《櫃縫》。\n\n## v0.8.1\n\n調整箱人的音效和電腦隊友的求助方式。\n\n## v0.8.0\n\n被抓後也能從箱人視角繼續遊戲。改善隊友的探索與互動。\n\n## v0.7.0\n\n調整紙條的拾取與掉落。EMF 改用 G 開關。\n\n## v0.6.0\n\n調整箱女的勝利條件，修正箱人圖示變形。\n\n## v0.5.1\n\n縮短手機干擾的持續時間。\n\n## v0.5.0\n\n新增可操作的箱人、手機干擾與專屬 EMF。按 Tab 可以暫停，改善電腦隊友開櫃時的反應。\n\n## v0.4.0\n\n新增鎖門、咒印、稻草娃娃和鬼幻影，調整背包與神智提示。\n\n## v0.3.0\n\n古宅開放地下室，新增隨機布局、鬼來電、箱女等級和直播錄影畫面。\n\n## v0.2.0\n\n新增神智、手機電量、背包、EMF、粉筆與平面圖。箱女可以自由輸入低喃。\n\n## v0.1.1\n\n箱女學會了移形、箱中異響和手機干擾。\n\n## v0.1.0\n\n第一次開放古宅探索。\n".trim().split(/^## /m).slice(1).map(block=>{
     const [version,...copy]=block.trim().split('\n');
     return {version,copy:copy.filter(Boolean)};
   });
@@ -19709,7 +19838,7 @@ Y.workshop=[
   }
   function how() {
     if(S?.solo)return dlg('<h2>獨闖古宅</h2><p>短按 '+kn('use')+' 快開會發出巨響。按住到搜索結束可慢開。按 '+kn('sneak')+' 切換無聲輕步，'+kn('phone')+' 看紙條和房間筆記。按 '+kn('light')+' 照明，'+kn('bag')+' 整理背包，點「放下」丟在腳邊。按 1～6 拿出物品，按 '+kn('use')+' 使用、'+kn('drop')+' 丟棄，右鍵收起。連按同一數字兩下也能使用。老沈空手時按 '+kn('emf')+' 切換 EMF。右上顯示隨身鑰匙，親自試門後就知道需要哪把。</p><p>對準 1F 大門旁的安神燈按 '+kn('use')+' 開關，電量共 '+(M.REST_LAMP.seconds/60)+' 分鐘。站在暖光裡，每秒恢復 '+M.REST_LAMP.rate+' 點神智。</p><p>箱女從二級開始。每找到一個新位次便升級，第三張起進入暴走，技能零冷卻、靈力費用減半。全屋干擾、鬼來電與封鎖不可同時生效，解除後有 5 秒空檔。</p><p>到 2F 主臥開保險櫃。拿到大門鑰匙後只剩最後一通電話，等它響完或接起後，親自從 1F 玄關離開。接聽會失去 30～50 神智，歸零會被抓。</p><button data-a="close">返回暫停</button>','暫停');
-    var k = function (a) { return '<span class="k">' + kn(a) + '</span>'; }; const S0={...YX.defaults(),...set.cfg};dlg('<h2 class="ser">操作與規則</h2><h3>喘口氣</h3><ul><li>回 1F 玄關，對準大門旁的安神燈按 '+k('use')+' 開關。全隊共用 '+(M.REST_LAMP.seconds/60)+' 分鐘。照到暖光的人每秒各恢復 '+M.REST_LAMP.rate+' 點神智，人多也不多耗電。隔牆或被封鎖時無效。手機「通報」可揪團回玄關，獨行者可能自己回去。</li><li>六人箱女局可從暫停選單發起棄權。包含死者與逃出者，六人各投一票，箱女除外。20 秒內至少四票贊成才結束。沒投算反對，平手繼續。</li></ul><h3>晴晴的探路筆記與指北</h3><ul><li>晴晴看見哪一段牆就自動畫哪一段。未見開啟的箱子畫斜線方格，自己打開或看見開著的畫圈，親眼看見有人被抓進去才打紅叉。鬼仍可移形，標記只代表過去。</li><li>按 '+k('map')+' 翻閱三層筆記。點選曾走過的房間或玄關出口，上方指北針會沿路指引。隨時改選、取消，不耗電也沒有冷卻。撿到平面圖可疊上格局。</li></ul><h3>晴晴的酒精溫度計</h3><ul><li>進房先記下室溫，待滿 5 秒再看溫差。酒精柱不受全屋干擾影響。古宅年久失修，地下室更冷，光看氣溫低不低很容易誤判。</li><li>溫度計只能讀到整度，小幅波動可能只是誤差。若同房有兩隻以上的鬼，就會明顯降溫。讀數平穩也別大意。</li></ul><h3>哲哥的高階收音器</h3><ul><li>自動收音 20 分鐘，改裝後可抵抗全屋干擾。左側雷達中央是你，正上方是前方。轉身對照房間的格局。箭頭只表示房間的大致方向，不顯示距離或櫃子。</li><li>A 空心箭頭指向離開的房間，B 實心箭頭指向抵達的房間。同房訊號顯示在中央。右耳分別聽見降音和升音。可能只收到其中一端。訊號從移形起保留 3 秒，僅供估方向，無法追蹤藏身處。</li><li>平常顯示身邊的音量。綠、黃、橘、紅依序代表安靜、輕微、偏響、響亮。靈動時會短暫跌到 0.1～0.5 dB。耳機不外放，其他人收訊時手機會響。</li></ul><h3>傳遞情報</h3><ul><li>按 '+k('phone')+' 一鍵回報。收到的紙條照片可以點開放大。「第幾張」代表照片編號，「第幾位」才是輸入順序。</li><li>靠近隊友按 '+k('tell')+' 可說出情報。選「交給隊友」能把原件交給 1.6 公尺內的隊友，按 '+k('bag')+' 也能查看及轉交原件。</li><li>遇到鬼來電，電腦隊友須有足夠神智承受最高扣除量才會接，趕到時會再評估。最長 60 秒。接聽或時間到，玄關恢復原狀，冷卻才開始。</li></ul><h3>假箱女</h3><ul><li>「凶險的夜」起，箱女每局能放一次假箱女，讓她守在某個櫃子裡，最多 '+S0.decoyT+' 秒。EMF 和小安都會把她當成真鬼。晴晴的溫度計和哲哥的收音器對她沒反應，她也不會放出幻影。</li><li>打開那個櫃子的人會被帶到別的房間，拿不到裡面的東西，手機也會斷訊。旁邊的人會以為他被抓了。「絕望的夜」裡，醒來的房間可能鎖住 '+S0.lockT+' 秒。</li><li>「夢魘模式」會把人帶到二樓異空間。按一下 '+k('use')+' 搜索亮著靈符的箱櫃。每櫃一符，只有一張真符。摸到假符會聽見笑聲，箱女和箱人的幻影不會追人。拿到真符後走下樓梯，回到原本開箱的位置。時間到還在裡面算受困，回來後也得從古宅大門逃出才算贏。</li><li>他其實還活著。手機一恢復訊號，就會自動在群組報平安。遇上全屋干擾，要等兩邊都結束。隊友看到訊息或當面重逢後，會補回一半受驚嚇的神智。</li><li>櫃裡的紙條和道具沒有動過，可以再回去拿。</li></ul><h3>誰贏</h3><ul><li>箱女'+goalText(set.cfg.goal)+'。人數不足就落敗。箱人抓到的人也算，達標後繼續遊戲。被抓的人輸。</li><li>被抓的人 10 秒後會變成箱人，跟隨隊友時也會自動切回俯視。變成箱人後可點「觀戰倖存者」或按空白鍵跟隨、換人。點「回到箱人視角」或按 '+k('find')+' 返回。箱人躲進櫃子裡，並不定時呻吟「來…玩嘛…」。首次藏身會隨機選無人的房間。僅首次藏身會把內容搬到同側空櫃，無處可放才落地。之後按 G 選櫃移形，紙條與道具整組換回舊櫃。打開的人也會被抓，再變成箱人，一直傳下去。箱人只能換位置，沒有其他技能。你被抓後可以操控自己的箱人，但仍算輸。</li><li>逃出去的人也贏，所以同一局兩邊可能都有人贏。結束時還留在屋內的人也算箱女抓到，會在結算標成「受困」，不算箱人感染。</li><li>箱女開局一定在主臥室，或發紅光的房間（一樓和室、佛堂、地下祭壇、鍋爐房）。她第一次換地方時，全場會看到「她來了～～！」，代表第一回合結束，之後她可能在任何地方。</li></ul><h3>探險者</h3><p>每房有 1～4 個櫃子，大房間較容易有三、四個。抽屜和小盒子另計。追逐你的鬼幻影表示施法時箱女就在同層，低神智引起的個人幻覺無法用來判斷。</p><p>六位探險者的身高、腳程、搜索速度和腳步聲量不同。腳步聲量越低越安靜，搜索速度越高，開櫃越快。所有人都有手機和一至兩份補給。沉穩度減少黑暗、幻覺和斷訊的持續神智損失。</p><ul><li>' + ['fwd', 'left', 'back', 'right'].map(k).join('') + ' 移動，' + k('run') + ' 奔跑，' + k('sneak') + ' 切換悄悄走。腳步無聲，速度減半，奔跑會解除。請避免按 Ctrl 加 W，以免關閉分頁。門走過去就會推開，仍有聲響。一般走路、正常開門和當面交談產生的驚醒值減半。</li><li>每局隨機鎖一間房。鑰匙掛在另一層的櫃內，也會翻到其他房間的備用鑰匙。右上角列出自己的鑰匙，不占背包。親自試門、收到回報或聽見隊友告知後，才會標出需要哪把。只有持有人能推門解鎖，開門後大家都能通行。持有人被抓時，隊友可到原地按 '+k('use')+' 撿起鑰匙。上鎖不保證有紙條。</li><li>對準櫃子，短按 ' + k('use') + ' 快開，聲音很大。圓環跑完前離開互動範圍會中斷搜索。按住慢開不增加驚醒值，中途放開取消。嵐嵐慢開有 10% 機率撞響。拾獲密碼碎片會暫停並顯示原件、位次和數字。按任意鍵確認，再用手機回報。</li><li>每一局的櫃子位置都不一樣。打開的櫃子過幾秒會自己關上，看不出有沒有人搜過，要靠自己記或用粉筆做記號。</li><li>連抽屜和小木盒裡都可能有她。箱女可能會在不經意間發出一點聲音。箱女移形會把紙條和道具換回她的舊櫃，上鎖的房間也能換。搜過的地方可能又有了東西。</li><li>平常是走路，按住 ' + k('run') + ' 才會跑。跑步快，但很吵，她的靈力會漲得快很多，離她越近越快。每局可能有幾種異象，開場會告訴你。</li><li>EMF 調查員能感應同層最近的箱女或箱人，分不出身分和數量。看下排感應判斷距離。同層 5 至未滿 9 公尺為 2 級，2.5 至未滿 5 公尺為 3 級，小於 2.5 公尺顯示「就在旁邊」和 5 級。鬼越近，距離警報越急。真實距離警報會累積驚醒值。全屋干擾可能讓儀器誤報 5 級或歸零。按 ' + k('emf') + ' 開關。簡易版滿電約 90 秒。高階版約 45 秒，分列最近三個不同地點的等級、距離和方位。每處只顯示最強訊號，空列表示沒有其他來源。箭頭朝上就是正前方。雙嗶聲越急，等級越高，驚醒值減半。關機不響也不耗電。</li><li>1F 客廳和 2F 主臥室有電話。電腦隊友會衡量神智和路程，撐不住可用手機求助，你也能先接。紫色電話標記跨樓顯示。每 2 秒響一輪，聽得見的人都會掉神智，接起後停止，接聽者額外承受 30～50 點神智損失。</li><li>' + k('phone') + ' 打開或收起手機。查看時全場暫停，選擇回報後自動收起並開始傳送，送達後才會更新全隊的欄位。文字可邊走邊傳，照片傳送時會站定 5 秒，不能移動或互動。按「誰還在？」可請隊友報平安，20 秒內的回覆會記在「隊友」，沒回覆也可能只是斷訊。小安出現第三顆心時可回報「這間不對勁」。神智 20 點以下會失去感知，回到 21 點就恢復。廚房有七成、客廳有四成機會找到巧克力。嵐嵐很相信自己的直覺。哲哥聽見靈動、晴晴觀察到降溫時，可用手機詢問阿土，或靠近他按 T 小聲問。進門後主要任務是活著離開，原本的目的變成個人次要任務。點「任務」看自己的進度，完成加 1,500 流量，被抓後仍保留流量，個人仍判負。點「紙條」看照片、「隊友」看回報位置、「通報」傳其他訊息。</li><li>' + k('tell') + ' 暫停選擇密碼、上鎖房間、EMF 紀錄或提醒。交談時要待在 3 公尺內。選「交給隊友」可交付 1.6 公尺內的隊友電池或其他物品。親自試出房門上鎖後，也能用手機一鍵回報樓層與房名。</li><li>到 2F 主臥室床頭右邊的保險櫃，按 ' + k('use') + ' 輸入四位數。可以參考群組照片自行試密碼。前兩次錯誤各扣 30 秒香火，第三次錯就輸了。保險櫃不能藏鬼。</li><li>輸對的人自動取得大門鑰匙，不占背包。持有人被抓時鑰匙留在原地，隊友可按 '+k('use')+' 撿起。持有人回 1F 玄關按 '+k('use')+' 開門。</li><li>' + k('light') + ' 開關照明。強光手電筒開場關閉，依序按三次是弱光、強光、關閉。' + k('hi') + ' 可快速切換。手機沒電就不能照明、收發訊息，也不會響。</li><li>' + k('bag') + ' 打開背包。<span class="k">1</span>～<span class="k">6</span> 對應背包格。按一下拿出物品並查看用途，'+(doubleTapMs/1000)+' 秒內再按一次同一數字即可使用。拿出後按 '+k('use')+' 或滑鼠左鍵使用，按 '+k('drop')+' 丟在腳邊，右鍵收起。老沈收起物品後按 '+k('emf')+' 切換 EMF。打開背包，點物品旁的「放下」就能把它留在腳邊，也可以直接交給身邊的隊友。</li><li>裝備不佔背包，拿到就直接裝上：手電筒、行動電源（不限電量，手機自動回充）、軟底鞋、耳塞、平面圖、相機（' + k('cam') + ' 拍照）。</li><li>神智低於 60 時，畫面左下會列出身上能恢復神智的東西，按 ' + k('heal') + ' 使用。</li><li>每個櫃子都可能一次翻出兩種東西。全屋只有一個稻草娃娃，拿到的瞬間符咒會斷，她馬上可以換一次地方。</li><li>EMF 是 EMF 調查員專屬，不會出現在櫃子裡，也不能轉交。箱女干擾他的手機時，EMF 也會誤判：直接跳到 5，或歸 0。</li><li>1 級是沒有訊號。低喃、敲擊等異象會亮 3 級。4 級短音表示鬼剛移形，讀數只閃半秒。4 級長音表示現場可能有人被抓，殘留 45 秒。用手機問「誰還在？」或回報讀數。心聲只有你看得到。上排顯示最強訊號，下排顯示距離，只有殘留時會標示「僅殘留」。</li><li>鏡頭、手電筒與 EMF 會在干擾時閃爍，手機不能傳訊，神智仍會下降。減少驚嚇模式會改為固定暗化。</li><li>實際消耗神智會累積直播流量，死亡仍有流量但算輸。收藏品帶出才加分，神器不加分。</li><li>神器每局 0～2 件，不重複。按 ' + k('ask') + ' 打開通靈板，按 1 或 2 提問，再按一次提問鍵可取消。通靈板與感知棒只記錄當時位置，答案不會自動回報。佛珠自動擋一次抓取，鬼仍可能在原櫃。電腦隊友目擊抓人或親自靠佛珠脫身後，整局避開那一櫃。抽到「謹慎」的小安、老沈遇上全屋干擾，只搜先前用直覺或 EMF 確認過的房間。離房或有新警訊就停搜。幽靈眼鏡可從背包摘下，符燈保護神智 60 秒，仍可能被抓。</li><li>黑暗會消耗神智。手電筒和手機只能減緩消耗，一般環境燈和放在地上的照明燈能讓它暫停，紅光無效。親眼看見同伴被抓，神智基礎損失 40。同房沒看見則損失 25，兩者只算一次。低於 20 時會看到箱女、箱人的幻象，在暗處會更快失去神智。歸零會尖叫並僵住 2 秒，接鬼來電歸零則會被抓。同層 2 公尺內沒有牆或關門阻擋時，每名隊友每秒幫你回復 0.2 神智，最多 0.5。黑暗和異象仍會扣神智。和冷靜的隊友一起待在亮處會慢慢恢復，也可以吃喝身上的東西。</li><li>打開鬼藏的櫃子會被吞噬，身上的東西會消失。他帶的紙條會掉在櫃子前面，誰走過去都能撿。</li><li>第一個人集齊四位密碼時，不滿 90 秒就補到 90 秒，每局一次。首人離開後其他人最多還有 45 秒，香火仍會繼續燒。大門打開後要走出去才算逃出。香火燒完還沒有人出去就輸了。</li></ul><h3>箱女</h3><ul><li>底排只列出妳能操作的技能。鬼來電、索命和鎖門預設自動。索命每局一次，想留到後面就先點「自動中」切回手動。左側「技能」可以逐項切換，也能選「確認」。按 Y 接受或 N 略過，12 秒未回應就取消。</li><li>按 1 預約來電樓層，之後可改樓層或取消預約。按 2 立即索命，按 3 選鎖門頭像，選「？」恢復隨機。按 F 干擾全屋。非自動技能冷卻完畢會短暫提示。選目標時可按右鍵取消。箱女與箱人都先按 G，再點一個綠圈立即移形。六人局的箱女按 H 後點兩個綠圈，第二下直接整櫃對調。可跨樓層，點回第一櫃可重選。可選箱人、物品或空櫃，至少一櫃須有內容。門扣鑰匙不動，保留箱人自己的移形次數與冷卻。也可按 H 後用 1～6 按類別隨機調換。起點和終點都避開有探險者或正在搜索的房間。自動只抽未發現的密碼紙片。兩種調換共用 90～120 秒冷卻，成功才計時，不耗靈力。</li><li>六人局按 K 進入「鬼群」，箱女與每位箱人單獨私訊。箱女開啟鬼群時全場暫停，收起或轉往調度時繼續。箱人可詢問紙條樓層和搜索房間，右上角留存回報當時各樓層的紙條張數。箱女的密令可以婉拒，答應後仍可自行移形。箱女以 G 或 H 交換藏點會直接換位。</li><li>古宅中的異象不耗靈力，也不受輔助開關影響。箱女的鬼幻影只會隨機找同層的人。全屋干擾消耗的靈力最多，一次耗盡 100 點。小安八字輕，對強烈靈力的抵抗力弱，會感到窒息、頭痛，前 3 秒無法行動，之後移速減半，直到干擾結束。干擾期間對每個同房的鬼只有 50% 機會感應到，沒亮第三顆心也可能有鬼。鬼幻影不會引起頭痛。可用靈力立即鎖為 0，剩餘干擾量在 30 秒內逐漸耗盡。不能回復或施放耗靈力技能。全樓斷訊 30 秒，期間只自動布置不耗靈力的陷阱。效果結束後才冷卻 60 秒，升級不會縮短。當面說話不受影響。箱女可按 G 和箱人對調。箱人按 G 再點綠圈即可移形。箱女和箱人都能移入空櫃、物品櫃或紙條櫃。切換樓層能看見所有櫃內物件、紙片順位與真假。朱色長髮是箱女，青色面具是箱人。紫色圓圈是你的靈敏範圍：腳步、跑步、電話和 EMF 在哪裡都會加靈力，在圈內加得最快。藏在紅光房間時，聲響與親自抓人回復的靈力再乘 1.5，驚醒值不變。正在跑的人是紅圈，EMF 感應範圍是藍圈。稻草娃娃每局可為箱女補一次移形。</li><li>箱女和箱人只能移入沒有探險者的房間。有人進房後，原本的埋伏仍在，但不能在房內換櫃。只有「索命」可以例外。空櫃也能選。移形、預約或索命會把目的櫃內的紙條和道具一起換回舊櫃。先躲進鎖房，再移到有紙條的櫃子，就能把紙條藏進鎖房。房門鑰匙不動。搜過的櫃子關上後也能躲。抓到人後留在原處。親自抓人可存一次移形。箱女最多存兩次，箱人最多一次，沒有使用期限。箱人首次藏好就能換位。兩方換位後依難度冷卻 60、55、50 或 45 秒，只有箱女能靠驚醒重置。</li><li>夢魘沿用絕望的夜。全隊首次拿到第三張不同的紙條後，箱女移形冷卻永久歸零，真假都算。仍需消耗次數，仍須避開有人房間。箱人維持 45 秒。</li><li>箱女開局 1 級，最高 5 級。抓到 1 人，再加上這一級從聲響累積到 20 靈力，就會自動升級，不會扣靈力。</li><li>1 級搖晃花瓶，2 級木板陷阱，3 級鬼幻影（施法時目標與箱女同層，看到的人神智 -14，被碰到合計 -26），4 級鬼來電（獵殺期間只鎖玄關，每兩秒近、中、遠各扣 5、3、1 神智。接聽者另扣 30～50，歸零就被箱女抓走。接起或 60 秒到期，恢復大門並開始冷卻 75～90 秒），5 級可使用「鎖門」。「索命」每局限用一次，被標記的人搜櫃時，妳有機會直接出現在櫃裡。鎖門可獨立使用。手動指定一人，在走廊時可預約進房 2.5 秒後封鎖。自動時可預先指定一人，進房就鎖。改選「？」則隨機挑有人的房間。所有門雙向封死 20 秒，冷卻 90～120 秒。房內和目擊者各受 20 點神智傷害，房內無法回復，每秒再扣 0.2。</li><li>' + ['fwd', 'left', 'back', 'right'].map(k).join('') + ' 或按住滑鼠中鍵拖曳平移，滾輪縮放，按住右鍵旋轉，' + k('down') + ' ' + k('up') + ' 切樓層，' + k('find') + ' 找自己，' + k('findr') + ' 找預約處。</li></ul><p><span class="k">Esc</span> 暫停。箱女、箱人也能按 Tab 暫停。</p>' + (side === 'exp' ? '' : '<h3>箱女的力量（只想玩探險者的人先別看）</h3><details><summary>展開</summary><p>探險者製造的每個聲響都會變成你的靈力與驚醒進度，包括手機通知。進度滿了補一次移形，並立即清除箱女的移形冷卻。預約只在驚醒時執行，目的地有人就取消預約。陷阱能逼他們發出聲音。金色標籤顯示密碼紙片的順位。可按 H 調換物品。</p></details>') + '<div class="btns"><button data-a="close">返回</button></div>'); }
+    var k = function (a) { return '<span class="k">' + kn(a) + '</span>'; }; const S0={...YX.defaults(),...set.cfg};dlg('<h2 class="ser">操作與規則</h2><h3>喘口氣</h3><ul><li>回 1F 玄關，對準大門旁的安神燈按 '+k('use')+' 開關。全隊共用 '+(M.REST_LAMP.seconds/60)+' 分鐘。照到暖光的人每秒各恢復 '+M.REST_LAMP.rate+' 點神智，人多也不多耗電。隔牆或被封鎖時無效。手機「通報」可揪團回玄關，獨行者可能自己回去。</li><li>六人箱女局可從暫停選單發起棄權。包含死者與逃出者，六人各投一票，箱女除外。20 秒內至少四票贊成才結束。沒投算反對，平手繼續。</li></ul><h3>晴晴的探路筆記與指北</h3><ul><li>晴晴看見哪一段牆就自動畫哪一段。未見開啟的箱子畫斜線方格，自己打開或看見開著的畫圈，親眼看見有人被抓進去才打紅叉。鬼仍可移形，標記只代表過去。</li><li>按 '+k('map')+' 翻閱三層筆記。點選曾走過的房間或玄關出口，上方指北針會沿路指引。隨時改選、取消，不耗電也沒有冷卻。撿到平面圖可疊上格局。</li></ul><h3>晴晴的酒精溫度計</h3><ul><li>進房先記下室溫，待滿 5 秒再看溫差。酒精柱不受全屋干擾影響。古宅年久失修，地下室更冷，光看氣溫低不低很容易誤判。</li><li>溫度計只能讀到整度，小幅波動可能只是誤差。若同房有兩隻以上的鬼，就會明顯降溫。讀數平穩也別大意。</li></ul><h3>哲哥的高階收音器</h3><ul><li>自動收音 20 分鐘，改裝後可抵抗全屋干擾。左側雷達中央是你，正上方是前方。轉身對照房間的格局。箭頭只表示房間的大致方向，不顯示距離或櫃子。</li><li>A 空心箭頭指向離開的房間，B 實心箭頭指向抵達的房間。同房訊號顯示在中央。右耳分別聽見降音和升音。可能只收到其中一端。訊號從移形起保留 3 秒，僅供估方向，無法追蹤藏身處。</li><li>平常顯示身邊的音量。綠、黃、橘、紅依序代表安靜、輕微、偏響、響亮。靈動時會短暫跌到 0.1～0.5 dB。耳機不外放，其他人收訊時手機會響。</li></ul><h3>傳遞情報</h3><ul><li>按 '+k('phone')+' 一鍵回報。收到的紙條照片可以點開放大。「第幾張」代表照片編號，「第幾位」才是輸入順序。</li><li>靠近隊友按 '+k('tell')+' 可說出情報。選「交給隊友」能把原件交給 1.6 公尺內的隊友，按 '+k('bag')+' 也能查看及轉交原件。</li><li>遇到鬼來電，電腦隊友須有足夠神智承受最高扣除量才會接，趕到時會再評估。最長 60 秒。接聽或時間到，玄關恢復原狀，冷卻才開始。</li></ul><h3>假箱女</h3><ul><li>「凶險的夜」起，箱女每局能放一次假箱女，讓她守在某個櫃子裡，最多 '+S0.decoyT+' 秒。EMF 和小安都會把她當成真鬼。晴晴的溫度計和哲哥的收音器對她沒反應，她也不會放出幻影。</li><li>打開那個櫃子的人會被帶到別的房間，拿不到裡面的東西，手機也會斷訊。旁邊的人會以為他被抓了。「絕望的夜」裡，醒來的房間可能鎖住 '+S0.lockT+' 秒。</li><li>「夢魘模式」會把人帶到二樓異空間。按一下 '+k('use')+' 搜索亮著靈符的箱櫃。每櫃一符，只有一張真符。摸到假符會聽見笑聲，箱女和箱人的幻影不會追人。拿到真符後走下樓梯，回到原本開箱的位置。時間到還在裡面算受困，回來後也得從古宅大門逃出才算贏。</li><li>他其實還活著。手機一恢復訊號，就會自動在群組報平安。遇上全屋干擾，要等兩邊都結束。隊友看到訊息或當面重逢後，會補回一半受驚嚇的神智。</li><li>櫃裡的紙條和道具沒有動過，可以再回去拿。</li></ul><h3>誰贏</h3><ul><li>箱女'+goalText(set.cfg.goal)+'。人數不足就落敗。箱人抓到的人也算，達標後繼續遊戲。被抓的人輸。</li><li>被抓的人 10 秒後會變成箱人，跟隨隊友時也會自動切回俯視。變成箱人後可點「觀戰倖存者」或按空白鍵跟隨、換人。點「回到箱人視角」或按 '+k('find')+' 返回。箱人躲進櫃子裡，並不定時呻吟「來…玩嘛…」。首次藏身會隨機選無人的房間。僅首次藏身會把內容搬到同側空櫃，無處可放才落地。之後按 G 選櫃移形，紙條與道具整組換回舊櫃。打開的人也會被抓，再變成箱人，一直傳下去。箱人只能換位置，沒有其他技能。你被抓後可以操控自己的箱人，但仍算輸。</li><li>逃出去的人也贏，所以同一局兩邊可能都有人贏。結束時還留在屋內的人也算箱女抓到，會在結算標成「受困」，不算箱人感染。</li><li>箱女開局一定在主臥室，或發紅光的房間（一樓和室、佛堂、地下祭壇、鍋爐房）。她第一次換地方時，全場會看到「她來了～～！」，代表第一回合結束，之後她可能在任何地方。</li></ul><h3>探險者</h3><p>每房有 1～4 個櫃子，大房間較容易有三、四個。抽屜和小盒子另計。追逐你的鬼幻影表示施法時箱女就在同層，低神智引起的個人幻覺無法用來判斷。</p><p>六位探險者的身高、腳程、搜索速度和腳步聲量不同。腳步聲量越低越安靜，搜索速度越高，開櫃越快。所有人都有手機和一至兩份補給。沉穩度減少黑暗、幻覺和斷訊的持續神智損失。</p><ul><li>' + ['fwd', 'left', 'back', 'right'].map(k).join('') + ' 移動，' + k('run') + ' 奔跑，' + k('sneak') + ' 切換悄悄走。腳步無聲，速度減半，奔跑會解除。請避免按 Ctrl 加 W，以免關閉分頁。門走過去就會推開，仍有聲響。一般走路、正常開門和當面交談產生的驚醒值減半。</li><li>每局隨機鎖一間房。鑰匙掛在另一層的櫃內，也會翻到其他房間的備用鑰匙。右上角列出自己的鑰匙，不占背包。親自試門、收到鎖房回報或聽見隊友告知後，才會標出需要哪把。持有人推門解鎖後大家都能通行，上鎖不保證有紙條。</li><li>手機「通報」可回報自己持有的房門鑰匙，只說鑰匙上的房名。靠近隊友按 '+k('tell')+' 選「物品交易」，也能從背包直接交付。斷訊時仍能當面交付。</li><li>親眼目擊隊友被抓，才會記下鑰匙掉落處。右上提示、手機「通報」和已有的地圖會顯示目擊紀錄。到現場按 '+k('use')+' 撿起鑰匙。</li><li>對準櫃子，短按 ' + k('use') + ' 快開，聲音很大。圓環跑完前離開互動範圍會中斷搜索。按住慢開不增加驚醒值，中途放開取消。嵐嵐慢開有 10% 機率撞響。拾獲密碼碎片會暫停並顯示原件、位次和數字。按任意鍵確認，再用手機回報。</li><li>每一局的櫃子位置都不一樣。打開的櫃子過幾秒會自己關上，看不出有沒有人搜過，要靠自己記或用粉筆做記號。</li><li>連抽屜和小木盒裡都可能有她。箱女可能會在不經意間發出一點聲音。箱女移形會把紙條和道具換回她的舊櫃，上鎖的房間也能換。搜過的地方可能又有了東西。</li><li>平常是走路，按住 ' + k('run') + ' 才會跑。跑步快，但很吵，她的靈力會漲得快很多，離她越近越快。每局可能有幾種異象，開場會告訴你。</li><li>EMF 調查員能感應同層最近的箱女或箱人，分不出身分和數量。看下排感應判斷距離。同層 5 至未滿 9 公尺為 2 級，2.5 至未滿 5 公尺為 3 級，小於 2.5 公尺顯示「就在旁邊」和 5 級。鬼越近，距離警報越急。真實距離警報會累積驚醒值。全屋干擾可能讓儀器誤報 5 級或歸零。按 ' + k('emf') + ' 開關。簡易版滿電約 90 秒。高階版約 45 秒，分列最近三個不同地點的等級、距離和方位。每處只顯示最強訊號，空列表示沒有其他來源。箭頭朝上就是正前方。雙嗶聲越急，等級越高，驚醒值減半。關機不響也不耗電。</li><li>1F 客廳和 2F 主臥室有電話。電腦隊友會衡量神智和路程，撐不住可用手機求助，你也能先接。紫色電話標記跨樓顯示。每 2 秒響一輪，聽得見的人都會掉神智，接起後停止，接聽者額外承受 30～50 點神智損失。</li><li>' + k('phone') + ' 打開或收起手機。查看時全場暫停，選擇回報後自動收起並開始傳送，送達後才會更新全隊的欄位。文字可邊走邊傳，照片傳送時會站定 5 秒，不能移動或互動。按「誰還在？」可請隊友報平安，20 秒內的回覆會記在「隊友」，沒回覆也可能只是斷訊。小安出現第三顆心時可回報「這間不對勁」。神智 20 點以下會失去感知，回到 21 點就恢復。廚房有七成、客廳有四成機會找到巧克力。嵐嵐很相信自己的直覺。哲哥聽見靈動、晴晴觀察到降溫時，可用手機詢問阿土，或靠近他按 T 小聲問。進門後主要任務是活著離開，原本的目的變成個人次要任務。點「任務」看自己的進度，完成加 1,500 流量，被抓後仍保留流量，個人仍判負。點「紙條」看照片、「隊友」看回報位置、「通報」傳其他訊息。</li><li>' + k('tell') + ' 暫停選擇密碼、上鎖房間、EMF 紀錄或提醒。交談時要待在 3 公尺內。選「交給隊友」可交付 1.6 公尺內的隊友電池或其他物品。親自試出房門上鎖後，也能用手機一鍵回報樓層與房名。</li><li>到 2F 主臥室床頭右邊的保險櫃，按 ' + k('use') + ' 輸入四位數。可以參考群組照片自行試密碼。前兩次錯誤各扣 30 秒香火，第三次錯就輸了。保險櫃不能藏鬼。</li><li>輸對的人自動取得大門鑰匙，不占背包。持有人被抓時鑰匙留在原地，隊友可按 '+k('use')+' 撿起。持有人回 1F 玄關按 '+k('use')+' 開門。</li><li>' + k('light') + ' 開關照明。強光手電筒開場關閉，依序按三次是弱光、強光、關閉。' + k('hi') + ' 可快速切換。手機沒電就不能照明、收發訊息，也不會響。</li><li>' + k('bag') + ' 打開背包。<span class="k">1</span>～<span class="k">6</span> 對應背包格。按一下拿出物品並查看用途，'+(doubleTapMs/1000)+' 秒內再按一次同一數字即可使用。拿出後按 '+k('use')+' 或滑鼠左鍵使用，按 '+k('drop')+' 丟在腳邊，右鍵收起。老沈收起物品後按 '+k('emf')+' 切換 EMF。打開背包，點物品旁的「放下」就能把它留在腳邊，也可以直接交給身邊的隊友。</li><li>裝備不佔背包，拿到就直接裝上：手電筒、行動電源（不限電量，手機自動回充）、軟底鞋、耳塞、平面圖、相機（' + k('cam') + ' 拍照）。</li><li>神智低於 60 時，畫面左下會列出身上能恢復神智的東西，按 ' + k('heal') + ' 使用。</li><li>每個櫃子都可能一次翻出兩種東西。全屋只有一個稻草娃娃，拿到的瞬間符咒會斷，她馬上可以換一次地方。</li><li>EMF 是 EMF 調查員專屬，不會出現在櫃子裡，也不能轉交。箱女干擾他的手機時，EMF 也會誤判：直接跳到 5，或歸 0。</li><li>1 級是沒有訊號。低喃、敲擊等異象會亮 3 級。4 級短音表示鬼剛移形，讀數只閃半秒。4 級長音表示現場可能有人被抓，殘留 45 秒。用手機問「誰還在？」或回報讀數。心聲只有你看得到。上排顯示最強訊號，下排顯示距離，只有殘留時會標示「僅殘留」。</li><li>鏡頭、手電筒與 EMF 會在干擾時閃爍，手機不能傳訊，神智仍會下降。減少驚嚇模式會改為固定暗化。</li><li>實際消耗神智會累積直播流量，死亡仍有流量但算輸。收藏品帶出才加分，神器不加分。</li><li>神器每局 0～2 件，不重複。按 ' + k('ask') + ' 打開通靈板，按 1 或 2 提問，再按一次提問鍵可取消。通靈板與感知棒只記錄當時位置，答案不會自動回報。佛珠自動擋一次抓取，鬼仍可能在原櫃。電腦隊友目擊抓人或親自靠佛珠脫身後，整局避開那一櫃。抽到「謹慎」的小安、老沈遇上全屋干擾，只搜先前用直覺或 EMF 確認過的房間。離房或有新警訊就停搜。幽靈眼鏡可從背包摘下，符燈保護神智 60 秒，仍可能被抓。</li><li>黑暗會消耗神智。手電筒和手機只能減緩消耗，一般環境燈和放在地上的照明燈能讓它暫停，紅光無效。親眼看見同伴被抓，神智基礎損失 40。同房沒看見則損失 25，兩者只算一次。低於 20 時會看到箱女、箱人的幻象，在暗處會更快失去神智。歸零會尖叫並僵住 2 秒，接鬼來電歸零則會被抓。同層 2 公尺內沒有牆或關門阻擋時，每名隊友每秒幫你回復 0.2 神智，最多 0.5。黑暗和異象仍會扣神智。和冷靜的隊友一起待在亮處會慢慢恢復，也可以吃喝身上的東西。</li><li>打開鬼藏的櫃子會被吞噬，身上的東西會消失。他帶的紙條會掉在櫃子前面，誰走過去都能撿。</li><li>第一個人集齊四位密碼時，不滿 90 秒就補到 90 秒，每局一次。首人離開後其他人最多還有 45 秒，香火仍會繼續燒。大門打開後要走出去才算逃出。香火燒完還沒有人出去就輸了。</li></ul><h3>箱女</h3><ul><li>底排只列出妳能操作的技能。鬼來電、索命和鎖門預設自動。索命每局一次，想留到後面就先點「自動中」切回手動。左側「技能」可以逐項切換，也能選「確認」。按 Y 接受或 N 略過，12 秒未回應就取消。</li><li>按 1 預約來電樓層，之後可改樓層或取消預約。按 2 立即索命，按 3 選鎖門頭像，選「？」恢復隨機。按 F 干擾全屋。非自動技能冷卻完畢會短暫提示。選目標時可按右鍵取消。箱女與箱人都先按 G，再點一個綠圈立即移形。六人局的箱女按 H 後點兩個綠圈，第二下直接整櫃對調。可跨樓層，點回第一櫃可重選。可選箱人、物品或空櫃，至少一櫃須有內容。門扣鑰匙不動，保留箱人自己的移形次數與冷卻。也可按 H 後用 1～6 按類別隨機調換。起點和終點都避開有探險者或正在搜索的房間。自動只抽未發現的密碼紙片。兩種調換共用 90～120 秒冷卻，成功才計時，不耗靈力。</li><li>六人局按 K 進入「鬼群」，箱女與每位箱人單獨私訊。箱女開啟鬼群時全場暫停，收起或轉往調度時繼續。箱人可詢問紙條樓層和搜索房間，右上角留存回報當時各樓層的紙條張數。箱女的密令可以婉拒，答應後仍可自行移形。箱女以 G 或 H 交換藏點會直接換位。</li><li>古宅中的異象不耗靈力，也不受輔助開關影響。箱女的鬼幻影只會隨機找同層的人。全屋干擾消耗的靈力最多，一次耗盡 100 點。小安八字輕，對強烈靈力的抵抗力弱，會感到窒息、頭痛，前 3 秒無法行動，之後移速減半，直到干擾結束。干擾期間對每個同房的鬼只有 50% 機會感應到，沒亮第三顆心也可能有鬼。鬼幻影不會引起頭痛。可用靈力立即鎖為 0，剩餘干擾量在 30 秒內逐漸耗盡。不能回復或施放耗靈力技能。全樓斷訊 30 秒，期間只自動布置不耗靈力的陷阱。效果結束後才冷卻 60 秒，升級不會縮短。當面說話不受影響。箱女可按 G 和箱人對調。箱人按 G 再點綠圈即可移形。箱女和箱人都能移入空櫃、物品櫃或紙條櫃。切換樓層能看見所有櫃內物件、紙片順位與真假。朱色長髮是箱女，青色面具是箱人。紫色圓圈是你的靈敏範圍：腳步、跑步、電話和 EMF 在哪裡都會加靈力，在圈內加得最快。藏在紅光房間時，聲響與親自抓人回復的靈力再乘 1.5，驚醒值不變。正在跑的人是紅圈，EMF 感應範圍是藍圈。稻草娃娃每局可為箱女補一次移形。</li><li>箱女和箱人只能移入沒有探險者的房間。有人進房後，原本的埋伏仍在，但不能在房內換櫃。只有「索命」可以例外。空櫃也能選。移形、預約或索命會把目的櫃內的紙條和道具一起換回舊櫃。先躲進鎖房，再移到有紙條的櫃子，就能把紙條藏進鎖房。房門鑰匙不動。搜過的櫃子關上後也能躲。抓到人後留在原處。親自抓人可存一次移形。箱女最多存兩次，箱人最多一次，沒有使用期限。箱人首次藏好就能換位。兩方換位後依難度冷卻 60、55、50 或 45 秒，只有箱女能靠驚醒重置。</li><li>夢魘沿用絕望的夜。全隊首次拿到第三張不同的紙條後，箱女移形冷卻永久歸零，真假都算。仍需消耗次數，仍須避開有人房間。箱人維持 45 秒。</li><li>箱女開局 1 級，最高 5 級。抓到 1 人，再加上這一級從聲響累積到 20 靈力，就會自動升級，不會扣靈力。</li><li>1 級搖晃花瓶，2 級木板陷阱，3 級鬼幻影（施法時目標與箱女同層，看到的人神智 -14，被碰到合計 -26），4 級鬼來電（獵殺期間只鎖玄關，每兩秒近、中、遠各扣 5、3、1 神智。接聽者另扣 30～50，歸零就被箱女抓走。接起或 60 秒到期，恢復大門並開始冷卻 75～90 秒），5 級可使用「鎖門」。「索命」每局限用一次，被標記的人搜櫃時，妳有機會直接出現在櫃裡。鎖門可獨立使用。手動指定一人，在走廊時可預約進房 2.5 秒後封鎖。自動時可預先指定一人，進房就鎖。改選「？」則隨機挑有人的房間。所有門雙向封死 20 秒，冷卻 90～120 秒。房內和目擊者各受 20 點神智傷害，房內無法回復，每秒再扣 0.2。</li><li>' + ['fwd', 'left', 'back', 'right'].map(k).join('') + ' 或按住滑鼠中鍵拖曳平移，滾輪縮放，按住右鍵旋轉，' + k('down') + ' ' + k('up') + ' 切樓層，' + k('find') + ' 找自己，' + k('findr') + ' 找預約處。</li></ul><p><span class="k">Esc</span> 暫停。箱女、箱人也能按 Tab 暫停。</p>' + (side === 'exp' ? '' : '<h3>箱女的力量（只想玩探險者的人先別看）</h3><details><summary>展開</summary><p>探險者製造的每個聲響都會變成你的靈力與驚醒進度，包括手機通知。進度滿了補一次移形，並立即清除箱女的移形冷卻。預約只在驚醒時執行，目的地有人就取消預約。陷阱能逼他們發出聲音。金色標籤顯示密碼紙片的順位。可按 H 調換物品。</p></details>') + '<div class="btns"><button data-a="close">返回</button></div>'); }
   const local=YX.LocalTeam;
   // 在初次讀取結束後顯示一次。開設定不自動啟用模型或傳送請求。
   window.addEventListener('yx-arrived',()=>{
@@ -20201,6 +20330,39 @@ Y.workshop=[
   function pageCard(e,n,sim=S){
     return '<span class="paperNo">'+pageName(n)+'</span> '+inkTag(sim.inkLabel(e,n));
   }
+  function keyName(room){
+    return room===-1?'大門鑰匙':M.rooms[room].full+' 鑰匙';
+  }
+  function keyPlace(p){
+    return M.roomAt(p.f,p.x,p.z)?.full||M.FN[p.f]+'・樓梯';
+  }
+  // 銘牌指向的是鎖，不是掉落地點。地圖與隨身筆記只採用當事人親眼目擊的紀錄。
+  function keySites(e){
+    const sites=[];
+    for(const p of e.keyMemories){
+      const site=sites.find(q=>p.f===q.f&&p.x===q.x&&p.z===q.z);
+      if(site)site.rooms.push(p.room);
+      else sites.push({x:p.x,z:p.z,f:p.f,rooms:[p.room]});
+    }
+    return sites;
+  }
+  const keySiteStamp=e=>e.keyMemories.map(p=>[p.room,p.f,p.x,p.z].join(',')).join('/');
+  const roomTags=e=>S.roomKeysOf(e).map(room=>({room,status:S.roomKeyStatus(e,room)}))
+    .sort((a,b)=>Number(b.status==='需要')-Number(a.status==='需要'));
+  function keyBag(near){
+    const tags=roomTags(me),gate=S.keyHolder===me.id;
+    if(!tags.length&&!gate)return '';
+    const hint=S.solo?'帶到對應的門前使用。':tags.length?'靠近隊友即可交付房門鑰匙，手機斷訊也能交付。':'';
+    return '<section class="keyBag"><h3>'+keyIcon+' 隨身鑰匙 <small>不佔背包</small></h3>'+
+      (gate?'<div class="paperLine"><b>大門鑰匙</b><small>親自帶到 1F 玄關，按 '+kn('use')+' 開門</small></div>':'')+
+      tags.map(({room,status})=>'<div class="paperLine"><span><b>'+esc(M.rooms[room].full)+'</b>　'+status+'</span><div class="bs">'+
+        near.map(o=>'<button data-p="giveRoomKey" data-room="'+room+'" data-r="'+o.id+'"'+(S.canGiveRoomKey(me,room,o)?'':' disabled')+'>'+tradeMark+'交給 '+esc(o.name)+'</button>').join('')+
+        '</div></div>').join('')+(hint?'<small>'+hint+'</small>':'')+'</section>';
+  }
+  function handKey(room,receiver){
+    if(!receiver||!S.giveRoomKey(me,room,receiver))toast('交付失敗，請確認鑰匙和隊友距離。');
+    dom.bag=dom.ph='';
+  }
   function paperBag(e,near){
     const held=S.held(e),pal=e.p.key==='pal';
     const hint=S.solo?'依位次記在手機裡，四張都是真跡。':pal?(e.inkSolved?'比對完成，用手機把結果傳給大家。':e.inkSeen.size<2?'收到原件或讀取群組照片後可比對。':'還需要另一張原件或照片。'):'靠近阿土，按 '+kn('tell')+' 選「交給隊友」，或用手機傳照片。';
@@ -20272,9 +20434,11 @@ Y.workshop=[
   const paperMark='<svg class="paperMark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h10l5 5v15H5zM14 2v6h6M8 12h9m-9 4h6"/></svg>';
   const tradeFace=o=>'<img class="tradeFace" alt="" src="'+face(o.p)+'">';
   function tradeReceipt(e,mine){
-    const other=S.ex[mine?e.to:e.e],paper=e.type==='papers';
-    const image=paper?paperMark:YX.Art.thumb(e.k),label=paper?'密碼紙條原件 × '+e.count:itemLabel(e.k);
-    const hint=paper&&!mine?'<small>'+kn('bag')+' 查看原件　'+kn('phone')+' 回報</small>':'';
+    const other=S.ex[mine?e.to:e.e],paper=e.type==='papers',key=e.type==='roomkeygive';
+    const image=key?keyIcon:paper?paperMark:YX.Art.thumb(e.k);
+    const label=key?keyName(e.room):paper?'密碼紙條原件 × '+e.count:itemLabel(e.k);
+    const hint=key&&!mine?'<small>'+S.roomKeyStatus(view,e.room)+'　'+kn('bag')+' 查看隨身鑰匙</small>':
+      paper&&!mine?'<small>'+kn('bag')+' 查看原件　'+kn('phone')+' 回報</small>':'';
     toast('<span class="tradeReceipt"><span class="tradeArt">'+image+'</span><span><strong>'+
       (mine?'已交給 '+esc(other.name):'收到 '+esc(other.name)+' 交來的物品')+'</strong><b>'+esc(label)+'</b>'+hint+'</span>'+tradeFace(other)+'</span>',3.4);
   }
@@ -20310,7 +20474,13 @@ Y.workshop=[
       whispers=[];
       if(available){
         const full=S.slot(available)<0;
-        h+='<p class="giftTo">你 '+tradeMark+' 交給 <b>'+esc(available.name)+'</b>'+(full?'　背包已滿，仍可收原件及裝備':'')+'</p>';
+        h+='<p class="giftTo">你 '+tradeMark+' 交給 <b>'+esc(available.name)+'</b>'+(full?'　背包已滿，仍可收鑰匙、原件及裝備':'')+'</p>';
+        for(const {room,status} of roomTags(me)){
+          const able=S.canGiveRoomKey(me,room,available),id=40+room;
+          if(able)whispers[id]={kind:'roomKeyGift',room};
+          h+='<button class="giftKey" data-tell="'+id+'" data-room="'+room+'"'+(able?'':' disabled')+'>'+keyIcon+
+            '<span>'+esc(keyName(room))+'　<small>'+status+'</small></span><strong class="tradeAction">'+(able?'交付':'暫時無法交付')+'</strong></button>';
+        }
         const held=S.held(me);
         if(held.length>1){
           whispers[20]={kind:'paperGift'};
@@ -20330,7 +20500,7 @@ Y.workshop=[
             '<span class="tradeInfo"><b>'+esc(d.name)+'</b><small>'+esc(YX.itemPurpose(it.k))+'</small></span>'+
             '<span class="tradeCount">'+detail+'</span><strong class="tradeAction">'+(able?'交付':'無法交付')+'</strong></button>';
         });
-        if(!held.length&&!me.bag.some(q=>q&&q.k!=='emf'))h+='<p>身上沒有可交付的物品。</p>';
+        if(!held.length&&!S.roomKeysOf(me).length&&!me.bag.some(q=>q&&q.k!=='emf'))h+='<p>身上沒有可交付的物品。</p>';
       }
     }
     el.dataset.gifts=gifts?'1':'0';
@@ -20357,6 +20527,7 @@ Y.workshop=[
     if(!q&&n!==-1)return;
     const receiver=giftTarget;
     giftTarget=null;el.hidden=true;whispers=[];last=0;down={};A.pause(false);lock();
+    if(q?.kind==='roomKeyGift')return handKey(q.room,receiver);
     if(q?.kind==='paperGift'){
       if(!S.givePapers(me,receiver,q.key))toast('交件失敗，請靠近隊友');
       return;
@@ -20460,6 +20631,19 @@ Y.workshop=[
     if(d?.f===f){g.font='bold '+(mini?12:22)+'px sans-serif';g.fillStyle=red;g.fillText('鎖',d.x*z,d.z*z);}
     g.restore();
   }
+  // 共用一枚鑰匙印記。同一人同時掉落數把鑰匙，地圖只畫一個位置。
+  function paintKeySites(g,f,z,mini=false){
+    for(const p of keySites(me)){
+      if(p.f!==f)continue;
+      g.save();g.translate(p.x*z,p.z*z);g.scale(mini?.32:1,mini?.32:1);
+      g.beginPath();g.arc(0,0,19,0,Math.PI*2);g.fillStyle='#352515';g.fill();
+      g.strokeStyle='#ffc867';g.lineWidth=2;g.stroke();
+      g.lineWidth=3.4;g.strokeStyle='#ffe594';g.lineCap='round';g.beginPath();
+      g.arc(5,-5,5.5,0,Math.PI*2);g.moveTo(1,-1);g.lineTo(-9,9);
+      g.moveTo(-8,8);g.lineTo(-5,11);g.moveTo(-4,4);g.lineTo(-2,6);g.stroke();
+      g.restore();
+    }
+  }
   let leafFloor=0;
   function showJournal(){
     const box=$('mapv'),p=me.journal,f=leafFloor,full=!!YX.has(me,'map');
@@ -20471,7 +20655,7 @@ Y.workshop=[
       '<section><div class="paperGrid"><canvas width="1100" height="680"></canvas></div><aside><b>指北</b><small>選擇走過的目的地</small>'+
       pin(-1,'1F・玄關出口')+spots.map(r=>pin(r.id,r.name)).join('')+(p.dest!=null?'<button data-dest="off">停止指引</button>':'')+'</aside></section>'+
       '<footer><b>⧄　未見開啟</b><b>○　見過開啟</b><b>✕　目擊被抓</b><span>'+ (full?'已疊上古宅平面圖':'只畫親眼看過的地方')+'</span></footer>'+
-      '<p>標記保留當時的紀錄，鬼可能已經換位。翻閱時暫停。</p>';
+      '<p>'+(me.keyMemories.length?'金色鑰匙標出親眼目擊的掉落處。':'')+'標記保留當時的紀錄，鬼可能已經換位。翻閱時暫停。</p>';
     const g=box.querySelector('canvas').getContext('2d');g.translate(50,40);
     paintJournal(g,p,f,50,full,false);
     if(f===M.playerFloor(me)){
@@ -20481,6 +20665,7 @@ Y.workshop=[
     }else if(!full&&!p.lines[f].size){
       g.font='27px serif';g.fillStyle='#877153';g.textAlign='center';g.fillText('這一頁還是空白的。',500,300);
     }
+    paintKeySites(g,f,50);
   }
   $('mapv').addEventListener('click',ev=>{
     const btn=ev.target.closest('button');
@@ -20530,7 +20715,13 @@ Y.workshop=[
       leafFloor=M.playerFloor(me);showJournal();
     }else lock();
   }
-  function drawMap() { $('mapv').classList.remove('fieldBook');$('mapv').innerHTML = '<h3>古宅平面圖</h3><canvas width="1640" height="1060" style="width:820px;height:530px"></canvas><p>金色「你」標出開圖時所在位置。看不到其他人或搜索紀錄。按 <span class="k">' + kn('map') + '</span> 收起來。</p>'; paintMap($('mapv').querySelector('canvas')); }
+  function drawMap() {
+    dom.keyMap=keySiteStamp(me);
+    $('mapv').classList.remove('fieldBook');
+    $('mapv').innerHTML='<h3>古宅平面圖</h3><canvas width="1640" height="1060" style="width:820px;height:530px"></canvas><p>金色「你」標出開圖時所在位置。'+
+      (me.keyMemories.length?'金色鑰匙標出目擊掉落處。':'看不到其他人或搜索紀錄。')+'按 <span class="k">'+kn('map')+'</span> 收起來。</p>';
+    paintMap($('mapv').querySelector('canvas'));
+  }
   function paintMap(canvas){var g=canvas.getContext('2d'), z=39; g.textAlign = 'center'; g.textBaseline = 'middle'; [0, 1, 2].forEach(function (f) { var ox = (f === 2 ? 0 : f) * 830 + 10, oy = f === 2 ? 590 : 60; g.fillStyle = '#ffd9a4'; g.font = '600 30px sans-serif'; g.fillText(M.FN[f], ox + 24, oy - 32); M.rooms.forEach(function (r) { if (r.f !== f || r.name === '門外庭院') return; var here = M.roomAt(me.f, me.x, me.z) === r, x = ox + r.x0 * z, y = oy + r.z0 * z, w = (r.x1 - r.x0) * z, h = (r.z1 - r.z0) * z; g.fillStyle = here ? '#4a2f1c' : '#1c1512'; g.fillRect(x, y, w, h); g.strokeStyle = '#a58a6a'; g.lineWidth = 3; g.strokeRect(x, y, w, h); g.fillStyle = here ? '#ffd49a' : '#cbbda6'; var n = r.name, ts = Math.min(26, (w - 12) / n.length); if (ts < 17 && n.length > 3) { g.font = '20px sans-serif'; var hf = Math.ceil(n.length / 2); g.fillText(n.slice(0, hf), x + w / 2, y + h / 2 - 13); g.fillText(n.slice(hf), x + w / 2, y + h / 2 + 13); } else { g.font = ts + 'px sans-serif'; g.fillText(n, x + w / 2, y + h / 2); } }); g.fillStyle='#f6cf88';g.font='bold 22px sans-serif';
       if(me.f===f){g.save();g.translate(ox+me.x*z,oy+me.z*z);g.fillStyle='#f8ce76';g.strokeStyle='#2d1909';g.lineWidth=4;g.beginPath();g.arc(0,0,19,0,Math.PI*2);g.fill();g.stroke();g.fillStyle='#2d1909';g.fillText('你',0,1);g.restore();}
       if(f===1)g.fillText('◆ 保險櫃',ox+M.LOCK.x*z,oy+M.LOCK.z*z+3);
@@ -20540,10 +20731,12 @@ Y.workshop=[
         g.save();g.translate(ox+lucky.x*z,oy+lucky.z*z);g.fillStyle='#392739';g.strokeStyle='#ffdb99';g.lineWidth=3;
         g.beginPath();g.arc(0,0,18,0,Math.PI*2);g.fill();g.stroke();g.fillStyle='#ffe0a8';g.fillText('✦',0,1);g.restore();
       }
-      if(S.keyDrop&&S.keyDrop.f===f){g.fillStyle='#ffbd58';g.fillText('鑰匙',ox+S.keyDrop.x*z,oy+S.keyDrop.z*z);}
-      g.fillStyle = '#e0b070'; M.doors.forEach(function (d) { if (d.f !== f) return; g.fillRect(ox + d.x * z - (d.hor ? d.w * z / 2 : 4), oy + d.z * z - (d.hor ? 4 : d.w * z / 2), d.hor ? d.w * z : 8, d.hor ? 8 : d.w * z); }); }); }
-  function drawBag() { var near = S.alive().filter(function (o) { return S.canGive(me, o); }), sig = [me.paperRev,me.bag.map(function (q) { return q ? q.id + ':' + (q.ch == null ? q.n : Math.ceil(q.ch)) + q.on : '-'; }).join(), near.map(function (o) { return o.id; }).join(), me.src, me.lit, me.emf, !!me.use, lastC && time - lastCT < 8 ? lastC.id : -1].join('|'); if (dom.bag === sig) return; dom.bag = sig;
-    $('bag').innerHTML = paperBag(me,near)+'<h3>背包 ' + me.bag.slice(0, 6).filter(Boolean).length + '／6</h3>' + (S.solo||near.length ? '' : '<small style="color:#a99a86">走到隊友身邊就能把東西交給他（對方背包要有空位）。</small>') + me.bag.map(function (q, i) { if (!q && i > 5) return ''; var hd = i === 6 || (i > 6 && !me.bag.slice(6, i).some(Boolean)) ? '<h3 style="margin-top:14px">裝備（不佔背包）</h3>' : ''; if (!q) return '<div class="it"><small>' + (i + 1) + '　空的</small></div>'; var d = IT[q.k], on = q.k === 'torch' || q.k === 'strong' ? me.src === q.id && me.lit : q.on, lab = q.k === 'specs'||q.k === 'plug' || q.k === 'soft' ? (on ? '拿下' : '穿戴') : q.k === 'torch' || q.k === 'strong' ? (on ? '關掉' : '打開') : q.k === 'cam' ? '拍照' : q.k === 'map' ? '看地圖' : q.k === 'chalk' ? (lastC && time - lastCT < 8 ? '畫在' + lastC.name : '先看著櫃子') : '使用'; return hd + '<div class="it"><div>' + YX.Art.thumb(q.k==='emf'&&me.emfPro?'emfPro':q.k)+(i > 5 ? '' : (i + 1) + '　') + '<b>' + (q.k==='emf'?(me.emfPro?'高階':'簡易'):'') + itemLabel(q.k) + '</b>' + (q.k==='power'?'　∞':q.ch != null ? '　' + Math.ceil(q.ch) + '%' : d.n ? '　剩 ' + q.n + ' 次' : '') + (d.san||q.k==='charm'?'<small>使用時間 '+(+S.itemSeconds(me,q.k).toFixed(1))+' 秒</small>':'<small>' + d.d + '</small>')+'</div><div class="bs">' + (d.bonus||q.k==='beads'?'<small>'+(d.bonus?'收藏':'自動護身')+'</small>':q.k === 'emf' ? '<button data-p="use" data-v="' + i + '">' + (me.emfOn ? '關掉' : '打開') + '</button>' : q.k === 'power' ? '<small>' + '不限電量' + '</small>' : '<button data-p="use" data-v="' + i + '"' + (me.use ? ' disabled' : '') + '>' + lab + '</button>') + near.filter(function (o) { return S.canGive(me, o, q.k); }).map(function (o) { return '<button data-p="give" data-v="' + i + '" data-r="' + o.id + '">' + tradeMark + '交給 ' + esc(o.name) + '</button>'; }).join('') + (q.k === 'emf' ? '' : '<button data-p="drop" data-v="' + i + '">放下</button>') + '</div></div>'; }).join('') + '<div class="btns" style="margin-top:12px"><button data-p="closebag">關閉</button></div>'; }
+      g.fillStyle = '#e0b070'; M.doors.forEach(function (d) { if (d.f !== f) return; g.fillRect(ox + d.x * z - (d.hor ? d.w * z / 2 : 4), oy + d.z * z - (d.hor ? 4 : d.w * z / 2), d.hor ? d.w * z : 8, d.hor ? 8 : d.w * z); });
+      g.save();g.translate(ox,oy);paintKeySites(g,f,z);g.restore();
+    });
+  }
+  function drawBag() { var near = S.alive().filter(function (o) { return S.canGive(me, o); }), sig = [S.keyHolder===me.id,S.roomKeysOf(me).join(),me.sealedRoom,S.roomKey.opened,me.tx!=null,!!me.say,!!me.act,me.freeze>0,me.paperRev,me.bag.map(function (q) { return q ? q.id + ':' + (q.ch == null ? q.n : Math.ceil(q.ch)) + q.on : '-'; }).join(), near.map(o=>o.id+':'+(me.roomKeys.length>0&&S.canGiveRoomKey(me,me.roomKeys[0],o))).join(), me.src, me.lit, me.emf, !!me.use, lastC && time - lastCT < 8 ? lastC.id : -1].join('|'); if (dom.bag === sig) return; dom.bag = sig;
+    $('bag').innerHTML = keyBag(near)+paperBag(me,near)+'<h3>背包 ' + me.bag.slice(0, 6).filter(Boolean).length + '／6</h3>' + (S.solo||near.length ? '' : '<small style="color:#a99a86">走到隊友身邊就能把東西交給他（對方背包要有空位）。</small>') + me.bag.map(function (q, i) { if (!q && i > 5) return ''; var hd = i === 6 || (i > 6 && !me.bag.slice(6, i).some(Boolean)) ? '<h3 style="margin-top:14px">裝備（不佔背包）</h3>' : ''; if (!q) return '<div class="it"><small>' + (i + 1) + '　空的</small></div>'; var d = IT[q.k], on = q.k === 'torch' || q.k === 'strong' ? me.src === q.id && me.lit : q.on, lab = q.k === 'specs'||q.k === 'plug' || q.k === 'soft' ? (on ? '拿下' : '穿戴') : q.k === 'torch' || q.k === 'strong' ? (on ? '關掉' : '打開') : q.k === 'cam' ? '拍照' : q.k === 'map' ? '看地圖' : q.k === 'chalk' ? (lastC && time - lastCT < 8 ? '畫在' + lastC.name : '先看著櫃子') : '使用'; return hd + '<div class="it"><div>' + YX.Art.thumb(q.k==='emf'&&me.emfPro?'emfPro':q.k)+(i > 5 ? '' : (i + 1) + '　') + '<b>' + (q.k==='emf'?(me.emfPro?'高階':'簡易'):'') + itemLabel(q.k) + '</b>' + (q.k==='power'?'　∞':q.ch != null ? '　' + Math.ceil(q.ch) + '%' : d.n ? '　剩 ' + q.n + ' 次' : '') + (d.san||q.k==='charm'?'<small>使用時間 '+(+S.itemSeconds(me,q.k).toFixed(1))+' 秒</small>':'<small>' + d.d + '</small>')+'</div><div class="bs">' + (d.bonus||q.k==='beads'?'<small>'+(d.bonus?'收藏':'自動護身')+'</small>':q.k === 'emf' ? '<button data-p="use" data-v="' + i + '">' + (me.emfOn ? '關掉' : '打開') + '</button>' : q.k === 'power' ? '<small>' + '不限電量' + '</small>' : '<button data-p="use" data-v="' + i + '"' + (me.use ? ' disabled' : '') + '>' + lab + '</button>') + near.filter(function (o) { return S.canGive(me, o, q.k); }).map(function (o) { return '<button data-p="give" data-v="' + i + '" data-r="' + o.id + '">' + tradeMark + '交給 ' + esc(o.name) + '</button>'; }).join('') + (q.k === 'emf' ? '' : '<button data-p="drop" data-v="' + i + '">放下</button>') + '</div></div>'; }).join('') + '<div class="btns" style="margin-top:12px"><button data-p="closebag">關閉</button></div>'; }
   function togPhone(noLock) {
     itemKeys.clear();
     if (bagO) { bagO = false; $('bag').hidden = true; }
@@ -20652,7 +20845,7 @@ Y.workshop=[
     const reply=parent?'<div class="replySource">'+esc(parent.from===me.id?'你':S.ex[parent.from].name)+'　'+esc(parent.kind==='chat'?YX.voiceLine(parent):parent.text)+'</div>':'';
     const quick=['help','nolight','lowbat','scout'].includes(m.kind)&&!own&&S.elapsed()-m.t<24;
     const pictures=m.pages?.map((p,i)=>attachment(p,m,i)).join('')||'';
-    const caption=pictures&&m.pages.every(p=>p.hand!=null)?'【'+esc(m.place)+'】'+(m.pages.some(p=>p.judge)?'比對結果':'紙條照片')+(m.carry?' · 原件在我這裡':''):m.kind==='chat'?'<span class="chatLocation">【'+esc(m.place)+'】</span>'+esc(m.text):inkText(m.text);
+    const caption=m.kind==='roomKey'?'<span class="keyChat">'+keyIcon+' '+esc(m.text)+'</span>':pictures&&m.pages.every(p=>p.hand!=null)?'【'+esc(m.place)+'】'+(m.pages.some(p=>p.judge)?'比對結果':'紙條照片')+(m.carry?' · 原件在我這裡':''):m.kind==='chat'?'<span class="chatLocation">【'+esc(m.place)+'】</span>'+esc(m.text):inkText(m.text);
     return '<article class="talkBubble '+(own?'self':'')+'">'+profile(who.p)+'<div><small>'+(own?'你':esc(who.name))+ownerBadge(who.p)+'　'+clock(m.t)+(m.spokenAt&&m.kind!=='chat'&&!m.text.includes(m.spokenAt)?' · '+esc(m.spokenAt):'')+'</small><div class="talkWords">'+reply+caption+
       (pictures?'<div class="photoRow">'+pictures+'</div>':'')+(quick?'<div class="replies">'+[['coming','我正趕往'],['leave','先離開那裡'],['heal','我有恢復道具'],['cant','我過不去']].map(q=>'<button data-p="'+q[0]+'" data-r="'+m.id+'"'+dis+'>'+q[1]+'</button>').join('')+'</div>':'')+'</div></div></article>';
   }
@@ -20677,6 +20870,19 @@ Y.workshop=[
     if(!S.send(me,'chat',{text})){dom.ph='';drawPhone();return;}
     me.groupDraft='';field.blur();togPhone();dom.ph='';
   }
+  function keyNotices(dis){
+    const tags=roomTags(me),sites=keySites(me);
+    if(!tags.length&&!sites.length)return '';
+    const buttons=tags.map(({room,status})=>{
+      const can=S.canReportKey(me,room);
+      const label=can?'回報':me.reportedKeys.has(room)?'已回報':'房門已開';
+      return '<button data-p="roomKey" data-room="'+room+'"'+(can?dis:' disabled')+'>'+
+        keyIcon+'<span>'+esc(M.rooms[room].full)+'<small>'+status+'</small></span><b>'+label+'</b></button>';
+    }).join('');
+    const seen=sites.map(p=>'<p><b>'+esc(keyPlace(p))+'</b><small>'+p.rooms.map(room=>esc(keyName(room))).join('、')+'</small></p>').join('');
+    return '<section class="keyNotices">'+(buttons?'<h4>隨身鑰匙</h4><small>告訴大家你有哪把鑰匙，不會傳送你的位置。</small>'+buttons:'')+
+      (seen?'<h4>目擊掉落　·　只有你看得見</h4>'+seen:'')+'</section>';
+  }
   function phoneBody(ms,un,dis,more,urgent){
     const group=cellTab==='chat',album=cellTab==='photos',team=cellTab==='team';
     const status=S.noSignal(me)>0?'沒有訊號，收起後等待恢復':me.tx?'傳送中，收起後繼續':me.sendCd>0?'收起後再等 '+Math.ceil(me.sendCd)+' 秒才能傳送':dis?'忙碌中，稍後再傳送':('點選即傳送，'+S.ringingPhones(me).length+' 支收訊手機會響');
@@ -20690,7 +20896,8 @@ Y.workshop=[
       const summary=row.map(r=>'<span class="'+(r.conflict?'conflict':'')+'"><small>第 '+(r.slot+1)+' 位</small><b>'+(r.conflict?r.possible.join(' / '):r.value??'—')+'</b></span>').join('');
       body='<button class="noteStrip" data-p="cell" data-v="photos" title="檢視所有紙條">'+summary+phoneIcon('photos')+'</button>'+tripNotice()+
         '<div class="log messages">'+(ms.map(m=>chatBubble(m,dis)).join('')||'<div class="chatEmpty"><b>'+(S.noSignal(me)>0?'群組暫時離線':'還沒有人傳訊息')+'</b><span>找到紙條後，可傳文字或照片</span></div>')+'</div>';
-      foot=paperPhone(un,dis,true);
+      const waiting=S.roomKeysOf(me).filter(id=>S.canReportKey(me,id)).length;
+      foot=(waiting?'<button class="keyShortcut" data-p="cell" data-v="action">'+keyIcon+' 回報鑰匙 × '+waiting+' ›</button>':'')+paperPhone(un,dis,true);
     }else if(album){
       const shots=new Map();
       for(const m of ms)m.pages?.forEach((p,i)=>{if(p.hand!=null)shots.set(p.photoNo,attachment(p,m,i));});
@@ -20707,12 +20914,12 @@ Y.workshop=[
         }).join('')+'</div>';
       foot=(active&&roll.replies.has(me.id)?'':ask)+pos+help;
     }else{
-      body='<div class="log quickList"><h4>快捷通報</h4><small>傳到群組，照燈邀約以 1F 玄關為集合點。</small><div>'+ask+pos+
+      body='<div class="log quickList">'+keyNotices(dis)+'<h4>快捷通報</h4><small>傳到群組，照燈邀約以 1F 玄關為集合點。</small><div>'+ask+pos+
         more.map(q=>'<button data-p="'+q[0]+'"'+(q[2]!=null?' data-c="'+q[2]+'"':'')+dis+'>'+q[1]+'</button>').join('')+'</div></div>';
       foot=paperPhone(un,dis);
     }
     const shortcuts=group?'<div class="groupShortcuts">'+ask+'<button data-p="searched"'+dis+'>搜過了</button>'+help+'<button data-p="cell" data-v="action" title="查看更多快捷通報">更多</button></div>':'';
-    return phoneHeader()+body+(me.tx?'<div class="bar"><i></i></div>':'')+(cellTab==='task'?'':'<div class="cellActions">'+urgent+foot+'</div>'+shortcuts+(group?composer(dis):'')+'<div class="cellHint'+(me.jam>0?' disconnected':'')+'">'+status+'</div>')+'<nav>'+
+    return phoneHeader()+body+(me.tx?'<div class="bar"><i></i></div>':'')+(cellTab==='task'?'':'<div class="cellActions">'+urgent+foot+'</div>'+shortcuts+(group?composer(dis):'')+'<div class="cellHint'+(S.noSignal(me)>0?' disconnected':'')+'">'+status+'</div>')+'<nav>'+
       [['chat','群組'],['photos','紙條'],['team','隊友'],['action','通報'],['task','任務']].map(([v,k])=>'<button data-p="cell" data-v="'+v+'" aria-pressed="'+(cellTab===v)+'">'+phoneIcon(v)+k+'</button>').join('')+'</nav>'+
       '<button class="homeLine" data-p="closephone" aria-label="收起手機"></button>';
   }
@@ -20726,9 +20933,10 @@ Y.workshop=[
   }
   function drawPhone() {
     if(S.solo)return soloPhone();
+    const keyStamp=[S.roomKeysOf(me).join(),[...me.reportedKeys].join(),me.sealedRoom,S.roomKey.opened,keySiteStamp(me),S.noSignal(me)>0].join('|');
     const lockRoom=S.canReportLock(me)?M.rooms[me.sealedRoom]:null;
     const callHelp=S.hunt>=0&&!S.tel[S.hunt].asked,reportTrap=me.trapRoom!=null&&!me.trapReported;
-    var un = S.unreported(me), rm = M.roomAt(me.f, me.x, me.z), ms = S.msgs.slice(0, me.seenMsg), sig = [cellTab,S.fieldReport(me)?.kind,S.canCelebrate(me,"fiveFound"),S.canCelebrate(me,"fourTrue"),local.chatState(S),S.tasks[me.id].count,me.paperRev,Math.max(0,Math.ceil(me.nextRequest-S.t)), lockRoom?.id,callHelp,reportTrap,S.hunt,me.trapRoom, me.seenMsg, me.phone <= 0, Math.floor(me.phone / 2), me.left && me.left.id, me.lastEmf && me.lastEmf.t, me.photos.length, me.use ? 1 : 0, me.freeze > 0, lastC && time - lastCT < 20 ? lastC.id : -1, !!S.lightOf(me), rm && rm.id, !!me.tx, me.sendCd > 0, me.jam > 0, me.board.join(), Math.floor(S.elapsed() / 5)].join('|'); if (me.tx) { var b = $('phone').querySelector('.bar i'); if (b) b.style.width = me.tx.t / S.sendDuration(me) * 100 + '%'; } if (dom.ph === sig) return; dom.ph = sig; if (me.phone <= 0) { $('phone').innerHTML = phoneHeader() + '<div style="margin:auto;text-align:center;color:#6d7a82">手機沒電了<br><small>不能照明、收發訊息或看紀錄</small>' + (YX.has(me, 'power') ? '<br><small>行動電源 ∞</small>' : '') + '</div>'; return; } var more = [['help', '需要幫助'], ['suspect', '這裡有低喃聲'], ['scout', '有異狀，請人來探查'], ['searched', '這裡搜過了'], ['gather', '到玄關集合']]; if(!(me.nextLampInvite>S.t))more.splice(1,0,['lampMeet','揪團回玄關照燈']); if (!S.lightOf(me) || me.src === 'phone') more.push(['nolight', '沒有手電筒，想跟著人']); if (me.phone < 40) more.push(['lowbat', '手機快沒電了']); if (me.lastEmf) more.push(['emf', '回報 EMF ' + me.lastEmf.lv + ' 級' + (me.lastEmf.tone === 'short' ? '短音' : me.lastEmf.tone === 'long' ? '長音' : '')]); if (me.left) more.push(['share', '分享留下的' + IT[me.left.k].name]); if (lastC && time - lastCT < 20 && !S.cont[lastC.id].searched) more.push(['odd', '懷疑「' + lastC.name + '」', lastC.id]); if (me.photos.some(function (q) { return !q.up; })) more.push(['photo', '上傳照片 · 站定 5 秒']); var dis = me.tx || me.use || me.freeze > 0 || me.sendCd > 0 || me.jam > 0 || me.act || me.say || S.phase !== 'play' ? ' disabled' : '';
+    var un = S.unreported(me), rm = M.roomAt(me.f, me.x, me.z), ms = S.msgs.slice(0, me.seenMsg), sig = [cellTab,keyStamp,S.fieldReport(me)?.kind,S.canCelebrate(me,"fiveFound"),S.canCelebrate(me,"fourTrue"),local.chatState(S),S.tasks[me.id].count,me.paperRev,Math.max(0,Math.ceil(me.nextRequest-S.t)), lockRoom?.id,callHelp,reportTrap,S.hunt,me.trapRoom, me.seenMsg, me.phone <= 0, Math.floor(me.phone / 2), me.left && me.left.id, me.lastEmf && me.lastEmf.t, me.photos.length, me.use ? 1 : 0, me.freeze > 0, lastC && time - lastCT < 20 ? lastC.id : -1, !!S.lightOf(me), rm && rm.id, !!me.tx, me.sendCd > 0, me.jam > 0, me.board.join(), Math.floor(S.elapsed() / 5)].join('|'); if (me.tx) { var b = $('phone').querySelector('.bar i'); if (b) b.style.width = me.tx.t / S.sendDuration(me) * 100 + '%'; } if (dom.ph === sig) return; dom.ph = sig; if (me.phone <= 0) { $('phone').innerHTML = phoneHeader() + '<div style="margin:auto;text-align:center;color:#6d7a82">手機沒電了<br><small>不能照明、收發訊息或看紀錄</small>' + (YX.has(me, 'power') ? '<br><small>行動電源 ∞</small>' : '') + '</div>'; return; } var more = [['help', '需要幫助'], ['suspect', '這裡有低喃聲'], ['scout', '有異狀，請人來探查'], ['searched', '這裡搜過了'], ['gather', '到玄關集合']]; if(!(me.nextLampInvite>S.t))more.splice(1,0,['lampMeet','揪團回玄關照燈']); if (!S.lightOf(me) || me.src === 'phone') more.push(['nolight', '沒有手電筒，想跟著人']); if (me.phone < 40) more.push(['lowbat', '手機快沒電了']); if (me.lastEmf) more.push(['emf', '回報 EMF ' + me.lastEmf.lv + ' 級' + (me.lastEmf.tone === 'short' ? '短音' : me.lastEmf.tone === 'long' ? '長音' : '')]); if (me.left) more.push(['share', '分享留下的' + IT[me.left.k].name]); if (lastC && time - lastCT < 20 && !S.cont[lastC.id].searched) more.push(['odd', '懷疑「' + lastC.name + '」', lastC.id]); if (me.photos.some(function (q) { return !q.up; })) more.push(['photo', '上傳照片 · 站定 5 秒']); var dis = me.tx || me.use || me.freeze > 0 || me.sendCd > 0 || S.noSignal(me) > 0 || me.act || me.say || S.phase !== 'play' ? ' disabled' : '';
     const prev=$('phone').querySelector('.messages'),keep=prev&&prev.scrollTop+prev.clientHeight<prev.scrollHeight-30?prev.scrollTop:null;
     more.splice(1,0,['caution','先別急著開櫃']);
     if(S.canCelebrate(me,'fourTrue'))more.unshift(['fourTrue','報喜・四張真跡確認']);
@@ -20753,12 +20961,12 @@ Y.workshop=[
     }
     const log=$('phone').querySelector('.messages');if(log)log.scrollTop=keep??1e6;
   }
-  function phoneAct(d) { if(S&&S.headache(me)>0)return; if (d.p === 'pad') return padKey(d.v); if (!S || paused || !me || !me.alive) return; if (d.p==='oracle')return boardChoice(+d.v); if (d.p === 'closephone' && phone) return togPhone(); if (d.p === 'closebag') return togBag(); if (d.p === 'use') { if (+d.v < 6) slotI = +d.v; useSlot(+d.v); dom.bag = ''; return; } if (d.p === 'drop') { const it=me.bag[+d.v]; if (!S.dropItem(me, +d.v)) toast('現在不能放'); else toast('已將'+IT[it.k].name+'放在腳邊',1.8); dom.bag = ''; return; } if (d.p === 'give') { if (!S.giveItem(me, +d.v, S.ex[+d.r])) toast('對方走遠了或背包滿了'); dom.bag = ''; return; } if(d.p==='sendPaper'){if(!S.givePapers(me,S.ex[+d.r],d.key))toast('交件失敗，請靠近隊友');return;} if (!phone) return;
+  function phoneAct(d) { if(S&&S.headache(me)>0)return; if (d.p === 'pad') return padKey(d.v); if (!S || paused || !me || !me.alive) return; if (d.p==='oracle')return boardChoice(+d.v); if (d.p === 'closephone' && phone) return togPhone(); if (d.p === 'closebag') return togBag(); if (d.p === 'use') { if (+d.v < 6) slotI = +d.v; useSlot(+d.v); dom.bag = ''; return; } if (d.p === 'drop') { const it=me.bag[+d.v]; if (!S.dropItem(me, +d.v)) toast('現在不能放'); else toast('已將'+IT[it.k].name+'放在腳邊',1.8); dom.bag = ''; return; } if (d.p === 'give') { if (!S.giveItem(me, +d.v, S.ex[+d.r])) toast('對方走遠了或背包滿了'); dom.bag = ''; return; } if(d.p==='giveRoomKey'){if(bagO)handKey(+d.room,S.ex[+d.r]);return;} if(d.p==='sendPaper'){if(!S.givePapers(me,S.ex[+d.r],d.key))toast('交件失敗，請靠近隊友');return;} if (!phone) return;
     if(d.p==='groupSend')return sendGroupText();
     if(d.p==='cell'){cellTab=d.v;drawPhone();return;}
     if(d.p==='zoom')return zoomPhoto(d);
     if(d.p==='unzoom')return $('phone').querySelector('.photoZoom')?.remove();
-    if (!S.send(me, d.p, { format:d.format,key:d.key, cid: d.c != null ? +d.c : undefined, i: d.v != null ? +d.v : undefined, ref: d.r != null ? +d.r : undefined })) toast(me.phone <= 0 ? '手機沒電了' : me.jam > 0 ? '手機沒有訊號' : '現在不能傳'); else togPhone(); dom.ph = ''; }
+    if (!S.send(me, d.p, { room:d.room!=null?+d.room:undefined,format:d.format,key:d.key, cid: d.c != null ? +d.c : undefined, i: d.v != null ? +d.v : undefined, ref: d.r != null ? +d.r : undefined })) toast(me.phone <= 0 ? '手機沒電了' : me.jam > 0 ? '手機沒有訊號' : '現在不能傳'); else togPhone(); dom.ph = ''; }
   function clock(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
   function followHint(){
     if(!me.box)return '空白鍵換人';
@@ -21553,6 +21761,12 @@ Y.workshop=[
     }
     if(ring.length)t.push('<section class="keyWallet"><header>'+keyIcon+
       (e===me?'隨身鑰匙':esc(e.name)+'的鑰匙')+'<small>'+ring.length+'</small></header><ul>'+ring.join('')+'</ul></section>');
+    if(e.keyMemories.length){
+      const sites=keySites(e),p=sites[sites.length-1];
+      const label=p.rooms.includes(-1)?'大門鑰匙':'房門鑰匙';
+      t.push('<div class="witnessKey">'+keyIcon+'<span>目擊'+label+'掉落<br>'+esc(keyPlace(p))+
+        (sites.length>1?' 等 '+sites.length+' 處':'')+(e===me?'　'+kn('phone')+' 查看':'')+'</span></div>');
+    }
     if(blocked){
       const status=S.roomKeysOf(e).includes(blocked.id)?'推門即可解鎖':'限持有人開鎖';
       const tip=e.lockReported?'已回報':e===me&&S.canReportLock(e)?kn('phone')+' 回報':'';
@@ -21918,7 +22132,7 @@ Y.workshop=[
     }
     const f=M.playerFloor(me),here=M.roomAt(f,me.x,me.z);
     const pin=me.flash&&!me.flash.checked&&!S.safeOpen?M.containers[me.flash.cid]:null;
-    const label=M.FN[f]+' ｜ '+(here?.name||'樓梯間')+(me.journal?'　'+kn('map')+' 筆記':''),key=f+'/'+here?.id+'/'+full+'/'+me.journal?.rev+'/'+pin?.id;
+    const label=M.FN[f]+' ｜ '+(here?.name||'樓梯間')+(me.journal?'　'+kn('map')+' 筆記':''),key=f+'/'+here?.id+'/'+full+'/'+me.journal?.rev+'/'+pin?.id+'/'+keySiteStamp(me);
     el.hidden=false;
     if(planKey!==key||planOwner!==me){
       planOwner=me;
@@ -21959,6 +22173,7 @@ Y.workshop=[
         g.strokeText('✦',pin.x*11,pin.z*11);g.fillText('✦',pin.x*11,pin.z*11);
       }
       }
+      paintKeySites(g,f,11,true);
       g.restore();
     }
     const dot=el.querySelector('i');
@@ -21966,12 +22181,17 @@ Y.workshop=[
     dot.style.transform='translate(-50%,-50%) rotate('+(Math.PI-cam.yaw)+'rad)';
   }
   function expHud() {
-    var v = view, setup = S.phase === 'setup', own = v === me && me.alive; html('inc',offering()); $('hud').classList.toggle('soloRage',!!S.solo?.rage&&!S.solo.last&&S.phase==='play'); const loc=S.keyDrop,rm=loc&&M.roomAt(loc.f,loc.x,loc.z);
+    var v = view, setup = S.phase === 'setup', own = v === me && me.alive; html('inc',offering()); $('hud').classList.toggle('soloRage',!!S.solo?.rage&&!S.solo.last&&S.phase==='play');
+    const loc=v.keyMemories.find(p=>p.room===-1);
+    if(own){
+      if(mapO&&!me.journal&&YX.has(me,'map')&&dom.keyMap!==keySiteStamp(me))drawMap();
+      receivedKeyReports();
+    }
     roomRing(v);pocketPlan(own);trailCompass(own);
     const entries=own?S.paperRows(me):null,digits=own?S.digitsFor(me):v.board;
     const ready=digits.every(b=>b!=null),conflict=entries?.some(r=>r.conflict);
     objectiveHud(own,digits,conflict);
-    $('tries').textContent=S.hunt>=0?'玄關封鎖　接聽或等待倒數結束':S.gate?'大門已開　穿過玄關逃出古宅':loc?'鑰匙掉落　'+(rm?rm.full:M.FN[loc.f]+' 樓梯'):S.safeOpen?(S.keyHolder===v.id?'持有鑰匙　回 1F 玄關開門':S.ex[S.keyHolder].name+' 持有鑰匙　到 1F 集合'):(conflict?'紙條有出入，帶原件找阿土':ready?(S.solo?'四張齊了　前往 2F 主臥':'已集齊四位數，請核對密碼'):'')+(S.tries?'　密碼錯誤 '+S.tries+'／3':'');
+    $('tries').textContent=S.hunt>=0?'玄關封鎖　接聽或等待倒數結束':S.gate?'大門已開　穿過玄關逃出古宅':S.keyDrop?(loc?'大門鑰匙掉落　'+keyPlace(loc):'大門鑰匙已掉落'):S.safeOpen?(S.keyHolder===v.id?'持有鑰匙　回 1F 玄關開門':S.ex[S.keyHolder].name+' 持有鑰匙　到 1F 集合'):(conflict?'紙條有出入，帶原件找阿土':ready?(S.solo?'四張齊了　前往 2F 主臥':'已集齊四位數，請核對密碼'):'')+(S.tries?'　密碼錯誤 '+S.tries+'／3':'');
     html('board', digits.map((b,i)=>{
       const row=entries?.[i];
       if(row?.conflict)return '<div class="dg uncertain">'+row.possible.join('/')+'</div>';
@@ -22177,6 +22397,18 @@ Y.workshop=[
     while(list.children.length>4)list.firstChild.remove();
     setTimeout(()=>d.remove(),5000);
   }
+  // 群組紀錄以實際收訊游標為準。斷訊時留待補收，不從全局的發送事件偷讀。
+  const keyMail=new WeakMap();
+  function receivedKeyReports(){
+    const from=keyMail.get(me)||0;
+    if(me.seenMsg===from||!S.online(me))return;
+    keyMail.set(me,me.seenMsg);
+    if(phone&&cellTab==='chat')return;
+    for(let i=from;i<me.seenMsg;i++){
+      const m=S.msgs[i];
+      if(m.kind==='roomKey')heardLine(S.ex[m.from],keyIcon+' '+esc(m.text));
+    }
+  }
   function heardLine(who,text,near=false){
     const name=who===me?'你':who.name;
     feed('<b>'+(near?'當面 · ':'')+esc(name)+'</b>　'+text,who);
@@ -22260,10 +22492,21 @@ Y.workshop=[
         A.play('rattle',pos,.7);if(mine)toast(M.rooms[e.room].full+' 上鎖了'+(S.solo?'，已記在手機裡':o.lockReported?'，隊友已回報':'　'+kn('phone')+' 回報／'+kn('tell')+' 當面說'),3);break;
       case 'roomkey':
         if(g)toast(o.name+' 取得 '+M.rooms[e.room].full+' 鑰匙',2,o);
-        if(side==='exp'&&!view?.realm){
-          if(mine)toast('取得 '+M.rooms[e.room].full+' 鑰匙　'+S.roomKeyStatus(o,e.room),2.6);
+        if(mine){
+          const hint=S.canReportKey(o,e.room)?'　'+kn('phone')+' 回報':'';
+          toast('取得 '+M.rooms[e.room].full+' 鑰匙　'+S.roomKeyStatus(o,e.room)+hint,2.8);
           A.play('key',null,.55);
-          heardLine(o,'取得鑰匙　'+M.rooms[e.room].full);
+        }
+        break;
+      case 'roomkeygive':
+        if(side==='exp'&&(mine||e.to===view?.id)){
+          A.play('key',null,.42);tradeReceipt(e,mine);dom.bag=dom.ph='';
+        }
+        break;
+      case 'keywitness':
+        if(mine){
+          const names=e.rooms.length>2?'鑰匙 × '+e.rooms.length:e.rooms.map(room=>esc(keyName(room))).join('、');
+          feed('<b>親眼目擊　'+esc(keyPlace(e))+'</b>　'+esc(S.ex[e.victim].name)+' 掉了'+names,S.ex[e.victim]);
         }
         break;
       case 'roomkeydrop':
@@ -22272,7 +22515,7 @@ Y.workshop=[
         toast((mine?'你':o.name)+' 用鑰匙打開 '+M.rooms[e.room].full,2.8,o);break;
       case 'start': A.play('bell', null, .5); if (!field&&(g||view===me))setChapter(g); break; case 'chime': A.play('chime', pos, mine ? .64:.42); break;
       case 'msg':
-        if(!g&&side!=='box'&&view&&S.online(view)&&!(phone&&cellTab==='chat'))
+        if(e.m.kind!=='roomKey'&&!g&&side!=='box'&&view&&S.online(view)&&!(phone&&cellTab==='chat'))
           heardLine(S.ex[e.m.from],e.m.kind==='chat'?esc(YX.voiceLine(e.m)):inkText(e.m.text));
         break;
       case 'door': A.play('door', pos, .58); break; case 'doorclose': A.play('doorclose', pos, .22); break; case 'opened':
@@ -22373,7 +22616,9 @@ Y.workshop=[
       case 'safe':case 'keytake':
         A.play('key',pos,.65);
         toast((mine?'你':o.name)+(e.type==='safe'?' 打開保險櫃，取得大門鑰匙':' 撿起了大門鑰匙'),3,o);break;
-      case 'keydrop': if(!mine)toast('大門鑰匙掉落在 '+(M.roomAt(e.f,e.x,e.z)?.full||'樓梯'),3);break;
+      case 'keydrop':
+        if(!mine)toast(g||side==='box'?'大門鑰匙掉落在 '+keyPlace(e):'大門鑰匙已掉落',3);
+        break;
       case 'gate': A.play('door',pos,.64); A.play('gate', pos, .67); toast(g ? '大門被打開了' : '大門打開了，快走！', 3); break;
       case 'ward': if(mine)YX.Art.breakFx(time,true); if(mine||g){toast(mine?'佛珠碎裂，擋下了抓取！':o.name+' 的佛珠碎了，這次沒有抓到。',2.5,o)} break;
       case 'probe': if(mine)toast('感知棒指向 '+M.containers[e.cid].full+'，已報廢。',2.5);break;
